@@ -1,4 +1,7 @@
-import type { Color } from "../engine/types";
+import type { Color, PieceDto } from "../engine/types";
+
+export const WHITE_FIRST_START_FEN = "W:W1,2,3,4,5,6,7,8:B25,26,27,28,29,30,31,32";
+export const BLACK_FIRST_START_FEN = "B:W1,2,3,4,5,6,7,8:B25,26,27,28,29,30,31,32";
 
 export const MAIN_DIAGONAL_SQUARES = new Set([4, 8, 11, 15, 18, 22, 25, 29]);
 
@@ -63,4 +66,38 @@ export function squareToSvgCenter(sq: number, orientation: Color): { x: number; 
     x: displayCol * 100 + 50,
     y: displayRow * 100 + 50,
   };
+}
+
+/**
+ * Lightweight synchronous FEN parser for initial first-paint rendering before
+ * the WASM rules engine is loaded. Extracts side-to-move and piece placements.
+ */
+export function parseFenForDisplay(fen: string): {
+  sideToMove: Color;
+  pieces: PieceDto[];
+} {
+  const parts = fen.trim().split(":");
+  const sideToMove: Color = parts[0]?.toUpperCase() === "B" ? "dark" : "light";
+  const pieces: PieceDto[] = [];
+
+  for (let i = 1; i < parts.length; i++) {
+    const seg = parts[i]?.trim();
+    if (!seg) continue;
+    const prefix = seg[0]?.toUpperCase();
+    if (prefix !== "W" && prefix !== "B") continue;
+    const color: Color = prefix === "W" ? "light" : "dark";
+    const body = seg.slice(1);
+    if (!body) continue;
+    for (const token of body.split(",")) {
+      const trimmed = token.trim();
+      if (!trimmed) continue;
+      const isKing = trimmed[0]?.toUpperCase() === "K";
+      const sq = Number(isKing ? trimmed.slice(1) : trimmed);
+      if (Number.isInteger(sq) && sq >= 1 && sq <= 32) {
+        pieces.push({ square: sq, color, kind: isKing ? "king" : "man" });
+      }
+    }
+  }
+
+  return { sideToMove, pieces };
 }

@@ -152,6 +152,9 @@ export interface Messages {
   basicsWrong: string;
   basicsCorrect: string;
   basicsAllDone: string;
+  engineLoading: string;
+  engineLoadError: string;
+  retry: string;
 }
 
 export const MESSAGES: Record<Locale, Messages> = {
@@ -307,6 +310,9 @@ export const MESSAGES: Record<Locale, Messages> = {
     basicsWrong: "Not quite — check the explanation and try again!",
     basicsCorrect: "Well done! Rule mastered.",
     basicsAllDone: "All 6 Basics lessons completed! Ready for Practice & Puzzles.",
+    engineLoading: "Loading engine...",
+    engineLoadError: "Engine failed to load",
+    retry: "Retry",
   },
   th: {
     appTitle: "Limakhos",
@@ -460,5 +466,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     basicsWrong: "ยังไม่ตรงกติกา — ลองอ่านคำอธิบายแล้วเดินใหม่อีกครั้ง!",
     basicsCorrect: "ยอดเยี่ยม! เข้าใจกติกาข้อนี้แล้ว",
     basicsAllDone: "ยินดีด้วย! เรียนครบทั้ง 6 บทพื้นฐานแล้ว พร้อมลุยฝึกซ้อมและกลหมากฮอส",
+    engineLoading: "กำลังโหลดเอนจิน...",
+    engineLoadError: "โหลดเอนจินไม่สำเร็จ",
+    retry: "ลองใหม่",
   },
 };

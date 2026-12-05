@@ -92,3 +92,5 @@ You can host the static frontend globally on **Cloudflare Pages** (so Analysis /
      VITE_API_BASE=https://api.makhos.yourdomain.com
      ```
    The frontend automatically maps `https://` to `wss://` for `/ws/room/:id` and sends CORS-enabled requests to `/api/*`.
+
+> **Google Search Console**: Place the Search Console verification file in `web/public/` so Vite copies it to `web/dist/` on build/deploy.

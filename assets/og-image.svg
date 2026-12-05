@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22201d"/>
+      <stop offset="55%" stop-color="#161512"/>
+      <stop offset="100%" stop-color="#100f0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#d59120" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#3692e7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#161512" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lightPiece" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#faf5ea"/>
+      <stop offset="58%" stop-color="#e5d8bf"/>
+      <stop offset="100%" stop-color="#cbb896"/>
+    </radialGradient>
+    <radialGradient id="darkPiece" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#4a4c54"/>
+      <stop offset="58%" stop-color="#26272c"/>
+      <stop offset="100%" stop-color="#141518"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#f2cd6b"/>
+      <stop offset="55%" stop-color="#d59120"/>
+      <stop offset="100%" stop-color="#9e7220"/>
+    </linearGradient>
+    <clipPath id="boardClip">
+      <rect x="690" y="75" width="440" height="440" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1200" height="5" fill="#d59120"/>
+
+  <!-- Left column: Brand + Titles + Feature chips -->
+  <g transform="translate(72, 78)">
+    <!-- Logo icon -->
+    <g transform="translate(0, 0)">
+      <circle cx="34" cy="34" r="32" fill="#262421" stroke="#b58863" stroke-width="4"/>
+      <circle cx="34" cy="34" r="23.5" fill="#161512" stroke="#d59120" stroke-width="2.5"/>
+      <path d="M19 42.5l3.2-16 11.8 7.5 11.8-7.5 3.2 16H19zm2.2 4.3h25.6v4.3H21.2v-4.3z" fill="#f0d9b5"/>
+      <circle cx="22.3" cy="23.4" r="2.6" fill="#d59120"/>
+      <circle cx="34" cy="19.1" r="3" fill="#d59120"/>
+      <circle cx="45.7" cy="23.4" r="2.6" fill="#d59120"/>
+    </g>
+
+    <text x="86" y="42" font-family="Noto Sans, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="#ececec" letter-spacing="0.5">limakhos</text>
+    <rect x="248" y="16" width="32" height="32" rx="6" fill="#2c2a27" stroke="#b58863" stroke-width="1.5"/>
+    <text x="264" y="39" text-anchor="middle" font-family="Noto Sans, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#d59120">8</text>
+
+    <!-- Main Thai Title -->
+    <text x="0" y="138" font-family="Leelawadee UI, Tahoma, Noto Sans Thai, sans-serif" font-size="52" font-weight="700" fill="#ececec">เล่นหมากฮอสออนไลน์</text>
+    <text x="0" y="200" font-family="Leelawadee UI, Tahoma, Noto Sans Thai, sans-serif" font-size="40" font-weight="700" fill="#f2cd6b">หมากฮอส 8 ตัว • กติกา พ.ศ. 2568</text>
+
+    <!-- English Subtitle -->
+    <text x="0" y="254" font-family="Noto Sans, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#bababa">Thai Draughts (Makhos 8) • TCA 2025 Rules</text>
+
+    <!-- Feature badges -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="212" height="44" rx="6" fill="#262421" stroke="#3c3934" stroke-width="1.5"/>
+      <circle cx="20" cy="22" r="5.5" fill="#629924"/>
+      <text x="35" y="28" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="17" font-weight="600" fill="#ececec">AI วิเคราะห์ (WASM)</text>
+
+      <rect x="224" y="0" width="154" height="44" rx="6" fill="#262421" stroke="#3c3934" stroke-width="1.5"/>
+      <circle cx="244" cy="22" r="5.5" fill="#3692e7"/>
+      <text x="259" y="28" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="17" font-weight="600" fill="#ececec">กลหมากฮอส</text>
+
+      <rect x="390" y="0" width="166" height="44" rx="6" fill="#262421" stroke="#3c3934" stroke-width="1.5"/>
+      <circle cx="410" cy="22" r="5.5" fill="#d59120"/>
+      <text x="425" y="28" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="17" font-weight="600" fill="#ececec">เปิดหมาก 6 ทรง</text>
+
+      <rect x="0" y="58" width="194" height="44" rx="6" fill="#629924"/>
+      <text x="97" y="86" text-anchor="middle" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="19" font-weight="700" fill="#ffffff">เล่นฟรี • Play Free</text>
+
+      <rect x="206" y="58" width="350" height="44" rx="6" fill="#1e1d1b" stroke="#3c3934" stroke-width="1.5"/>
+      <text x="381" y="85" text-anchor="middle" font-family="Noto Sans, Consolas, monospace" font-size="14" fill="#bababa">boonyakorntanrattanakorn.github.io/limakhos</text>
+    </g>
+  </g>
+
+  <!-- Right column: 8x8 Thai Draughts board -->
+  <rect x="682" y="67" width="456" height="456" rx="12" fill="#262421" stroke="#b58863" stroke-width="3"/>
+  <g clip-path="url(#boardClip)">
+    <!-- 8x8 board (55px per square, origin 690,75) -->
+    <!-- Base light fill -->
+    <rect x="690" y="75" width="440" height="440" fill="#f0d9b5"/>
+    <!-- Dark playable squares: row r (0..7), col c (0..7) where (r+c)%2 === 1 -->
+    <!-- Row 0 -->
+    <rect x="745" y="75" width="55" height="55" fill="#b58863"/>
+    <rect x="855" y="75" width="55" height="55" fill="#b58863"/>
+    <rect x="965" y="75" width="55" height="55" fill="#b58863"/>
+    <rect x="1075" y="75" width="55" height="55" fill="#b58863"/>
+    <!-- Row 1 -->
+    <rect x="690" y="130" width="55" height="55" fill="#b58863"/>
+    <rect x="800" y="130" width="55" height="55" fill="#b58863"/>
+    <rect x="910" y="130" width="55" height="55" fill="#b58863"/>
+    <rect x="1020" y="130" width="55" height="55" fill="#b58863"/>
+    <!-- Row 2 -->
+    <rect x="745" y="185" width="55" height="55" fill="#b58863"/>
+    <rect x="855" y="185" width="55" height="55" fill="#b58863"/>
+    <rect x="965" y="185" width="55" height="55" fill="#b58863"/>
+    <rect x="1075" y="185" width="55" height="55" fill="#b58863"/>
+    <!-- Row 3 -->
+    <rect x="690" y="240" width="55" height="55" fill="#b58863"/>
+    <rect x="800" y="240" width="55" height="55" fill="#b58863"/>
+    <rect x="910" y="240" width="55" height="55" fill="#b58863"/>
+    <rect x="1020" y="240" width="55" height="55" fill="#b58863"/>
+    <!-- Row 4 -->
+    <rect x="745" y="295" width="55" height="55" fill="#b58863"/>
+    <rect x="855" y="295" width="55" height="55" fill="#b58863"/>
+    <rect x="965" y="295" width="55" height="55" fill="#b58863"/>
+    <rect x="1075" y="295" width="55" height="55" fill="#b58863"/>
+    <!-- Row 5 -->
+    <rect x="690" y="350" width="55" height="55" fill="#b58863"/>
+    <rect x="800" y="350" width="55" height="55" fill="#b58863"/>
+    <rect x="910" y="350" width="55" height="55" fill="#b58863"/>
+    <rect x="1020" y="350" width="55" height="55" fill="#b58863"/>
+    <!-- Row 6 -->
+    <rect x="745" y="405" width="55" height="55" fill="#b58863"/>
+    <rect x="855" y="405" width="55" height="55" fill="#b58863"/>
+    <rect x="965" y="405" width="55" height="55" fill="#b58863"/>
+    <rect x="1075" y="405" width="55" height="55" fill="#b58863"/>
+    <!-- Row 7 -->
+    <rect x="690" y="460" width="55" height="55" fill="#b58863"/>
+    <rect x="800" y="460" width="55" height="55" fill="#b58863"/>
+    <rect x="910" y="460" width="55" height="55" fill="#b58863"/>
+    <rect x="1020" y="460" width="55" height="55" fill="#b58863"/>
+
+    <!-- Subtle highlight on 4-29 main diagonal -->
+    <line x1="690" y1="515" x2="1130" y2="75" stroke="#d59120" stroke-opacity="0.35" stroke-width="6"/>
+
+    <!-- Pieces: Dark Men at 32,31,30,27,26,22 and Dark King at 25 -->
+    <!-- sq 32 (r0,c1) -->
+    <g transform="translate(745,75)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(0,0,0,0.45)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#darkPiece)" stroke="#5d606b" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#3a3c44" stroke-width="1.2"/>
+    </g>
+    <!-- sq 31 (r0,c3) -->
+    <g transform="translate(855,75)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(0,0,0,0.45)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#darkPiece)" stroke="#5d606b" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#3a3c44" stroke-width="1.2"/>
+    </g>
+    <!-- sq 30 (r0,c5) -->
+    <g transform="translate(965,75)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(0,0,0,0.45)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#darkPiece)" stroke="#5d606b" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#3a3c44" stroke-width="1.2"/>
+    </g>
+    <!-- sq 27 (r1,c2) -->
+    <g transform="translate(800,130)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(0,0,0,0.45)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#darkPiece)" stroke="#5d606b" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#3a3c44" stroke-width="1.2"/>
+    </g>
+    <!-- sq 22 (r2,c5) -->
+    <g transform="translate(965,185)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(0,0,0,0.45)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#darkPiece)" stroke="#5d606b" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#3a3c44" stroke-width="1.2"/>
+    </g>
+    <!-- sq 23 (r2,c3) -->
+    <g transform="translate(855,185)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(0,0,0,0.45)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#darkPiece)" stroke="#5d606b" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#3a3c44" stroke-width="1.2"/>
+    </g>
+
+    <!-- Light King on sq 15 (r4,c3) on the 4-29 main diagonal! -->
+    <g transform="translate(855,295)">
+      <circle cx="27.5" cy="30" r="21.5" fill="rgba(70,50,25,0.45)"/>
+      <circle cx="27.5" cy="28.5" r="21.5" fill="#a89371" stroke="#8f7b5d" stroke-width="1"/>
+      <circle cx="27.5" cy="26.5" r="21.5" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="26.5" r="17" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+      <path d="M18 33l-2.5-10 6 4.5 6-7 6 7 6-4.5-2.5 10z" fill="url(#goldGrad)" stroke="#8a6116" stroke-width="1.1" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Light Men at 11, 10, 6, 3, 2, 1 -->
+    <!-- sq 11 (r5,c2) -->
+    <g transform="translate(800,350)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(70,50,25,0.4)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#c9b898" stroke-width="1.2"/>
+    </g>
+    <!-- sq 10 (r5,c4) -->
+    <g transform="translate(910,350)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(70,50,25,0.4)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#c9b898" stroke-width="1.2"/>
+    </g>
+    <!-- sq 6 (r6,c5) -->
+    <g transform="translate(965,405)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(70,50,25,0.4)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#c9b898" stroke-width="1.2"/>
+    </g>
+    <!-- sq 3 (r7,c2) -->
+    <g transform="translate(800,460)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(70,50,25,0.4)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#c9b898" stroke-width="1.2"/>
+    </g>
+    <!-- sq 2 (r7,c4) -->
+    <g transform="translate(910,460)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(70,50,25,0.4)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#c9b898" stroke-width="1.2"/>
+    </g>
+    <!-- sq 1 (r7,c6) -->
+    <g transform="translate(1020,460)">
+      <circle cx="27.5" cy="29" r="21" fill="rgba(70,50,25,0.4)"/>
+      <circle cx="27.5" cy="27.5" r="21" fill="url(#lightPiece)" stroke="#8f7b5d" stroke-width="1.4"/>
+      <circle cx="27.5" cy="27.5" r="15" fill="none" stroke="#c9b898" stroke-width="1.2"/>
+    </g>
+
+    <!-- Best-move arrow (15 -> 29) -->
+    <line x1="882.5" y1="322.5" x2="1086" y2="119" stroke="#629924" stroke-opacity="0.88" stroke-width="9" stroke-linecap="round"/>
+    <polygon points="1102,103 1076,110 1095,129" fill="#629924" fill-opacity="0.95"/>
+  </g>
+  <text x="910" y="556" text-anchor="middle" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="18" font-weight="600" fill="#8a8886">กระดาน 1–32 • เส้นทแยงหลัก 4–29</text>
+</svg>
