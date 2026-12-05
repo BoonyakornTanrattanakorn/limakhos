@@ -54,13 +54,16 @@ export interface AnalyzeOptions {
   onProgress?: (update: AnalysisProgressUpdate) => void;
 }
 
+export type EngineLoadState = "idle" | "loading" | "ready" | "error";
+
+export type EngineLoadListener = (state: EngineLoadState, error: Error | null) => void;
+
 /**
  * Off-main-thread client for the local Rust WASM rules & analysis engine.
  *
- * Uses a dedicated interactive worker for fast rules operations (`inspect`, `applyMove`,
- * PDN I/O, `aiMove`) so moving pieces and navigating history are NEVER blocked by
- * background analysis, plus a separate preemptible Web Worker pool for streaming
- * single- or multi-threaded analysis.
+ * Defers downloading/compiling the WASM module and spawning Web Workers until
+ * first actual engine need (via a single shared loading promise), then keeps a
+ * dedicated interactive rules worker plus a preemptible analysis worker pool.
  */
 export class MakhosEngineClient {
   private rulesSlot: WorkerSlot | null = null;
@@ -68,29 +71,97 @@ export class MakhosEngineClient {
   private nextId = 1;
   private activeAnalysisRunId = 0;
   private compiledModule: WebAssembly.Module | null = null;
-  private compilePromise: Promise<WebAssembly.Module | null> | null = null;
+  private loadPromise: Promise<WebAssembly.Module> | null = null;
+  private loadState: EngineLoadState = "idle";
+  private loadError: Error | null = null;
+  private loadGeneration = 0;
+  private stateListeners = new Set<EngineLoadListener>();
 
-  constructor() {
-    this.warmWasmModule();
-    this.ensureRulesSlot();
+  getLoadState(): { state: EngineLoadState; error: Error | null } {
+    return { state: this.loadState, error: this.loadError };
   }
 
-  private warmWasmModule(): void {
-    if (this.compilePromise || typeof fetch !== "function" || typeof WebAssembly === "undefined") {
-      return;
+  onLoadStateChange(listener: EngineLoadListener): () => void {
+    this.stateListeners.add(listener);
+    return () => {
+      this.stateListeners.delete(listener);
+    };
+  }
+
+  private notifyLoadState(): void {
+    for (const listener of this.stateListeners) {
+      listener(this.loadState, this.loadError);
     }
-    this.compilePromise = (async () => {
+  }
+
+  /**
+   * Lazily fetch and compile the WASM module using a single shared promise so
+   * concurrent callers share one download/compile. Clears the promise on failure
+   * so a subsequent call or user retry can re-attempt loading.
+   */
+  ensureLoaded(): Promise<WebAssembly.Module> {
+    if (this.compiledModule) {
+      return Promise.resolve(this.compiledModule);
+    }
+    if (this.loadPromise) {
+      return this.loadPromise;
+    }
+    if (typeof fetch !== "function" || typeof WebAssembly === "undefined") {
+      const err = new Error("WebAssembly or fetch is unavailable in this environment");
+      this.loadState = "error";
+      this.loadError = err;
+      this.notifyLoadState();
+      return Promise.reject(err);
+    }
+
+    const gen = this.loadGeneration;
+    this.loadState = "loading";
+    this.loadError = null;
+    this.notifyLoadState();
+
+    this.loadPromise = (async () => {
       try {
-        const res = await fetch(`${import.meta.env.BASE_URL}wasm/makhos_wasm.wasm`);
-        if (!res.ok) return null;
-        const bytes = await res.arrayBuffer();
-        const mod = await WebAssembly.compile(bytes);
+        const url = `${import.meta.env.BASE_URL}wasm/makhos_wasm.wasm`;
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`Failed to fetch WASM engine (${res.status} ${res.statusText || "error"})`);
+        }
+        let mod: WebAssembly.Module;
+        const contentType = res.headers?.get("content-type") ?? "";
+        if (
+          typeof WebAssembly.compileStreaming === "function" &&
+          contentType.includes("application/wasm")
+        ) {
+          mod = await WebAssembly.compileStreaming(res);
+        } else {
+          const bytes = await res.arrayBuffer();
+          mod = await WebAssembly.compile(bytes);
+        }
+        if (gen !== this.loadGeneration) {
+          throw new Error("Engine client destroyed");
+        }
         this.compiledModule = mod;
+        this.loadState = "ready";
+        this.loadError = null;
+        this.notifyLoadState();
         return mod;
-      } catch {
-        return null;
+      } catch (err) {
+        const error = err instanceof Error ? err : new Error(String(err));
+        if (gen === this.loadGeneration) {
+          this.loadPromise = null;
+          this.loadState = "error";
+          this.loadError = error;
+          this.notifyLoadState();
+        }
+        throw error;
       }
     })();
+
+    return this.loadPromise;
+  }
+
+  preload(): Promise<WebAssembly.Module> {
+    return this.ensureLoaded();
   }
 
   private canUseSharedAbort(): boolean {
@@ -165,19 +236,27 @@ export class MakhosEngineClient {
       }
       pending.clear();
       this.flushDrain(slot);
+      if (this.rulesSlot === slot) {
+        this.rulesSlot = null;
+      } else {
+        const idx = this.analysisSlots.indexOf(slot);
+        if (idx !== -1) this.analysisSlots.splice(idx, 1);
+      }
     };
 
     return slot;
   }
 
-  private ensureRulesSlot(): WorkerSlot {
+  private async getRulesSlot(): Promise<WorkerSlot> {
+    await this.ensureLoaded();
     if (!this.rulesSlot) {
       this.rulesSlot = this.createSlot(false);
     }
     return this.rulesSlot;
   }
 
-  private ensureAnalysisSlots(count: number): WorkerSlot[] {
+  private async getAnalysisSlots(count: number): Promise<WorkerSlot[]> {
+    await this.ensureLoaded();
     while (this.analysisSlots.length < count) {
       this.analysisSlots.push(this.createSlot(true));
     }
@@ -273,7 +352,8 @@ export class MakhosEngineClient {
   }
 
   async inspect(fen?: string, historyHashes?: string[]): Promise<PositionSnapshot> {
-    const resp = await this.callOnSlot(this.ensureRulesSlot(), {
+    const slot = await this.getRulesSlot();
+    const resp = await this.callOnSlot(slot, {
       cmd: "inspect",
       fen,
       history_hashes: historyHashes,
@@ -287,7 +367,8 @@ export class MakhosEngineClient {
     move: string,
     historyHashes?: string[],
   ): Promise<{ notation: string; applied: MoveDto; snapshot: PositionSnapshot }> {
-    const resp = await this.callOnSlot(this.ensureRulesSlot(), {
+    const slot = await this.getRulesSlot();
+    const resp = await this.callOnSlot(slot, {
       cmd: "apply_move",
       fen,
       move,
@@ -300,6 +381,10 @@ export class MakhosEngineClient {
   async analyze(fen: string, opts: AnalyzeOptions = {}): Promise<AnalysisResult> {
     this.cancelAnalysis();
     const runId = this.activeAnalysisRunId;
+    await this.ensureLoaded();
+    if (runId !== this.activeAnalysisRunId) {
+      throw new AnalysisCancelledError();
+    }
 
     const maxDepth = Math.max(1, Math.min(48, Math.round(opts.maxDepth ?? 8)));
     const maxTimeMs =
@@ -318,7 +403,7 @@ export class MakhosEngineClient {
     }
 
     if (threads <= 1 || !moveNotations || moveNotations.length <= 1) {
-      const [rawSlot] = this.ensureAnalysisSlots(1);
+      const [rawSlot] = await this.getAnalysisSlots(1);
       const slot = await this.waitForSlotIdle(rawSlot);
       if (runId !== this.activeAnalysisRunId) {
         throw new AnalysisCancelledError();
@@ -372,7 +457,7 @@ export class MakhosEngineClient {
         ? Math.max(1, Math.ceil(maxNodes / workerCount))
         : maxNodes;
 
-    const rawSlots = this.ensureAnalysisSlots(workerCount);
+    const rawSlots = await this.getAnalysisSlots(workerCount);
     const slots = await Promise.all(rawSlots.map((s) => this.waitForSlotIdle(s)));
     if (runId !== this.activeAnalysisRunId) {
       throw new AnalysisCancelledError();
@@ -500,8 +585,9 @@ export class MakhosEngineClient {
     level: number,
     historyHashes?: string[],
   ): Promise<{ chosen: MoveDto | null; analysis: AnalysisResult }> {
+    const slot = await this.getRulesSlot();
     const seed = Math.floor(Math.random() * 1_000_000_000);
-    const resp = await this.callOnSlot(this.ensureRulesSlot(), {
+    const resp = await this.callOnSlot(slot, {
       cmd: "ai_move",
       fen,
       level,
@@ -519,7 +605,8 @@ export class MakhosEngineClient {
     lightPlayer?: string;
     darkPlayer?: string;
   }): Promise<string> {
-    const resp = await this.callOnSlot(this.ensureRulesSlot(), {
+    const slot = await this.getRulesSlot();
+    const resp = await this.callOnSlot(slot, {
       cmd: "export_pdn",
       initial_fen: params.initialFen,
       moves: params.moves,
@@ -538,7 +625,8 @@ export class MakhosEngineClient {
     hashes: string[];
     outcome: GameOutcome;
   }> {
-    const resp = await this.callOnSlot(this.ensureRulesSlot(), { cmd: "import_pdn", pdn });
+    const slot = await this.getRulesSlot();
+    const resp = await this.callOnSlot(slot, { cmd: "import_pdn", pdn });
     if (resp.ok !== "imported_pdn") throw new Error(`Unexpected response: ${resp.ok}`);
     return {
       initialFen: resp.initial_fen,
@@ -551,6 +639,9 @@ export class MakhosEngineClient {
 
   async clearCache(): Promise<void> {
     this.cancelAnalysis();
+    if (!this.rulesSlot && this.analysisSlots.length === 0) {
+      return;
+    }
     const analysisTargets = await Promise.all(
       this.analysisSlots.map((slot) => this.waitForSlotIdle(slot)),
     );
@@ -562,6 +653,7 @@ export class MakhosEngineClient {
   }
 
   destroy(): void {
+    this.loadGeneration += 1;
     this.cancelAnalysis();
     if (this.rulesSlot) {
       this.rulesSlot.worker.terminate();
@@ -573,5 +665,10 @@ export class MakhosEngineClient {
       slot.pending.clear();
     }
     this.analysisSlots = [];
+    this.compiledModule = null;
+    this.loadPromise = null;
+    this.loadState = "idle";
+    this.loadError = null;
+    this.stateListeners.clear();
   }
 }

@@ -1,8 +1,23 @@
 import "./styles/app.css";
 import "./styles/board.css";
+import {
+  BLACK_FIRST_START_FEN,
+  WHITE_FIRST_START_FEN,
+  parseFenForDisplay,
+} from "./board/coords";
 import { MakhosBoard, type BoardArrow } from "./board/MakhosBoard";
-import { AnalysisCancelledError, MakhosEngineClient } from "./engine/client";
-import type { AnalysisResult, Color, GameOutcome, MoveDto, PositionSnapshot } from "./engine/types";
+import {
+  AnalysisCancelledError,
+  MakhosEngineClient,
+} from "./engine/client";
+import type {
+  AnalysisResult,
+  Color,
+  GameOutcome,
+  MoveDto,
+  PieceDto,
+  PositionSnapshot,
+} from "./engine/types";
 import { MESSAGES, type Locale } from "./i18n/messages";
 import {
   OnlineClient,
@@ -50,7 +65,6 @@ const TIME_CONTROLS: TimeControlOption[] = [
 const LS_TOKEN_KEY = "limakhos_auth_token";
 const LS_GUEST_KEY = "limakhos_guest_name";
 const LS_STUDY_PROGRESS_KEY = "limakhos_study_progress_v1";
-const BLACK_FIRST_START_FEN = "B:W1,2,3,4,5,6,7,8:B25,26,27,28,29,30,31,32";
 const MAX_ANALYSIS_DEPTH = 48;
 
 /** Discrete time-limit steps for the analysis slider; 0 at the right end means unlimited (∞). */
@@ -185,6 +199,10 @@ class LimakhosApp {
   private timeline: HistoryEntry[] = [];
   private cursor = 0;
   private currentSnapshot: PositionSnapshot | null = null;
+  private displayPosition: { sideToMove: Color; pieces: PieceDto[] } =
+    parseFenForDisplay(WHITE_FIRST_START_FEN);
+  private engineLoadError: string | null = null;
+  private initialBootCancelled = false;
   private forcedOutcome: GameOutcome | null = null;
 
   private clocksMs: Record<Color, number> = { light: 0, dark: 0 };
@@ -260,13 +278,46 @@ class LimakhosApp {
     this.root = root;
     applyThemeAttributes(this.prefs);
 
-    const urlRoom = new URLSearchParams(window.location.search).get("room")?.trim();
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlRoom = urlParams.get("room")?.trim();
+    const urlMode = urlParams.get("mode")?.trim().toLowerCase();
     if (urlRoom) {
       this.mode = "online";
       this.analysisEnabled = false;
+    } else if (
+      urlMode === "ai" ||
+      urlMode === "local" ||
+      urlMode === "online" ||
+      urlMode === "basics" ||
+      urlMode === "puzzles" ||
+      urlMode === "practice" ||
+      urlMode === "analysis"
+    ) {
+      this.mode = urlMode;
+      this.analysisEnabled = urlMode === "analysis";
+      if (urlMode === "ai") {
+        this.orientation = this.humanColor;
+      } else if ((urlMode === "analysis" || urlMode === "local") && this.prefs.blackFirst) {
+        this.orientation = "dark";
+      }
+    } else if (urlMode === "opening" || urlMode === "openings") {
+      this.mode = "analysis";
+      this.activeToolItem = "opening";
+      this.underboardTab = "opening";
+      this.analysisEnabled = true;
+      if (this.prefs.blackFirst) {
+        this.orientation = "dark";
+      }
     } else if (this.prefs.blackFirst) {
       this.orientation = "dark";
     }
+
+    this.seedInitialDisplayState();
+    this.engine.onLoadStateChange((_state, err) => {
+      this.engineLoadError = err ? err.message : null;
+      this.renderStatusBanner();
+      this.renderAnalysisPanel();
+    });
 
     this.renderShell();
 
@@ -293,9 +344,120 @@ class LimakhosApp {
     window.addEventListener("keydown", (ev) => this.handleKeydown(ev));
 
     if (urlRoom) {
-      void this.initOnlineFromUrl(urlRoom);
+      this.scheduleAfterFirstPaint(() => {
+        void this.initOnlineFromUrl(urlRoom);
+      });
+    } else if (this.mode === "online") {
+      this.scheduleAfterFirstPaint(() => {
+        void this.refreshOnlineLobby();
+      });
     } else {
-      void this.startNewGame();
+      this.scheduleAfterFirstPaint(() => {
+        if (!this.initialBootCancelled) {
+          void this.bootstrapActiveMode();
+        }
+      });
+    }
+  }
+
+  private computeInitialDisplayFen(): string {
+    if (this.mode === "basics") return this.activeBasicsStep().fen;
+    if (this.mode === "puzzles") return this.activePuzzle().fen;
+    if (this.mode === "practice") return this.activePracticeDrill().fen;
+    if (this.mode === "online") return WHITE_FIRST_START_FEN;
+    return this.prefs.blackFirst ? BLACK_FIRST_START_FEN : WHITE_FIRST_START_FEN;
+  }
+
+  private seedInitialDisplayState(fen?: string): void {
+    const targetFen = fen ?? this.computeInitialDisplayFen();
+    this.displayPosition = parseFenForDisplay(targetFen);
+    this.timeline = [{ fen: targetFen, hash: "0", notation: null, lastMove: null }];
+    this.cursor = 0;
+    this.currentSnapshot = null;
+    if (this.mode === "basics" || this.mode === "puzzles") {
+      this.orientation = this.displayPosition.sideToMove;
+    } else if (this.mode === "practice") {
+      this.orientation = this.activePracticeDrill().humanColor;
+    }
+  }
+
+  private scheduleAfterFirstPaint(fn: () => void): void {
+    const startAfterFontsAndPaint = () => {
+      const fontsReady =
+        typeof document !== "undefined" && document.fonts?.ready
+          ? Promise.race([
+              document.fonts.ready.then(() => undefined),
+              new Promise<void>((resolve) => window.setTimeout(resolve, 400)),
+            ])
+          : Promise.resolve();
+
+      void fontsReady.then(() => {
+        const runIdle = () => {
+          if (typeof window.requestIdleCallback === "function") {
+            window.requestIdleCallback(() => fn(), { timeout: 400 });
+          } else {
+            window.setTimeout(fn, 0);
+          }
+        };
+        if (typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(() => window.setTimeout(runIdle, 50));
+        } else {
+          window.setTimeout(runIdle, 50);
+        }
+      });
+    };
+
+    const scheduleOnPaint = () => {
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(() => window.setTimeout(startAfterFontsAndPaint, 0));
+      } else {
+        window.setTimeout(startAfterFontsAndPaint, 0);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      scheduleOnPaint();
+    } else {
+      window.addEventListener("load", scheduleOnPaint, { once: true });
+    }
+  }
+
+  private async bootstrapActiveMode(): Promise<void> {
+    this.initialBootCancelled = true;
+    if (this.mode === "online") return;
+    if (this.mode === "basics") {
+      await this.loadBasicsStep(this.activeBasicsLessonIdx, this.activeBasicsStepIdx);
+    } else if (this.mode === "puzzles") {
+      await this.loadPuzzle(this.activePuzzleIdx);
+    } else if (this.mode === "practice") {
+      await this.loadPracticeDrill(this.activeModuleIdx, this.activeDrillIdx);
+    } else {
+      await this.startNewGame();
+    }
+  }
+
+  private handleEngineError(err: unknown): void {
+    const msg = err instanceof Error ? err.message : String(err);
+    const loadState = this.engine.getLoadState();
+    if (loadState.state === "error") {
+      this.engineLoadError = loadState.error?.message ?? msg;
+    } else if (!this.engineLoadError) {
+      this.engineLoadError = msg;
+    }
+    this.showToast(msg);
+    this.syncBoard();
+    this.renderStatusBanner();
+    this.renderAnalysisPanel();
+  }
+
+  private retryEngineLoad(): void {
+    this.engineLoadError = null;
+    this.renderStatusBanner();
+    this.renderAnalysisPanel();
+    if (this.currentSnapshot && this.timeline[this.cursor]) {
+      void this.inspectCursor();
+    } else {
+      void this.bootstrapActiveMode();
     }
   }
 
@@ -313,7 +475,6 @@ class LimakhosApp {
   }
 
   private async initOnlineFromUrl(roomId: string): Promise<void> {
-    await this.startNewGame();
     await this.refreshOnlineLobby();
     this.joinOnlineRoom(roomId, "player");
   }
@@ -376,11 +537,13 @@ class LimakhosApp {
       this.leaveOnlineRoom(false);
       this.clearResignConfirm(false);
       this.cancelAnalysis();
+      this.initialBootCancelled = true;
       this.mode = "analysis";
       this.settingsOpen = false;
       this.analysisEnabled = true;
       this.orientation = this.prefs.blackFirst ? "dark" : "light";
       this.underboardTab = targetTab;
+      this.seedInitialDisplayState();
       this.renderShell();
       await this.startNewGame();
     } else {
@@ -410,6 +573,7 @@ class LimakhosApp {
     this.leaveOnlineRoom(false);
     this.clearResignConfirm(false);
     this.cancelAnalysis();
+    this.initialBootCancelled = true;
     this.mode = nextMode;
     this.settingsOpen = false;
     this.analysisEnabled =
@@ -423,9 +587,9 @@ class LimakhosApp {
       this.activeToolItem = "analysis";
       this.underboardTab = "opening";
     }
+    this.seedInitialDisplayState();
     this.renderShell();
     if (nextMode === "online") {
-      void this.startNewGame();
       void this.refreshOnlineLobby();
     } else if (nextMode === "basics") {
       void this.loadBasicsStep(this.activeBasicsLessonIdx, this.activeBasicsStepIdx);
@@ -808,7 +972,7 @@ class LimakhosApp {
     this.board = new MakhosBoard(
       this.boardMount,
       {
-        pieces: this.currentSnapshot?.pieces ?? [],
+        pieces: this.currentSnapshot?.pieces ?? this.displayPosition.pieces,
         legalMoves: this.currentSnapshot?.legal_moves ?? [],
         hasCapture: this.currentSnapshot?.has_capture ?? false,
         orientation: this.orientation,
@@ -819,6 +983,15 @@ class LimakhosApp {
         arrows: this.computeBoardArrows(),
       },
       (mv) => void this.handleUserMove(mv),
+    );
+    this.boardMount.addEventListener(
+      "pointerdown",
+      () => {
+        if (this.currentSnapshot === null && !this.initialBootCancelled && this.mode !== "online") {
+          void this.bootstrapActiveMode();
+        }
+      },
+      { once: true },
     );
 
     this.bindControls();
@@ -1232,17 +1405,21 @@ class LimakhosApp {
         this.showToast(this.t().copied);
         return;
       }
-      const moves = this.timeline.slice(1).map((e) => e.notation!).filter(Boolean);
-      const pdn = await this.engine.exportPdn({
-        initialFen: this.timeline[0]?.fen,
-        moves,
-        event: "Limakhos Local Session",
-        lightPlayer: this.mode === "ai" && this.humanColor === "dark" ? `AI L${this.aiLevel}` : "Light",
-        darkPlayer: this.mode === "ai" && this.humanColor === "light" ? `AI L${this.aiLevel}` : "Dark",
-      });
-      this.ioTextarea.value = pdn;
-      void navigator.clipboard?.writeText(pdn);
-      this.showToast(this.t().copied);
+      try {
+        const moves = this.timeline.slice(1).map((e) => e.notation!).filter(Boolean);
+        const pdn = await this.engine.exportPdn({
+          initialFen: this.timeline[0]?.fen,
+          moves,
+          event: "Limakhos Local Session",
+          lightPlayer: this.mode === "ai" && this.humanColor === "dark" ? `AI L${this.aiLevel}` : "Light",
+          darkPlayer: this.mode === "ai" && this.humanColor === "light" ? `AI L${this.aiLevel}` : "Dark",
+        });
+        this.ioTextarea.value = pdn;
+        void navigator.clipboard?.writeText(pdn);
+        this.showToast(this.t().copied);
+      } catch (err) {
+        this.handleEngineError(err);
+      }
     });
 
     this.root.querySelector("#btn-import-pdn")?.addEventListener("click", async () => {
@@ -1280,7 +1457,8 @@ class LimakhosApp {
     }
   }
 
-  private async startNewGame(customFen?: string): Promise<void> {
+  private async startNewGame(customFen?: string, throwOnError = false): Promise<void> {
+    this.initialBootCancelled = true;
     this.clearResignConfirm(false);
     this.stopClock();
     this.cancelAnalysis();
@@ -1296,29 +1474,34 @@ class LimakhosApp {
       (this.mode === "analysis" || this.mode === "ai" || this.mode === "local")
         ? BLACK_FIRST_START_FEN
         : undefined);
-    const snap = await this.engine.inspect(effectiveFen);
-    this.timeline = [{ fen: snap.fen, hash: snap.hash, notation: null, lastMove: null }];
-    this.cursor = 0;
-    this.currentSnapshot = snap;
+    try {
+      const snap = await this.engine.inspect(effectiveFen);
+      this.timeline = [{ fen: snap.fen, hash: snap.hash, notation: null, lastMove: null }];
+      this.cursor = 0;
+      this.currentSnapshot = snap;
 
-    const tc = this.activeTimeControl();
-    this.clocksMs = { light: tc.initialMs, dark: tc.initialMs };
-    if (tc.initialMs > 0 && (this.mode === "ai" || this.mode === "local")) {
-      this.startClock();
+      const tc = this.activeTimeControl();
+      this.clocksMs = { light: tc.initialMs, dark: tc.initialMs };
+      if (tc.initialMs > 0 && (this.mode === "ai" || this.mode === "local")) {
+        this.startClock();
+      }
+
+      this.syncBoard();
+      this.refreshPanels();
+      void this.triggerAnalysisIfEnabled();
+      void this.maybeTriggerAiTurn();
+    } catch (err) {
+      if (throwOnError) throw err;
+      this.handleEngineError(err);
     }
-
-    this.syncBoard();
-    this.refreshPanels();
-    void this.triggerAnalysisIfEnabled();
-    void this.maybeTriggerAiTurn();
   }
 
   private async loadCustomFen(fen: string): Promise<void> {
     try {
-      await this.startNewGame(fen);
+      await this.startNewGame(fen, true);
       this.showToast("FEN loaded");
     } catch (err) {
-      this.showToast(err instanceof Error ? err.message : String(err));
+      this.handleEngineError(err);
     }
   }
 
@@ -1401,7 +1584,13 @@ class LimakhosApp {
     this.cancelAnalysis();
     const mover = this.currentSnapshot.side_to_move;
     const hashes = this.historyHashesUpTo(this.cursor);
-    const res = await this.engine.applyMove(this.currentSnapshot.fen, moveNotation, hashes);
+    let res: Awaited<ReturnType<MakhosEngineClient["applyMove"]>>;
+    try {
+      res = await this.engine.applyMove(this.currentSnapshot.fen, moveNotation, hashes);
+    } catch (err) {
+      this.handleEngineError(err);
+      return;
+    }
 
     if (this.cursor < this.timeline.length - 1) {
       this.timeline = this.timeline.slice(0, this.cursor + 1);
@@ -1465,10 +1654,9 @@ class LimakhosApp {
       if (chosen) {
         await this.commitNotation(chosen.long_notation);
       }
-    } catch {
+    } catch (err) {
       this.aiThinking = false;
-      this.syncBoard();
-      this.refreshPanels();
+      this.handleEngineError(err);
     }
   }
 
@@ -1672,7 +1860,7 @@ class LimakhosApp {
       if (seq !== this.analysisSeq || err instanceof AnalysisCancelledError) return;
       this.clearAnalysisDeadlineTimer();
       this.analysisBusy = false;
-      this.renderAnalysisPanel();
+      this.handleEngineError(err);
     }
   }
 
@@ -1687,12 +1875,16 @@ class LimakhosApp {
       return;
     }
     const hashes = this.historyHashesUpTo(this.cursor);
-    this.currentSnapshot = await this.engine.inspect(entry.fen, hashes);
-    this.lastAnalysis = null;
-    this.lastAnalysisMs = 0;
-    this.syncBoard();
-    this.refreshPanels();
-    void this.triggerAnalysisIfEnabled();
+    try {
+      this.currentSnapshot = await this.engine.inspect(entry.fen, hashes);
+      this.lastAnalysis = null;
+      this.lastAnalysisMs = 0;
+      this.syncBoard();
+      this.refreshPanels();
+      void this.triggerAnalysisIfEnabled();
+    } catch (err) {
+      this.handleEngineError(err);
+    }
   }
 
   private canUndoNow(): boolean {
@@ -2058,8 +2250,13 @@ class LimakhosApp {
     this.onlineState = null;
     this.updateUrlRoomParam(null);
     if (resetBoard) {
-      this.renderShell();
-      void this.startNewGame();
+      if (this.mode === "online") {
+        this.seedInitialDisplayState();
+        this.renderShell();
+      } else {
+        this.renderShell();
+        void this.startNewGame();
+      }
       void this.refreshOnlineLobby();
     }
   }
@@ -2123,19 +2320,24 @@ class LimakhosApp {
       }));
       this.timeline.unshift({ fen: "", hash: "", notation: null, lastMove: null });
       this.cursor = this.timeline.length - 1;
-      void this.engine.importPdn(state.pdn).then((res) => {
-        if (seq !== this.onlineSyncSeq || this.onlineRoomId !== state.room_id) return;
-        this.timeline = res.fens.map((fen, idx) => ({
-          fen,
-          hash: res.hashes[idx] ?? "0",
-          notation: idx === 0 ? null : res.notations[idx - 1],
-          lastMove: idx === res.fens.length - 1 ? state.last_move : null,
-        }));
-        if (this.isAtLatestPly()) {
-          this.cursor = this.timeline.length - 1;
-        }
-        this.renderMovesPanel();
-      });
+      void this.engine
+        .importPdn(state.pdn)
+        .then((res) => {
+          if (seq !== this.onlineSyncSeq || this.onlineRoomId !== state.room_id) return;
+          this.timeline = res.fens.map((fen, idx) => ({
+            fen,
+            hash: res.hashes[idx] ?? "0",
+            notation: idx === 0 ? null : res.notations[idx - 1],
+            lastMove: idx === res.fens.length - 1 ? state.last_move : null,
+          }));
+          if (this.isAtLatestPly()) {
+            this.cursor = this.timeline.length - 1;
+          }
+          this.renderMovesPanel();
+        })
+        .catch((err) => {
+          this.handleEngineError(err);
+        });
     }
 
     if (this.isAtLatestPly()) {
@@ -2189,7 +2391,7 @@ class LimakhosApp {
 
   private syncBoard(): void {
     this.board.setState({
-      pieces: this.currentSnapshot?.pieces ?? [],
+      pieces: this.currentSnapshot?.pieces ?? this.displayPosition.pieces,
       legalMoves: this.currentSnapshot?.legal_moves ?? [],
       hasCapture: this.currentSnapshot?.has_capture ?? false,
       orientation: this.orientation,
@@ -2261,7 +2463,9 @@ class LimakhosApp {
     }
 
     const activeTurn =
-      this.effectiveOutcome().type === "ongoing" ? this.currentSnapshot?.side_to_move : null;
+      this.effectiveOutcome().type === "ongoing"
+        ? (this.currentSnapshot?.side_to_move ?? this.displayPosition.sideToMove)
+        : null;
 
     const labelFor = (c: Color) => {
       if (this.mode === "ai" && c !== this.humanColor) {
@@ -2319,12 +2523,18 @@ class LimakhosApp {
     } else if (snap) {
       text = snap.side_to_move === "light" ? t.turnLight : t.turnDark;
       if (this.aiThinking) text += " — AI...";
+    } else {
+      text = this.displayPosition.sideToMove === "light" ? t.turnLight : t.turnDark;
     }
 
     const kingFullMoves = snap ? Math.floor(snap.king_only_plies / 2) : 0;
     const captureBadge =
       snap && snap.has_capture && outcome.type === "ongoing"
         ? `<span class="li-badge is-warn">${t.mandatoryCapture}</span>`
+        : "";
+    const loadingBadge =
+      !snap && this.mode !== "online" && !this.engineLoadError
+        ? `<span class="li-badge is-accent">${escapeHtml(t.engineLoading)}</span>`
         : "";
     const specBadge =
       this.mode === "online" && this.onlineState
@@ -2356,7 +2566,7 @@ class LimakhosApp {
         `
         : "";
 
-    const pieces = snap?.pieces ?? [];
+    const pieces = snap?.pieces ?? this.displayPosition.pieces;
     let lightTotal = 0;
     let lightKings = 0;
     let darkTotal = 0;
@@ -2371,7 +2581,7 @@ class LimakhosApp {
       }
     }
 
-    const pieceCountHtml = snap
+    const pieceCountHtml = pieces.length
       ? `
         <div class="status-strip-row" style="font-size:0.76rem;color:var(--text-muted);padding-top:4px;border-top:1px solid var(--border-subtle);">
           <span>${t.piecesCount}</span>
@@ -2389,16 +2599,30 @@ class LimakhosApp {
       `
       : "";
 
+    const errorAlertHtml =
+      this.engineLoadError && this.mode !== "online"
+        ? `
+          <div class="online-alert" role="alert" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span>${escapeHtml(t.engineLoadError)}: ${escapeHtml(this.engineLoadError)}</span>
+            <button type="button" class="li-btn is-sm" id="btn-retry-engine">${escapeHtml(t.retry)}</button>
+          </div>
+        `
+        : "";
+
     this.statusEl.innerHTML = `
       <div class="status-strip ${outcome.type !== "ongoing" ? "is-over" : ""}">
         <div class="status-strip-row">
           <span>${escapeHtml(text)}</span>
-          ${captureBadge || specBadge || ratingBadge ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">${captureBadge}${specBadge}${ratingBadge}</div>` : ""}
+          ${loadingBadge || captureBadge || specBadge || ratingBadge ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">${loadingBadge}${captureBadge}${specBadge}${ratingBadge}</div>` : ""}
         </div>
+        ${errorAlertHtml}
         ${ruleMeterHtml}
         ${pieceCountHtml}
       </div>
     `;
+    this.statusEl.querySelector("#btn-retry-engine")?.addEventListener("click", () => {
+      this.retryEngineLoad();
+    });
   }
 
   private renderOnlinePanel(): void {
@@ -2929,18 +3153,24 @@ class LimakhosApp {
       this.analysisEnabled && topLine && snap
         ? formatEvalLight(topLine.score_light_cp, topLine.mate_in, snap.side_to_move)
         : this.analysisEnabled
-          ? "…"
+          ? this.engineLoadError
+            ? "!"
+            : "…"
           : "—";
 
     const metaText = !this.analysisEnabled
       ? t.engineOff
-      : this.analysisBusy
-        ? res && res.depth > 0
-          ? `d${res.depth}/${this.analysisDepth} • ${this.committedAnalysisThreads}T • ${t.engineThinking}`
-          : t.engineThinking
-        : res
-          ? `d${res.depth}/${this.analysisDepth} • ${this.committedAnalysisThreads}T`
-          : t.engineAnalysis;
+      : this.engineLoadError
+        ? t.engineLoadError
+        : !snap && this.mode !== "online"
+          ? t.engineLoading
+          : this.analysisBusy
+            ? res && res.depth > 0
+              ? `d${res.depth}/${this.analysisDepth} • ${this.committedAnalysisThreads}T • ${t.engineThinking}`
+              : t.engineThinking
+            : res
+              ? `d${res.depth}/${this.analysisDepth} • ${this.committedAnalysisThreads}T`
+              : t.engineAnalysis;
 
     const headLeftEl = this.analysisPanelEl.querySelector<HTMLElement>("#engine-head-left");
     if (headLeftEl) {
@@ -3032,7 +3262,13 @@ class LimakhosApp {
           });
           if (placeholderEl) {
             placeholderEl.hidden = false;
-            placeholderEl.textContent = this.analysisBusy ? t.engineThinking : "—";
+            placeholderEl.textContent = this.engineLoadError
+              ? `${t.engineLoadError}: ${this.engineLoadError}`
+              : !snap && this.mode !== "online"
+                ? t.engineLoading
+                : this.analysisBusy
+                  ? t.engineThinking
+                  : "—";
           }
         }
       }
@@ -3042,6 +3278,7 @@ class LimakhosApp {
   private async loadOpeningLine(lineId: string): Promise<void> {
     const line = OPENING_BOOK.find((l) => l.id === lineId);
     if (!line) return;
+    this.initialBootCancelled = true;
     this.clearResignConfirm(false);
     this.cancelAnalysis();
     void this.engine.clearCache();
@@ -3050,33 +3287,37 @@ class LimakhosApp {
     this.lastAnalysis = null;
     this.lastAnalysisMs = 0;
 
-    const startSnap = await this.engine.inspect();
-    const timeline: HistoryEntry[] = [
-      { fen: startSnap.fen, hash: startSnap.hash, notation: null, lastMove: null },
-    ];
-    let curFen = startSnap.fen;
-    let curSnap = startSnap;
-    const hashes = [startSnap.hash];
+    try {
+      const startSnap = await this.engine.inspect();
+      const timeline: HistoryEntry[] = [
+        { fen: startSnap.fen, hash: startSnap.hash, notation: null, lastMove: null },
+      ];
+      let curFen = startSnap.fen;
+      let curSnap = startSnap;
+      const hashes = [startSnap.hash];
 
-    for (const moveTok of line.moves) {
-      const res = await this.engine.applyMove(curFen, moveTok, hashes);
-      timeline.push({
-        fen: res.snapshot.fen,
-        hash: res.snapshot.hash,
-        notation: res.notation,
-        lastMove: { from: res.applied.from, to: res.applied.to, path: res.applied.path },
-      });
-      curFen = res.snapshot.fen;
-      curSnap = res.snapshot;
-      hashes.push(res.snapshot.hash);
+      for (const moveTok of line.moves) {
+        const res = await this.engine.applyMove(curFen, moveTok, hashes);
+        timeline.push({
+          fen: res.snapshot.fen,
+          hash: res.snapshot.hash,
+          notation: res.notation,
+          lastMove: { from: res.applied.from, to: res.applied.to, path: res.applied.path },
+        });
+        curFen = res.snapshot.fen;
+        curSnap = res.snapshot;
+        hashes.push(res.snapshot.hash);
+      }
+
+      this.timeline = timeline;
+      this.cursor = timeline.length - 1;
+      this.currentSnapshot = curSnap;
+      this.syncBoard();
+      this.refreshPanels();
+      void this.triggerAnalysisIfEnabled();
+    } catch (err) {
+      this.handleEngineError(err);
     }
-
-    this.timeline = timeline;
-    this.cursor = timeline.length - 1;
-    this.currentSnapshot = curSnap;
-    this.syncBoard();
-    this.refreshPanels();
-    void this.triggerAnalysisIfEnabled();
   }
 
   private renderOpeningPanel(): void {
@@ -3090,6 +3331,11 @@ class LimakhosApp {
     const playedNotations = startDefault
       ? this.timeline.slice(1, this.cursor + 1).map((e) => e.notation ?? "").filter(Boolean)
       : [];
+    const renderKey = `${this.locale}|${startDefault}|${playedNotations.join(",")}`;
+    if (this.openingPanelEl.dataset.renderKey === renderKey && this.openingPanelEl.childElementCount > 0) {
+      return;
+    }
+    this.openingPanelEl.dataset.renderKey = renderKey;
 
     const match = matchOpeningHistory(playedNotations);
     const formationTitle = match.matchedFormation
@@ -3268,6 +3514,7 @@ class LimakhosApp {
   }
 
   private async loadPuzzle(idx: number): Promise<void> {
+    this.initialBootCancelled = true;
     const safeIdx = ((idx % KON_MAKHOS_PUZZLES.length) + KON_MAKHOS_PUZZLES.length) % KON_MAKHOS_PUZZLES.length;
     this.activePuzzleIdx = safeIdx;
     this.puzzleStep = 0;
@@ -3286,15 +3533,21 @@ class LimakhosApp {
     this.lastAnalysisMs = 0;
 
     const puzzle = this.activePuzzle();
-    const snap = await this.engine.inspect(puzzle.fen);
-    if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
+    this.seedInitialDisplayState(puzzle.fen);
+    try {
+      const snap = await this.engine.inspect(puzzle.fen);
+      if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
 
-    this.orientation = snap.side_to_move;
-    this.timeline = [{ fen: snap.fen, hash: snap.hash, notation: null, lastMove: null }];
-    this.cursor = 0;
-    this.currentSnapshot = snap;
-    this.syncBoard();
-    this.refreshPanels();
+      this.orientation = snap.side_to_move;
+      this.timeline = [{ fen: snap.fen, hash: snap.hash, notation: null, lastMove: null }];
+      this.cursor = 0;
+      this.currentSnapshot = snap;
+      this.syncBoard();
+      this.refreshPanels();
+    } catch (err) {
+      if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
+      this.handleEngineError(err);
+    }
   }
 
   private async handlePuzzleUserMove(move: MoveDto): Promise<void> {
@@ -3401,37 +3654,43 @@ class LimakhosApp {
     this.aiThinking = false;
     const seq = ++this.puzzleRunSeq;
 
-    const startSnap = await this.engine.inspect(puzzle.fen);
-    if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
-    const timeline: HistoryEntry[] = [
-      { fen: startSnap.fen, hash: startSnap.hash, notation: null, lastMove: null },
-    ];
-    let curFen = startSnap.fen;
-    let curSnap = startSnap;
-    const hashes = [startSnap.hash];
-    for (const tok of puzzle.solution) {
-      const res = await this.engine.applyMove(curFen, tok, hashes);
+    try {
+      const startSnap = await this.engine.inspect(puzzle.fen);
       if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
-      timeline.push({
-        fen: res.snapshot.fen,
-        hash: res.snapshot.hash,
-        notation: res.notation,
-        lastMove: { from: res.applied.from, to: res.applied.to, path: res.applied.path },
-      });
-      curFen = res.snapshot.fen;
-      curSnap = res.snapshot;
-      hashes.push(res.snapshot.hash);
+      const timeline: HistoryEntry[] = [
+        { fen: startSnap.fen, hash: startSnap.hash, notation: null, lastMove: null },
+      ];
+      let curFen = startSnap.fen;
+      let curSnap = startSnap;
+      const hashes = [startSnap.hash];
+      for (const tok of puzzle.solution) {
+        const res = await this.engine.applyMove(curFen, tok, hashes);
+        if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
+        timeline.push({
+          fen: res.snapshot.fen,
+          hash: res.snapshot.hash,
+          notation: res.notation,
+          lastMove: { from: res.applied.from, to: res.applied.to, path: res.applied.path },
+        });
+        curFen = res.snapshot.fen;
+        curSnap = res.snapshot;
+        hashes.push(res.snapshot.hash);
+      }
+      this.timeline = timeline;
+      this.cursor = timeline.length - 1;
+      this.currentSnapshot = curSnap;
+      this.puzzleStep = puzzle.solution.length;
+      this.puzzleStatus = "revealed";
+      this.syncBoard();
+      this.refreshPanels();
+    } catch (err) {
+      if (seq !== this.puzzleRunSeq || this.mode !== "puzzles") return;
+      this.handleEngineError(err);
     }
-    this.timeline = timeline;
-    this.cursor = timeline.length - 1;
-    this.currentSnapshot = curSnap;
-    this.puzzleStep = puzzle.solution.length;
-    this.puzzleStatus = "revealed";
-    this.syncBoard();
-    this.refreshPanels();
   }
 
   private async loadPracticeDrill(moduleIdx: number, drillIdx: number): Promise<void> {
+    this.initialBootCancelled = true;
     this.clearResignConfirm(false);
     this.activeModuleIdx = Math.max(0, Math.min(PRACTICE_MODULES.length - 1, moduleIdx));
     const mod = this.activePracticeModule();
@@ -3440,6 +3699,7 @@ class LimakhosApp {
     this.orientation = drill.humanColor;
     this.practiceHintArrow = null;
     this.analysisEnabled = this.practiceLiveEval;
+    this.seedInitialDisplayState(drill.fen);
     await this.startNewGame(drill.fen);
   }
 
@@ -3467,6 +3727,7 @@ class LimakhosApp {
   }
 
   private async loadBasicsStep(lessonIdx: number, stepIdx: number): Promise<void> {
+    this.initialBootCancelled = true;
     const safeLessonIdx =
       ((lessonIdx % BASICS_LESSONS.length) + BASICS_LESSONS.length) % BASICS_LESSONS.length;
     const lesson = BASICS_LESSONS[safeLessonIdx];
@@ -3488,15 +3749,21 @@ class LimakhosApp {
     this.lastAnalysisMs = 0;
 
     const step = lesson.steps[safeStepIdx];
-    const snap = await this.engine.inspect(step.fen);
-    if (seq !== this.basicsRunSeq || this.mode !== "basics") return;
+    this.seedInitialDisplayState(step.fen);
+    try {
+      const snap = await this.engine.inspect(step.fen);
+      if (seq !== this.basicsRunSeq || this.mode !== "basics") return;
 
-    this.orientation = snap.side_to_move;
-    this.timeline = [{ fen: snap.fen, hash: snap.hash, notation: null, lastMove: null }];
-    this.cursor = 0;
-    this.currentSnapshot = snap;
-    this.syncBoard();
-    this.refreshPanels();
+      this.orientation = snap.side_to_move;
+      this.timeline = [{ fen: snap.fen, hash: snap.hash, notation: null, lastMove: null }];
+      this.cursor = 0;
+      this.currentSnapshot = snap;
+      this.syncBoard();
+      this.refreshPanels();
+    } catch (err) {
+      if (seq !== this.basicsRunSeq || this.mode !== "basics") return;
+      this.handleEngineError(err);
+    }
   }
 
   private async handleBasicsUserMove(move: MoveDto): Promise<void> {
@@ -3592,7 +3859,8 @@ class LimakhosApp {
         top = res.lines[0];
       } catch (err) {
         if (err instanceof AnalysisCancelledError) return;
-        throw err;
+        this.handleEngineError(err);
+        return;
       }
     }
     if (top) {

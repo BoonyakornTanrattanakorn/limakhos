@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  BLACK_FIRST_START_FEN,
   MAIN_DIAGONAL_SQUARES,
+  WHITE_FIRST_START_FEN,
   displayCellToSquare,
+  parseFenForDisplay,
   rowColToSquare,
   squareToDisplayCell,
   squareToRowCol,
@@ -41,5 +44,26 @@ describe("TCA 2025 board coordinates", () => {
         expect(displayRow + displayCol).toBe(7);
       }
     }
+  });
+
+  it("parses starting and king FENs synchronously for first-paint board display", () => {
+    const startLight = parseFenForDisplay(WHITE_FIRST_START_FEN);
+    expect(startLight.sideToMove).toBe("light");
+    expect(startLight.pieces).toHaveLength(16);
+    expect(startLight.pieces.filter((p) => p.color === "light" && p.kind === "man")).toHaveLength(8);
+    expect(startLight.pieces.filter((p) => p.color === "dark" && p.kind === "man")).toHaveLength(8);
+
+    const startDark = parseFenForDisplay(BLACK_FIRST_START_FEN);
+    expect(startDark.sideToMove).toBe("dark");
+    expect(startDark.pieces).toHaveLength(16);
+
+    const kings = parseFenForDisplay("B:W1,K30:BK5,28");
+    expect(kings.sideToMove).toBe("dark");
+    expect(kings.pieces).toEqual([
+      { square: 1, color: "light", kind: "man" },
+      { square: 30, color: "light", kind: "king" },
+      { square: 5, color: "dark", kind: "king" },
+      { square: 28, color: "dark", kind: "man" },
+    ]);
   });
 });
