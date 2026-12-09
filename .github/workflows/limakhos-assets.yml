@@ -8,10 +8,9 @@
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare account id
 name: Limakhos assets
 
+# Manual only: the separate assets host is optional (v1 serves assets from the app through the tunnel).
+# Add the push trigger back once the CLOUDFLARE_* secrets exist and LIMAKHOS_ASSET_DOMAIN is in use.
 on:
-  push:
-    branches: [master]
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
