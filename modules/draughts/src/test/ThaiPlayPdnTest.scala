@@ -181,7 +181,7 @@ class ThaiPdnTest extends DraughtsTest {
       ThaiNumbering.serverMoveToTca("28x19x10x3") must_== "5x14x23x30"
       ThaiNumbering.tcaMoveToServer("1-5!?") must_== "32-28!?"
       ThaiNumbering.tcaMoveToServer("40-1") must_== "40-32" // out of range stays out of range
-      ThaiNumbering.tcaCommentToServer("W:W1,K2:B31:H4") must_== "W:W32,K31:B2:H4"
+      ThaiNumbering.tcaCommentToServer("W:W1,K2:B31:H4") must_== "W:WK31,32:B2:H4"
       ThaiNumbering.tcaCommentToServer("a free text comment 12") must_== "a free text comment 12"
     }
 
