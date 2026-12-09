@@ -3,7 +3,7 @@ package lidraughts.user
 import org.joda.time.DateTime
 
 import draughts.Speed
-import draughts.variant.{ Variant, Standard, Frisian, Russian, Brazilian }
+import draughts.variant.{ Variant, Standard, Frisian, Russian, Brazilian, Thai }
 import lidraughts.db.BSON
 import lidraughts.rating.{ Perf, PerfType, Glicko }
 
@@ -40,7 +40,8 @@ case class Perfs(
     "correspondence" -> correspondence,
     "puzzle" -> puzzle(Standard),
     "puzzlefrisian" -> puzzle(Frisian),
-    "puzzlerussian" -> puzzle(Russian)
+    "puzzlerussian" -> puzzle(Russian),
+    "puzzlethai" -> puzzle(Thai)
   )
 
   def bestPerf: Option[(PerfType, Perf)] = {
@@ -108,7 +109,8 @@ case class Perfs(
     "correspondence" -> correspondence,
     "puzzle" -> puzzle(Standard),
     "puzzlefrisian" -> puzzle(Frisian),
-    "puzzlerussian" -> puzzle(Russian)
+    "puzzlerussian" -> puzzle(Russian),
+    "puzzlethai" -> puzzle(Thai)
   )
 
   def ratingMap: Map[String, Int] = perfsMap mapValues (_.intRating)
@@ -134,6 +136,7 @@ case class Perfs(
     case PerfType.Puzzle => puzzle(Standard)
     case PerfType.PuzzleFrisian => puzzle(Frisian)
     case PerfType.PuzzleRussian => puzzle(Russian)
+    case PerfType.PuzzleThai => puzzle(Thai)
   }
 
   def inShort = perfs map {
@@ -172,7 +175,7 @@ case object Perfs {
 
   val default = {
     val p = Perf.default
-    Perfs(p, p, p, p, p, p, p, p, p, p, p, p, p, Map(Standard -> p, Frisian -> p))
+    Perfs(p, p, p, p, p, p, p, p, p, p, p, p, p, Map(Standard -> p, Frisian -> p, Russian -> p, Thai -> p))
   }
 
   def variantLens(variant: draughts.variant.Variant): Option[Perfs => Perf] = variant match {
@@ -218,7 +221,8 @@ case object Perfs {
         puzzle = Map(
           Standard -> perf("puzzle"),
           Frisian -> perf("puzzlefrisian"),
-          Russian -> perf("puzzlerussian")
+          Russian -> perf("puzzlerussian"),
+          Thai -> perf("puzzlethai")
         )
       )
     }
@@ -241,7 +245,8 @@ case object Perfs {
       "correspondence" -> notNew(o.correspondence),
       "puzzle" -> notNew(o.puzzle(Standard)),
       "puzzlefrisian" -> notNew(o.puzzle(Frisian)),
-      "puzzlerussian" -> notNew(o.puzzle(Russian))
+      "puzzlerussian" -> notNew(o.puzzle(Russian)),
+      "puzzlethai" -> notNew(o.puzzle(Thai))
     )
   }
 

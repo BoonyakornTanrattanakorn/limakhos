@@ -31,7 +31,7 @@ export default function(opts: CevalOpts): CevalCtrl {
   const infinite = storedProp('ceval.infinite', false);
   let curEval: Tree.ClientEval | undefined = undefined;
   const enableStorage = li.storage.makeBoolean(storageKey('client-eval-enabled'));
-  const allowed = prop(opts.variant.key !== 'russian' && opts.variant.key !== 'brazilian');
+  const allowed = prop(opts.variant.key !== 'russian' && opts.variant.key !== 'brazilian' && (opts.variant.key as string) !== 'thai');
   const enabled = prop(opts.possible && allowed() && enableStorage.get() && !document.hidden);
   let started: Started | false = false;
   let lastStarted: Started | false = false; // last started object (for going deeper even if stopped)

@@ -3,7 +3,7 @@ package lidraughts.puzzle
 import akka.actor.{ ActorSelection, ActorSystem }
 import com.typesafe.config.Config
 import lidraughts.db.dsl.Coll
-import draughts.variant.{ Variant, Standard, Frisian, Russian }
+import draughts.variant.{ Variant, Standard, Frisian, Russian, Thai }
 
 final class Env(
     config: Config,
@@ -19,15 +19,19 @@ final class Env(
     val CollectionPuzzle = config getString "collection.puzzle"
     val CollectionPuzzleFrisian = config getString "collection.puzzle_frisian"
     val CollectionPuzzleRussian = config getString "collection.puzzle_russian"
+    val CollectionPuzzleThai = config getString "collection.puzzle_thai"
     val CollectionRound = config getString "collection.round"
     val CollectionRoundFrisian = config getString "collection.round_frisian"
     val CollectionRoundRussian = config getString "collection.round_russian"
+    val CollectionRoundThai = config getString "collection.round_thai"
     val CollectionVote = config getString "collection.vote"
     val CollectionVoteFrisian = config getString "collection.vote_frisian"
     val CollectionVoteRussian = config getString "collection.vote_russian"
+    val CollectionVoteThai = config getString "collection.vote_thai"
     val CollectionHead = config getString "collection.head"
     val CollectionHeadFrisian = config getString "collection.head_frisian"
     val CollectionHeadRussian = config getString "collection.head_russian"
+    val CollectionHeadThai = config getString "collection.head_thai"
     val ApiToken = config getString "api.token"
     val AnimationDuration = config duration "animation.duration"
     val PuzzleIdMin = config getInt "selector.puzzle_id_min"
@@ -100,10 +104,10 @@ final class Env(
     }
   }
 
-  private[puzzle] lazy val puzzleColl: Map[Variant, Coll] = Map(Standard -> db(CollectionPuzzle), Frisian -> db(CollectionPuzzleFrisian), Russian -> db(CollectionPuzzleRussian))
-  private[puzzle] lazy val roundColl: Map[Variant, Coll] = Map(Standard -> db(CollectionRound), Frisian -> db(CollectionRoundFrisian), Russian -> db(CollectionRoundRussian))
-  private[puzzle] lazy val voteColl: Map[Variant, Coll] = Map(Standard -> db(CollectionVote), Frisian -> db(CollectionVoteFrisian), Russian -> db(CollectionVoteRussian))
-  private[puzzle] lazy val headColl: Map[Variant, Coll] = Map(Standard -> db(CollectionHead), Frisian -> db(CollectionHeadFrisian), Russian -> db(CollectionHeadRussian))
+  private[puzzle] lazy val puzzleColl: Map[Variant, Coll] = Map(Standard -> db(CollectionPuzzle), Frisian -> db(CollectionPuzzleFrisian), Russian -> db(CollectionPuzzleRussian), Thai -> db(CollectionPuzzleThai))
+  private[puzzle] lazy val roundColl: Map[Variant, Coll] = Map(Standard -> db(CollectionRound), Frisian -> db(CollectionRoundFrisian), Russian -> db(CollectionRoundRussian), Thai -> db(CollectionRoundThai))
+  private[puzzle] lazy val voteColl: Map[Variant, Coll] = Map(Standard -> db(CollectionVote), Frisian -> db(CollectionVoteFrisian), Russian -> db(CollectionVoteRussian), Thai -> db(CollectionVoteThai))
+  private[puzzle] lazy val headColl: Map[Variant, Coll] = Map(Standard -> db(CollectionHead), Frisian -> db(CollectionHeadFrisian), Russian -> db(CollectionHeadRussian), Thai -> db(CollectionHeadThai))
 }
 
 object Env {

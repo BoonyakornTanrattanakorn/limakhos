@@ -148,7 +148,15 @@ object PerfType {
     iconChar = ''
   )
 
-  val all: List[PerfType] = List(UltraBullet, Bullet, Blitz, Rapid, Classical, Correspondence, Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian, Puzzle, PuzzleFrisian, PuzzleRussian)
+  case object PuzzleThai extends PerfType(
+    24,
+    key = "puzzlethai",
+    name = "Thai training",
+    title = "Thai training puzzles",
+    iconChar = 'C'
+  )
+
+  val all: List[PerfType] = List(UltraBullet, Bullet, Blitz, Rapid, Classical, Correspondence, Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian, Puzzle, PuzzleFrisian, PuzzleRussian, PuzzleThai)
   val byKey = all map { p => (p.key, p) } toMap
   val byId = all map { p => (p.id, p) } toMap
 
@@ -164,7 +172,7 @@ object PerfType {
   def id2key(id: Perf.ID): Option[Perf.Key] = byId get id map (_.key)
 
   val nonPuzzle: List[PerfType] = List(UltraBullet, Bullet, Blitz, Rapid, Classical, Correspondence, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian)
-  val nonGame: List[PerfType] = List(Puzzle, PuzzleFrisian, PuzzleRussian)
+  val nonGame: List[PerfType] = List(Puzzle, PuzzleFrisian, PuzzleRussian, PuzzleThai)
   val leaderboardable: List[PerfType] = List(Bullet, Blitz, Rapid, Classical, UltraBullet, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian)
   val variants: List[PerfType] = List(Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian)
   val variantsPlus: List[PerfType] = List(Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian)
@@ -205,6 +213,7 @@ object PerfType {
     case draughts.variant.Standard => Puzzle.some
     case draughts.variant.Frisian => PuzzleFrisian.some
     case draughts.variant.Russian => PuzzleRussian.some
+    case draughts.variant.Thai => PuzzleThai.some
     case _ => none
   }
 

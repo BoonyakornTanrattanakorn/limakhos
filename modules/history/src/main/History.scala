@@ -1,6 +1,6 @@
 package lidraughts.history
 
-import draughts.variant.{ Variant, Standard, Frisian, Russian }
+import draughts.variant.{ Variant, Standard, Frisian, Russian, Thai }
 import lidraughts.rating.PerfType
 
 case class History(
@@ -36,6 +36,7 @@ case class History(
     case PerfType.Puzzle => puzzle(Standard)
     case PerfType.PuzzleFrisian => puzzle(Frisian)
     case PerfType.PuzzleRussian => puzzle(Russian)
+    case PerfType.PuzzleThai => puzzle(Thai)
     case PerfType.UltraBullet => ultraBullet
     case x => sys error s"No history for perf $x"
   }
@@ -73,7 +74,8 @@ object History {
         puzzle = Map(
           Standard -> ratingsMap("puzzle"),
           Frisian -> ratingsMap("puzzlefrisian"),
-          Russian -> ratingsMap("puzzlerussian")
+          Russian -> ratingsMap("puzzlerussian"),
+          Thai -> ratingsMap("puzzlethai")
         )
       )
     }
