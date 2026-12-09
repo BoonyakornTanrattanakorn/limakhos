@@ -29,7 +29,9 @@ final class DraughtsnetApi(
   import JsonApi.Request.{ PartialAnalysis, CompleteAnalysis }
   import BSONHandlers._
 
-  def keyExists(key: Client.Key) = repo.getEnabledClient(key).map(_.isDefined)
+  def keyExists(key: Client.Key) =
+    if (offlineMode) fuTrue
+    else repo.getEnabledClient(key).map(_.isDefined)
 
   def authenticateClient(req: JsonApi.Request, ip: IpAddress): Fu[Try[Client]] = {
     if (offlineMode) repo.getOfflineClient map some

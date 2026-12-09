@@ -244,14 +244,16 @@ module.exports = function(cfg, element) {
           return 'thai'
         case '12':
           return 'brazilian'
+        case '1':
+          return 'standard'
       }
-      return 'standard';
+      return 'thai';
     }
     var showRating = function() {
       var timeMode = $timeModeSelect.val();
       let realVariant = $variantSelect.val();
       if (realVariant == '3' && $fenVariantSelect.val() != '1') {
-        realVariant = $fenVariantSelect.val();
+        realVariant = $fenVariantSelect.val() || '13';
       }
       var key;
       if (realVariant == '1' || realVariant == '3') {

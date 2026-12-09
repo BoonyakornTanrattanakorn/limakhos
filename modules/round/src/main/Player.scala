@@ -135,8 +135,8 @@ private[round] final class Player(
 
   private def applyUci(game: Game, uci: Uci, blur: Boolean, metrics: MoveMetrics, finalSquare: Boolean = false): Valid[MoveResult] =
     (uci match {
-      case Uci.Move(orig, dest, prom, _) =>
-        game.draughts(orig, dest, prom, metrics, finalSquare) map {
+      case Uci.Move(orig, dest, prom, captures) =>
+        game.draughts(orig, dest, prom, metrics, finalSquare, captures) map {
           case (ncg, move) => ncg -> move
         }
       case _ => s"Could not apply move: $uci".failureNel

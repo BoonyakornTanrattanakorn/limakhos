@@ -14,14 +14,14 @@ sealed trait Advice {
   def cp = info.cp
   def win = info.win
 
-  def makeComment(withEval: Boolean, withBestMove: Boolean): String =
+  def makeComment(withEval: Boolean, withBestMove: Boolean, formatMove: String => String = identity): String =
     withEval.??(evalComment ?? { c => s"($c) " }) +
       (this match {
         case WinAdvice(seq, _, _, _) => seq.desc
         case CpAdvice(judgment, _, _) => judgment.toString
       }) + "." + {
         withBestMove ?? {
-          info.variation.headOption ?? { move => s" Best move was $move." }
+          info.variation.headOption ?? { move => s" Best move was ${formatMove(move)}." }
         }
       }
 
