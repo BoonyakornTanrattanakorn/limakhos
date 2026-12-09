@@ -144,6 +144,7 @@ export interface ApiEnd {
     black: number;
   };
   boosted: boolean;
+  threefold?: boolean;
   clock?: {
     wc: Centis;
     bc: Centis;

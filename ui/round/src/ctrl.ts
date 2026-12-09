@@ -445,6 +445,7 @@ export default class RoundController {
     d.game.winner = o.winner;
     d.game.status = o.status;
     d.game.boosted = o.boosted;
+    if (o.threefold !== undefined) d.game.threefold = o.threefold;
     this.userJump(round.lastPly(d));
     this.draughtsground.stop();
     if (o.ratingDiff) {

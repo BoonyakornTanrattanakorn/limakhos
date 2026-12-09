@@ -184,6 +184,7 @@ object Event {
           Color.Black.name -> rds.black
         )
       }).add("boosted" -> game.boosted)
+        .add("threefold" -> (game.variant.thai && game.drawn && game.history.threefoldRepetition).option(true))
   }
 
   case object Reload extends Empty {

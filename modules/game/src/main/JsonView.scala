@@ -23,7 +23,7 @@ final class JsonView(rematchOf: Game.ID => Option[Game.ID]) {
     "source" -> game.source,
     "status" -> game.status,
     "createdAt" -> game.createdAt
-  ).add("threefold" -> game.threefoldClaimable)
+  ).add("threefold" -> (game.threefoldClaimable || (game.variant.thai && game.drawn && game.history.threefoldRepetition)))
     .add("boosted" -> game.boosted)
     .add("tournamentId" -> game.tournamentId)
     .add("swissId" -> game.swissId)
