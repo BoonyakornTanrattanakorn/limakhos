@@ -59,7 +59,7 @@ export function renderTablePlay(ctrl: RoundController) {
       (ctrl.canTimeOut() ? (ctrl.timeOutConfirm ? button.timeOutConfirm(ctrl) : button.timeOutButton(ctrl)) :
       button.standard(ctrl, game.takebackable, 'i', 'proposeATakeback', 'takeback-yes', ctrl.takebackYes)),
       ctrl.timeOutConfirm ? button.timeOutConfirmChoice(ctrl) : null,
-      ctrl.timeOutConfirm ? null : ctrl.drawConfirm ? button.drawConfirm(ctrl) : button.standard(ctrl, ctrl.canOfferDraw, '2', drawHint, 'draw-yes', () => ctrl.offerDraw(true), drawHintArg),
+      ctrl.timeOutConfirm ? null : d.game.variant.key === 'thai' ? null : ctrl.drawConfirm ? button.drawConfirm(ctrl) : button.standard(ctrl, ctrl.canOfferDraw, '2', drawHint, 'draw-yes', () => ctrl.offerDraw(true), drawHintArg),
       ctrl.timeOutConfirm ? null : ctrl.resignConfirm ? button.resignConfirm(ctrl) : button.standard(ctrl, game.resignable, 'b', 'resign', 'resign-confirm', () => ctrl.resign(true)),
       replay.analysisButton(ctrl)
     ],
