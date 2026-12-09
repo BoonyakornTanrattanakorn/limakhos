@@ -149,22 +149,16 @@ trait SetupHelper { self: I18nHelper with GameHelper =>
   def translatedVariantChoices(implicit ctx: Context): List[SelectChoice] =
     translatedVariantChoices(encodeId)
 
+  // Limakhos offers Thai only; the other variants are hidden from every choice list
   def translatedVariantChoices(encode: Variant => String)(implicit ctx: Context): List[SelectChoice] = List(
-    (encode(draughts.variant.Standard), trans.standard.txt(), trans.variantTitleStandard.txt().some)
+    variantTuple(encode)(draughts.variant.Thai)
   )
 
   def translatedVariantChoicesWithVariants(implicit ctx: Context): List[SelectChoice] =
     translatedVariantChoicesWithVariants(encodeId)
 
   def translatedVariantChoicesWithVariants(encode: Variant => String)(implicit ctx: Context) =
-    translatedVariantChoices(encode) ::: List(
-      draughts.variant.Frisian,
-      draughts.variant.Frysk,
-      draughts.variant.Antidraughts,
-      draughts.variant.Breakthrough,
-      draughts.variant.Russian,
-      draughts.variant.Brazilian
-    ).map(variantTuple(encode))
+    translatedVariantChoices(encode)
 
   def translatedVariantChoicesWithFen(implicit ctx: Context) =
     translatedVariantChoices(ctx) :+
@@ -172,16 +166,10 @@ trait SetupHelper { self: I18nHelper with GameHelper =>
 
   def translatedAiVariantChoices(implicit ctx: Context) =
     translatedVariantChoices(ctx) :+
-      variantTupleId(draughts.variant.Frisian) :+
-      variantTupleId(draughts.variant.Frysk) :+
-      variantTupleId(draughts.variant.Antidraughts) :+
-      variantTupleId(draughts.variant.Breakthrough) :+
       variantTupleId(draughts.variant.FromPosition)
 
   def translatedFromPositionVariantChoices(implicit ctx: Context) = List(
-    (encodeId(draughts.variant.Standard), fromPositionVariantName(trans.standard.txt()), trans.variantTitleStandard.txt().some),
-    fromPositionVariantTupleId(draughts.variant.Russian),
-    fromPositionVariantTupleId(draughts.variant.Brazilian)
+    fromPositionVariantTupleId(draughts.variant.Thai)
   )
 
   def translatedVariantChoicesWithVariantsAndFen(implicit ctx: Context) =

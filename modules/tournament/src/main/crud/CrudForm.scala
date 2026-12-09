@@ -111,7 +111,7 @@ object CrudForm {
     clockTime = clockTimeDefault,
     clockIncrement = clockIncrementDefault,
     minutes = minuteDefault,
-    variant = draughts.variant.Standard.id,
+    variant = draughts.variant.Thai.id,
     positionStandard = draughts.variant.Standard.initialFen.some,
     positionRussian = draughts.variant.Russian.initialFen.some,
     positionBrazilian = draughts.variant.Brazilian.initialFen.some,

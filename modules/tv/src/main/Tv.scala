@@ -71,7 +71,7 @@ object Tv {
       name = "Top Rated",
       icon = "C",
       secondsSinceLastMove = freshBlitz,
-      filters = Seq(rated(1600), standard, noBot)
+      filters = Seq(rated, variant(V.Thai), noBot) // Limakhos: Thai only
     )
     case object Bullet extends Channel(
       name = S.Bullet.name,
@@ -133,6 +133,12 @@ object Tv {
       secondsSinceLastMove = freshBlitz,
       filters = Seq(variant(V.Brazilian), noBot)
     )
+    case object Thai extends Channel(
+      name = V.Thai.name,
+      icon = P.Thai.iconChar.toString,
+      secondsSinceLastMove = freshBlitz,
+      filters = Seq(variant(V.Thai), noBot)
+    )
     case object UltraBullet extends Channel(
       name = S.UltraBullet.name,
       icon = P.UltraBullet.iconChar.toString,
@@ -151,12 +157,10 @@ object Tv {
       secondsSinceLastMove = freshBlitz,
       filters = Seq(computerFromInitialPosition)
     )
+    // Limakhos: only Thai channels are listed (the other channel objects stay in the code)
     val all = List(
       Best,
-      Bullet, Blitz, Rapid, Classical,
-      Frisian, Frysk, Antidraughts, Breakthrough,
-      Russian, Brazilian,
-      UltraBullet,
+      Thai,
       Bot, Computer
     )
     val byKey = all.map { c => c.key -> c }.toMap

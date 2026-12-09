@@ -172,7 +172,7 @@ object Challenge {
       case TimeControl.Correspondence(d) => d.some
       case _ => none
     }).orElse {
-      (variant == FromPosition) option perfTypeOf(draughts.variant.Standard, timeControl)
+      (variant == FromPosition) option perfTypeOf(draughts.variant.Thai, timeControl)
     }.|(PerfType.Correspondence)
 
   private val idSize = 8
@@ -186,7 +186,8 @@ object Challenge {
   private val fromPositionVariants = Set[Variant](
     draughts.variant.FromPosition,
     draughts.variant.Russian,
-    draughts.variant.Brazilian
+    draughts.variant.Brazilian,
+    draughts.variant.Thai
   )
 
   def make(
@@ -212,7 +213,7 @@ object Challenge {
       case Some(v) if fromPositionVariants(variant) =>
         if (variant.fromPosition && v.standard) FromPosition
         else v
-      case _ => variant
+      case _ => if (variant.fromPosition) draughts.variant.Thai else variant
     }
     val finalInitialFen =
       fromPositionVariants(finalVariant) ?? {

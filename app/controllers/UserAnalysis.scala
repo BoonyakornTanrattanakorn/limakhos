@@ -3,7 +3,7 @@ package controllers
 import draughts.format.Forsyth.SituationPlus
 import draughts.format.{ FEN, Forsyth }
 import draughts.Situation
-import draughts.variant.{ Variant, Standard, FromPosition }
+import draughts.variant.{ Variant, Standard, Thai, FromPosition }
 import play.api.libs.json.Json
 import play.api.mvc._
 import scala.concurrent.duration._
@@ -19,19 +19,19 @@ import views._
 
 object UserAnalysis extends LidraughtsController with TheftPrevention {
 
-  def index = load("", Standard)
+  def index = load("", Thai)
 
   def parse(arg: String) = arg.split("/", 2) match {
     case Array(key) => Variant(key) match {
       case Some(variant) => load("", variant)
-      case _ => load(arg, Standard)
+      case _ => load(arg, Thai)
     }
     case Array(key, fen) => Variant.byKey get key match {
       case Some(variant) => load(fen, variant)
-      case _ if fen == Standard.initialFen => load(arg, Standard)
+      case _ if fen == Thai.initialFen => load(arg, Thai)
       case _ => load(arg, FromPosition)
     }
-    case _ => load("", Standard)
+    case _ => load("", Thai)
   }
 
   def load(urlFen: String, variant: Variant) = Open { implicit ctx =>

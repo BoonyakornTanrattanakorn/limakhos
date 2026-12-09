@@ -387,8 +387,12 @@ object Variant {
   val byId = all map { v => (v.id, v) } toMap
   val byKey = all map { v => (v.key, v) } toMap
 
-  // Thai is not offered anywhere in the UI yet (Phase 2 of the Limakhos migration)
-  val allVariants = all.filter(v => v != FromPosition && v != Thai)
+  // Limakhos offers Thai only. The other variants stay in `all` (ids, keys and game types keep resolving, stored
+  // games keep loading) but are hidden from every list that drives the UI.
+  val allVariants = List[Variant](Thai)
+
+  // what new games, forms and tools fall back to (`default` stays Standard: it is what stored data decodes to)
+  val defaultPlayable: Variant = Thai
 
   val default = Standard
 

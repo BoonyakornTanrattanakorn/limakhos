@@ -177,7 +177,7 @@ final class Env(
     socketMap = socketMap
   )))
 
-  TournamentScheduler.start(system, api)
+  if (config getBoolean "scheduler.enabled") TournamentScheduler.start(system, api)
 
   TournamentInviter.start(system.lidraughtsBus, api, notifyApi)
 

@@ -33,15 +33,7 @@ case class FilterConfig(
 
 object FilterConfig {
 
-  val variants = List(
-    draughts.variant.Standard,
-    draughts.variant.Frisian,
-    draughts.variant.Antidraughts,
-    draughts.variant.Frysk,
-    draughts.variant.Breakthrough,
-    draughts.variant.Russian,
-    draughts.variant.Brazilian
-  )
+  val variants = List[draughts.variant.Variant](draughts.variant.Thai)
 
   val modes = Mode.all
   val speeds = Speed.all

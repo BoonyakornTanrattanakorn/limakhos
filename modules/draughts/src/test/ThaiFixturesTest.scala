@@ -212,11 +212,13 @@ class ThaiNumberingTest extends DraughtsTest {
       Thai.boardSize.pos.algebraic(ThaiNumbering.tcaToField(5)) must beSome("h2")
     }
 
-    "be registered as a variant but not offered yet" in {
+    "be registered as a variant and the only one offered" in {
       Variant.byKey.get("thai") must beSome(Thai)
       Variant(13) must beSome(Thai)
       Variant.byGameType(27) must beSome(Thai)
-      Variant.allVariants must not contain Thai
+      Variant.allVariants must_== List(Thai)
+      Variant.defaultPlayable must_== Thai
+      Variant.default must_== draughts.variant.Standard // what stored games without a variant decode to
     }
   }
 }
