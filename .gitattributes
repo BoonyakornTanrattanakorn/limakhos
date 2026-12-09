@@ -5,3 +5,7 @@ docker/** text eol=lf
 *.sh text eol=lf
 .dockerignore text eol=lf
 .gitattributes text eol=lf
+
+# Thai fixtures are byte-exact copies of the makhos-core output.
+modules/draughts/src/test/resources/thai/*.json -text
+modules/draughts/src/test/resources/thai/*.md -text

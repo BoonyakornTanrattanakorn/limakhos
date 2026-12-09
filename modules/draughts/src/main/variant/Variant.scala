@@ -34,6 +34,7 @@ abstract class Variant private[variant] (
   def breakthrough = this == Breakthrough
   def russian = this == Russian
   def brazilian = this == Brazilian
+  def thai = this == Thai
   def fromPosition = this == FromPosition
 
   def frisianVariant = frisian || frysk
@@ -382,11 +383,12 @@ object Variant {
     Left
   )
 
-  val all = List(Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian, FromPosition)
+  val all = List(Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian, Thai, FromPosition)
   val byId = all map { v => (v.id, v) } toMap
   val byKey = all map { v => (v.key, v) } toMap
 
-  val allVariants = all.filter(FromPosition !=)
+  // Thai is not offered anywhere in the UI yet (Phase 2 of the Limakhos migration)
+  val allVariants = all.filter(v => v != FromPosition && v != Thai)
 
   val default = Standard
 

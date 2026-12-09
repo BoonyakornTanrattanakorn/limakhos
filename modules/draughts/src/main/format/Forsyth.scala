@@ -27,7 +27,8 @@ object Forsyth {
 
       situation withHistory {
         val history = DraughtsHistory(
-          positionHashes = Array.empty,
+          // Thai counts repetitions of the start position too, so it is recorded
+          positionHashes = if (variant.thai) Hash(situation) else Array.empty,
           variant = variant
         )
         if (variant.frisianVariant) {
@@ -53,7 +54,7 @@ object Forsyth {
       val fullMoveNumber = splitted find { s => s.length > 1 && s.charAt(0) == 'F' } flatMap { s => parseIntOption(s drop 1) } map (_ max 1 min 500)
       val halfMoveClock = splitted find { s => s.length > 1 && s.charAt(0) == 'H' } flatMap { s => parseIntOption(s drop 1) } map (_ max 0 min 100)
       SituationPlus(
-        halfMoveClock.map(sit.history.setHalfMoveClock).fold(sit)(sit.withHistory),
+        halfMoveClock.map(clock => sit.history.setHalfMoveClock(clock, keepCurrent = variant.thai)).fold(sit)(sit.withHistory),
         fullMoveNumber | 1
       )
     }

@@ -42,8 +42,11 @@ case class DraughtsHistory(
   def halfMoveClock = math.max(0, (positionHashes.length / Hash.size) - 1)
 
   // generates random positionHashes to satisfy the half move clock
-  def setHalfMoveClock(v: Int) =
-    copy(positionHashes = DraughtsHistory.spoofHashes(v + 1))
+  // keepCurrent: the hash of the current position stays the newest entry, the spoofed clock entries are older (it still counts for repetitions)
+  def setHalfMoveClock(v: Int, keepCurrent: Boolean = false) =
+    copy(positionHashes =
+      if (keepCurrent && positionHashes.length == Hash.size) positionHashes ++ DraughtsHistory.spoofHashes(v)
+      else DraughtsHistory.spoofHashes(v + 1))
 
   /**
    * Checks for threefold repetition, does not apply to frisian draughts
