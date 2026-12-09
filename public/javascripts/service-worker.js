@@ -1,8 +1,8 @@
 self.addEventListener('push', event => {
   const data = event.data.json();
   return self.registration.showNotification(data.title, {
-    badge: 'https://lidraughts.org/assets/images/logo.256.png',
-    icon: 'https://lidraughts.org/assets/images/logo.256.png',
+    badge: '/assets/images/logo.256.png',
+    icon: '/assets/images/logo.256.png',
     body: data.body,
     tag: data.tag,
     data: data.payload,

@@ -155,7 +155,7 @@
   <string name="logOut">Đăng xuất</string>
   <string name="signIn">Đăng nhập</string>
   <string name="youMustSignInToJoinIt">Bạn phải %s để tham gia</string>
-  <string name="newToLidraughts">Mới sử dụng Lidraughts?</string>
+  <string name="newToLidraughts">Mới sử dụng Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Bạn cần một tài khoản để thực hiện điều này</string>
   <string name="signUp">Đăng kí</string>
   <string name="signupEmailHint">Chúng tôi chỉ sử dụng nó cho việc khôi phục mật khẩu.</string>
@@ -475,8 +475,8 @@ phân tích bằng máy tính, trò chuyện trong ván đấu và có một URL
   <string name="linkSuggestions">Chẳng hạn như Twitter, Facebook, GitHub, Lichess,...
 Một đường dẫn mỗi dòng</string>
   <string name="inlineNotation">Ký hiệu bên trong bàn cờ</string>
-  <string name="watchLidraughtsTV">Xem Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Các ván trước đó được lên Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Xem Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Các ván trước đó được lên Limakhos TV</string>
   <string name="collection">Danh mục</string>
   <string name="customGamesCollection">Bộ sưu tập ván cờ tùy chỉnh</string>
   <string name="editCollection">Chỉnh sửa bộ sưu tập</string>
@@ -491,15 +491,15 @@ Một đường dẫn mỗi dòng</string>
   <string name="activeToday">Hoạt động hôm nay</string>
   <string name="activePlayers">Các kỳ thủ tích cực</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Lưu ý, ván cờ có xếp hạng nhưng không tính thời gian!</string>
-  <string name="standardFmjdRegulationsWithDrawingRules">Các ván cờ tiêu chuẩn trên lidraughts tuân theo các quy tắc của cờ đam quốc tế do FMJD đặt ra. Điều này bao gồm các quy tắc hòa tự động áp dụng khi chỉ còn một vài quân trên bàn cờ.</string>
-  <string name="exploreDraughtsVariants">Các biến thể của cờ đam sử dụng các biến thể của các quy tắc này hoặc có thể giới thiệu toàn bộ cơ chế trò chơi mới. Hãy suy nghĩ sáng tạo và khám phá các biến thể mà lidraughts mang lại!</string>
+  <string name="standardFmjdRegulationsWithDrawingRules">Các ván cờ tiêu chuẩn trên Limakhos tuân theo các quy tắc của cờ đam quốc tế do FMJD đặt ra. Điều này bao gồm các quy tắc hòa tự động áp dụng khi chỉ còn một vài quân trên bàn cờ.</string>
+  <string name="exploreDraughtsVariants">Các biến thể của cờ đam sử dụng các biến thể của các quy tắc này hoặc có thể giới thiệu toàn bộ cơ chế trò chơi mới. Hãy suy nghĩ sáng tạo và khám phá các biến thể mà Limakhos mang lại!</string>
   <string name="rulesAndVariants">Luật chơi &amp; Các biến thể</string>
   <string name="training">Câu đố</string>
   <string name="yourPuzzleRatingX">Hệ số giải câu đố của bạn: %s</string>
   <string name="findTheBestMoveForWhite">Tìm nước tối ưu cho Trắng.</string>
   <string name="findTheBestMoveForBlack">Tìm nước tối ưu cho Đen.</string>
   <string name="toTrackYourProgress">Theo dõi tiến trình của bạn:</string>
-  <string name="trainingSignupExplanation">Lidraughts sẽ cung cấp những câu đố phù hợp với kỹ năng của bạn, tạo nên hiệu quả đào tạo tốt hơn.</string>
+  <string name="trainingSignupExplanation">Limakhos sẽ cung cấp những câu đố phù hợp với kỹ năng của bạn, tạo nên hiệu quả đào tạo tốt hơn.</string>
   <string name="puzzleId">Câu đố số %s</string>
   <string name="puzzleOfTheDay">Câu đố của ngày</string>
   <string name="clickToSolve">Nhấn để giải</string>
@@ -511,7 +511,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="butYouCanKeepTrying">Nhưng bạn có thể thử lại.</string>
   <string name="success">Thành công</string>
   <string name="wasThisPuzzleAnyGood">Câu đố này có thú vị không?</string>
-  <string name="pleaseVotePuzzle">Giúp Lidraughts cải thiện bằng cách bình chọn, dùng mũi tên lên hoặc xuống:</string>
+  <string name="pleaseVotePuzzle">Giúp Limakhos cải thiện bằng cách bình chọn, dùng mũi tên lên hoặc xuống:</string>
   <string name="thankYou">Cảm ơn!</string>
   <string name="ratingX">Hệ số: %s</string>
   <string name="hidden">ẩn</string>
@@ -631,7 +631,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="itsYourTurn">Đến lượt bạn!</string>
   <string name="unauthorizedError">Không có quyền truy cập.</string>
   <string name="noInternetConnection">Không có kết nối mạng. Bạn vẫn có thể chơi ngoại tuyến từ mục lục.</string>
-  <string name="connectedToLidraughts">Bây giờ bạn đã kết nối với lidraughts.org</string>
+  <string name="connectedToLidraughts">Bây giờ bạn đã kết nối với Limakhos</string>
   <string name="signedOut">Bạn đã đăng xuất</string>
   <string name="loginSuccessful">Bây giờ bạn đã đăng nhập thành công</string>
   <string name="opponent">Đối thủ</string>
@@ -659,7 +659,7 @@ Một đường dẫn mỗi dòng</string>
   </plurals>
   <string name="tpTimeSpentPlaying">Thời gian đã chơi: %s</string>
   <string name="watchGames">Xem các ván đấu</string>
-  <string name="tpTimeSpentOnTV">Thời gian được lên Lidraughts TV: %s</string>
+  <string name="tpTimeSpentOnTV">Thời gian được lên Limakhos TV: %s</string>
   <string name="watch">Xem</string>
   <string name="videoLibrary">Thư viện video</string>
   <string name="streamersMenu" comment="This appears in the top menu, so try to keep it as short as possible.">Các Streamer</string>
@@ -729,7 +729,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="participantsOnly">Chỉ người tham gia</string>
   <string name="atLeastOneVariant">Chọn ít nhất một biến thể!</string>
   <string name="invalidTargetPercentage">Nhập giá trị từ 50 đến 100 hoặc để trống</string>
-  <string name="lidraughtsTournaments">Những giải đấu của Lidraughts</string>
+  <string name="lidraughtsTournaments">Những giải đấu của Limakhos</string>
   <string name="tournamentFAQ">Các câu hỏi thường gặp về giải đấu đấu trường</string>
   <string name="tournamentOfficial">Chính thức</string>
   <string name="timeBeforeTournamentStarts">Thời gian trước khi giải đấu bắt đầu</string>
@@ -794,8 +794,8 @@ Một đường dẫn mỗi dòng</string>
   <string name="accountClosed">Tài khoản %s đã đóng.</string>
   <string name="accountRegisteredWithoutEmail">Tài khoản %s đã đăng ký mà không cần có email.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Bằng cách đăng ký, bạn đồng ý tuân thủ %s của chúng tôi.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Độ trễ giữa bạn và Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Thời gian để tiến hành một nước đi trên máy chủ Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Độ trễ giữa bạn và Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Thời gian để tiến hành một nước đi trên máy chủ Limakhos</string>
   <string name="downloadAnnotated">Tải kèm chú thích</string>
   <string name="downloadRaw">Tải bản thô</string>
   <string name="downloadImported">Tải tệp đã được nhập</string>
@@ -812,7 +812,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="kidMode">Chế độ trẻ em</string>
   <string name="kidModeIsEnabled">Chế độ trẻ em đã được bật.</string>
   <string name="kidModeExplanation">Điều này là để an toàn. Trong chế độ trẻ em, tất cả mọi giao tiếp trên trang web đều bị vô hiệu. Kích hoạt điều này cho con của bạn và học sinh trong lớp để bảo vệ chúng khỏi những người dùng khác trên internet.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Trong chế độ trẻ em, biểu tượng Lidraughts được một biểu tượng %s để bạn biết con bạn được an toàn.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Trong chế độ trẻ em, biểu tượng Limakhos được một biểu tượng %s để bạn biết con bạn được an toàn.</string>
   <string name="enableKidMode">Kích hoạt chế độ Trẻ Em</string>
   <string name="disableKidMode">Tắt chế độ Trẻ Em</string>
   <string name="security">Bảo mật</string>
@@ -861,7 +861,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="usernameSuffixInvalid">Tên người dùng phải kết thúc với một chữ cái hoặc một số.</string>
   <string name="usernameCharsInvalid">Tên người dùng chỉ được chứa chữ cái, số, dấu gạch dưới và dấu gạch nối. Dấu gạch dưới và dấu gạch nối không được liên tiếp nhau.</string>
   <string name="usernameUnacceptable">Tên người dùng này không được chấp nhận.</string>
-  <string name="directlySupportLidraughts">Hỗ trợ trực tiếp Lidraughts</string>
+  <string name="directlySupportLidraughts">Hỗ trợ trực tiếp Limakhos</string>
   <string name="playDraughtsInStyle">Chơi cờ đam theo phong cách</string>
   <string name="draughtsBasics">Khái niệm cơ bản về cờ đam</string>
   <string name="coaches">Huấn luyện viên</string>
@@ -876,7 +876,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="error.unknown">Giá trị không hợp lệ</string>
   <string name="error.pattern">Chứa các ký tự không hợp lệ</string>
   <string name="error.eventName">Chứa các ký tự không hợp lệ. Chỉ chấp nhận các chữ cái, số và dấu câu thông thường.</string>
-  <string name="mustNotContainLidraughts">Không được chứa \"lidraughts\"</string>
+  <string name="mustNotContainLidraughts">Không được chứa \"Limakhos\"</string>
   <string name="mustNotContainATitleThatIsNotVerified">Không được chứa tiêu đề chưa được xác minh cho tài khoản của bạn</string>
   <string name="custom">Tuỳ chỉnh</string>
   <string name="notifications">Thông báo</string>
@@ -970,11 +970,11 @@ Một đường dẫn mỗi dòng</string>
   <string name="tryToWin">Cố gắng thắng (hoặc ít nhất hòa) mỗi ván mà bạn chơi.</string>
   <string name="resignLostGames">Đầu hàng những ván chắc chắn thua (đừng để đồng hồ chạy đến khi hết giờ).</string>
   <string name="temporaryInconvenience">Chúng tôi rất tiếc vì những bất tiện tạm thời này,</string>
-  <string name="wishYouGreatGames">và chúc bạn có những ván đấu tuyệt vời trên lidraughts.org.</string>
+  <string name="wishYouGreatGames">và chúc bạn có những ván đấu tuyệt vời trên Limakhos.</string>
   <string name="thankYouForReading">Cảm ơn bạn vì đã đọc!</string>
   <string name="lifetimeScore">Tổng điểm đối đầu</string>
   <string name="currentMatchScore">Tỷ số của lần đối đầu hiện tại</string>
-  <string name="welcomeToLidraughts">Chào mừng đến với lidraughts.org!</string>
+  <string name="welcomeToLidraughts">Chào mừng đến với Limakhos!</string>
   <string name="thisIsYourProfilePage">Đây là trang hồ sơ của bạn.</string>
   <string name="wouldYouLikeToX">Bạn có muốn %s?</string>
   <string name="improveIt" comment="Is included in wouldYouLikeToX as a link. Both together make the question: &#34;Would you like to improve it?&#34;">cải thiện nó</string>
@@ -983,7 +983,7 @@ Một đường dẫn mỗi dòng</string>
   <string name="improveWithDraughtsTacticsPuzzles">Cải thiện với các câu đố cờ đam chiến thuật</string>
   <string name="playTheAI">Chơi với trí tuệ nhân tạo</string>
   <string name="playOpponentsWorldwide">Chơi với các đối thủ từ khắp nơi trên thế giới</string>
-  <string name="followFriends">Theo dõi bạn bè của bạn trên Lidraughts</string>
+  <string name="followFriends">Theo dõi bạn bè của bạn trên Limakhos</string>
   <string name="playInTournaments">Chơi trong các giải đấu</string>
   <string name="learnFromStudies">Học từ nghiên cứu</string>
   <string name="configureLidraughts">Định cấu hình lidraught theo ý thích của bạn</string>

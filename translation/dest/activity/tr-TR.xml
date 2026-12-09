@@ -3,8 +3,8 @@
   <string name="activity">Son Etkinlikler</string>
   <string name="hostedALiveStream">Canlı yayın yaptı</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">lidraughts.org\'u %1$s aylığına %2$s olarak destekledi</item>
-    <item quantity="other">lidraughts.org\'u %1$s aylığına %2$s olarak destekledi</item>
+    <item quantity="one">Limakhos\'u %1$s aylığına %2$s olarak destekledi</item>
+    <item quantity="other">Limakhos\'u %1$s aylığına %2$s olarak destekledi</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">%2$s üzerine %1$s alıştırma yaptı</item>
@@ -66,7 +66,7 @@
     <item quantity="one">%3$s oyun oynayarak %4$s turnuvasında %1$s. oldu (en iyi%2$s%% içinde)</item>
     <item quantity="other">%3$s oyun oynayarak %4$s turnuvasında %1$s. oldu (en iyi %2$s%% içinde)</item>
   </plurals>
-  <string name="signedUp">lidraughts.org\'a üye oldu</string>
+  <string name="signedUp">Limakhos\'a üye oldu</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">%s takıma katıldı</item>
     <item quantity="other">%s takıma katıldı</item>

@@ -41,17 +41,17 @@ ${Mailgun.txt.serviceNote}
     val profileUrl = s"$baseUrl/@/${user.username}"
     val body = s"""Hello,
 
-Thank you for confirming your $title title on lidraughts.org.
+Thank you for confirming your $title title on Limakhos.
 It is now visible on your profile page: ${baseUrl}/@/${user.username}.
 
 Regards,
 
-The lidraughts team
+The Limakhos team
 """
 
     mailgun send Mailgun.Message(
       to = email,
-      subject = s"$title title confirmed on lidraughts.org",
+      subject = s"$title title confirmed on Limakhos",
       text = s"""
 $body
 
@@ -66,17 +66,17 @@ ${Mailgun.txt.serviceNote}
       _ ?? { email =>
         val body = s"""Hello,
 
-It is our pleasure to welcome you as a certified lidraughts coach.
+It is our pleasure to welcome you as a certified Limakhos coach.
 Your coach profile awaits you on ${baseUrl}/coach/edit.
 
 Regards,
 
-The lidraughts team
+The Limakhos team
 """
 
         mailgun send Mailgun.Message(
           to = email,
-          subject = "Coach profile unlocked on lidraughts.org",
+          subject = "Coach profile unlocked on Limakhos",
           text = s"""
 $body
 
@@ -107,7 +107,7 @@ will enjoy swift and powerful analysis for their games.
 
 Regards,
 
-The lidraughts team
+The Limakhos team
 """
 
     mailgun send Mailgun.Message(

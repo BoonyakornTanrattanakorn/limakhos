@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Přispět</string>
-  <string name="lidraughtsPatron">Lidraughts Patron</string>
+  <string name="lidraughtsPatron">Limakhos Patron</string>
   <string name="freeAccount">Účet zdarma</string>
-  <string name="becomePatron">Staňte se Lidraughts Patronem</string>
-  <string name="xBecamePatron">%s se stal Lidraughts Patronem</string>
+  <string name="becomePatron">Staňte se Limakhos Patronem</string>
+  <string name="xBecamePatron">%s se stal Limakhos Patronem</string>
   <string name="newPatrons">Noví Patroni</string>
   <string name="noAdsNoSubs">Žádné reklamy, žádné předplatné, ale otevřený kód a vášeň.</string>
   <string name="thankYou">Děkujeme za váš příspěvek!</string>
   <string name="youHaveLifetime">Máte doživotní Patron účet. To je docela úžasné!</string>
   <string name="patronUntil">Máte Patron účet do %s.</string>
   <string name="ifNotRenewed">Pokud nedojde k obnoveni, budete poníženi na variantu zdarma.</string>
-  <string name="weRelyOnSupport">Spoléháme na podporu lidí, jako jste Vy, aby nám to umožnili. Pokud se vám líbí používání Lidraughts, zvažte prosím podporu tím, že přispějete a stanete se Patronem!</string>
+  <string name="weRelyOnSupport">Spoléháme na podporu lidí, jako jste Vy, aby nám to umožnili. Pokud se vám líbí používání Limakhos, zvažte prosím podporu tím, že přispějete a stanete se Patronem!</string>
   <string name="lifetime">Doživotní</string>
-  <string name="payLifetimeOnce">Zaplaťte %s jednou. Buďte navždy Lidraughts Patronem!</string>
-  <string name="lifetimePatron">Doživotní Lidraughts Patron</string>
+  <string name="payLifetimeOnce">Zaplaťte %s jednou. Buďte navždy Limakhos Patronem!</string>
+  <string name="lifetimePatron">Doživotní Limakhos Patron</string>
   <string name="makeExtraDonation">Poskytnout další příspěvek?</string>
   <string name="monthly">Měsíčně</string>
   <string name="recurringBilling">Opakováné účtování, obnovování vašich patroních křídel každý měsíc.</string>
@@ -24,22 +24,22 @@
   <string name="pleaseEnterAmount">Zadejte částku v EUR</string>
   <string name="withCreditCard">Platební karta</string>
   <string name="weAreSmallTeam">Jsme malý tým, takže vaše podpora dělá velké změny!</string>
-  <string name="celebratedPatrons">Slavní Patroni, kteří umožňují fungování Lidraughts</string>
+  <string name="celebratedPatrons">Slavní Patroni, kteří umožňují fungování Limakhos</string>
   <string name="whereMoneyGoes">Kam jdou ty peníze?</string>
   <string name="changeMonthlySupport">Mohu změnit/zrušit svou měsíční podporu?</string>
   <string name="otherMethods">Jiné způsoby podpory?</string>
   <string name="bitcoin">A tady je naše bitcoinová adresa: %s</string>
   <string name="patronFeatures">Jsou některé funkce vyhrazeny pro Patrony?</string>
-  <string name="noPatronFeatures">Ne, protože Lidraughts je zcela zdarma, navždy a pro všechny. To je slib.
+  <string name="noPatronFeatures">Ne, protože Limakhos je zcela zdarma, navždy a pro všechny. To je slib.
 Patroni se však blýsknou novou cool ikonou profilu.</string>
   <string name="featuresComparison">Zobrazit podrobné porovnání funkcí</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Lidraughts Patron na %s měsíc</item>
-    <item quantity="few">Lidraughts Patron na %s měsíce</item>
-    <item quantity="many">Lidraughts Patron na %s měsíců</item>
-    <item quantity="other">Lidraughts Patron na %s měsíců</item>
+    <item quantity="one">Limakhos Patron na %s měsíc</item>
+    <item quantity="few">Limakhos Patron na %s měsíce</item>
+    <item quantity="many">Limakhos Patron na %s měsíců</item>
+    <item quantity="other">Limakhos Patron na %s měsíců</item>
   </plurals>
-  <string name="youSupportWith">Podporujete lidraughts.org %s měsíčně.</string>
+  <string name="youSupportWith">Podporujete Limakhos %s měsíčně.</string>
   <string name="tyvm">Velice Vám děkujeme za vaši pomoc. Jste skvělí!</string>
   <string name="currentStatus">Aktuální stav</string>
   <string name="nextPayment">Další platba</string>
@@ -49,18 +49,18 @@ Patroni se však blýsknou novou cool ikonou profilu.</string>
   <string name="changeMonthlyAmount">Změnit měsíční částku (%s)</string>
   <string name="cancelSupport">Zrušit svou podporu</string>
   <string name="xOrY">%1$s nebo %2$s</string>
-  <string name="decideHowMuch">Rozhodněte se, jakou má pro Vás Lidraughts hodnotu:</string>
+  <string name="decideHowMuch">Rozhodněte se, jakou má pro Vás Limakhos hodnotu:</string>
   <string name="stopPayments">Odebrat kreditní kartu a zastavit platby:</string>
-  <string name="noLongerSupport">Už nepodporovat Lidraughts</string>
+  <string name="noLongerSupport">Už nepodporovat Limakhos</string>
   <string name="paymentHistory">Historie plateb</string>
   <string name="paid">Zaplaceno</string>
-  <string name="viewOthers">Zobrazit ostatní Lidraughts Patrony</string>
+  <string name="viewOthers">Zobrazit ostatní Limakhos Patrony</string>
   <string name="date">Datum</string>
   <string name="amount">Částka</string>
   <string name="transactionCompleted">Vaše transakce byla dokončena a byl vám zaslán e-mail s potvrzením za Váš příspěvek.</string>
   <string name="permanentPatron">Nyní máte trvalý Patron účet.</string>
   <string name="checkOutProfile">Podívejte se na svůj profil!</string>
-  <string name="nowLifetime">Nyní jste doživotním Lidraughts Patronem!</string>
-  <string name="nowOneMonth">Nyní jste Lidraughts Patronem na jeden měsíc!</string>
-  <string name="downgradeNextMonth">Jeden měsíc Vám NEBUDE znovu účtován poplatek a váš Lidraughts účet bude ponížen na bezplatný.</string>
+  <string name="nowLifetime">Nyní jste doživotním Limakhos Patronem!</string>
+  <string name="nowOneMonth">Nyní jste Limakhos Patronem na jeden měsíc!</string>
+  <string name="downgradeNextMonth">Jeden měsíc Vám NEBUDE znovu účtován poplatek a váš Limakhos účet bude ponížen na bezplatný.</string>
 </resources>

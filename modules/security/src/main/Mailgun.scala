@@ -84,8 +84,8 @@ ${trans.common_contact.literalTo(lang, List("https://lidraughts.org/contact")).r
     val potentialAction = div(itemprop := "potentialAction", itemscope, itemtype := "http://schema.org/ViewAction")
     def metaName(cont: String) = meta(itemprop := "name", content := cont)
     val publisher = div(itemprop := "publisher", itemscope, itemtype := "http://schema.org/Organization")
-    val noteContact = a(itemprop := "url", href := "https://lidraughts.org/contact")(
-      span(itemprop := "name")("lidraughts.org/contact")
+    val noteContact = a(itemprop := "url", href := "https://limakhos.tanrattanakorn.com/contact")(
+      span(itemprop := "name")("limakhos.tanrattanakorn.com/contact")
     )
 
     def serviceNote(implicit lang: Lang) = publisher(
@@ -104,8 +104,8 @@ ${trans.common_contact.literalTo(lang, List("https://lidraughts.org/contact")).r
 
     val noteLink = a(
       itemprop := "url",
-      href := "https://lidraughts.org/"
-    )(span(itemprop := "name")("lidraughts.org"))
+      href := "https://limakhos.tanrattanakorn.com/"
+    )(span(itemprop := "name")("Limakhos"))
 
     def url(u: String)(implicit lang: Lang) = frag(
       meta(itemprop := "url", content := u),

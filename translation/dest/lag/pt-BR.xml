@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLidraughtsLagging">O Lidraughts está com atraso?</string>
+  <string name="isLidraughtsLagging">O Limakhos está com atraso?</string>
   <string name="measurementInProgressThreeDot">Medições em andamento...</string>
   <string name="noAndYourNetworkIsGood">Não. E a sua rede é boa.</string>
   <string name="noAndYourNetworkIsBad">Não. E a sua rede está ruim.</string>
   <string name="yesItWillBeFixedSoon">Sim. Será corrigido em breve!</string>
   <string name="andNowTheLongAnswerLagComposedOfTwoValues">E agora, a resposta longa. O atraso de jogo é composto por dois valores não relacionados (quanto mais baixos melhor):</string>
-  <string name="lidraughtsServerLatency">Latência do servidor do Lidraughts</string>
-  <string name="lidraughtsServerLatencyExplanation">É o tempo que leva para processar um movimento no servidor. É o mesmo para todos, e só depende da carga do servidor. Quanto mais jogadores, mais alto fica, mas os desenvolvedores do Lidraughts dão o seu melhor para o manter baixo. Raramente excede 10 ms.</string>
-  <string name="networkBetweenLidraughtsAndYou">Rede entre Lidraughts e você</string>
-  <string name="networkBetweenLidraughtsAndYouExplanation">É o tempo que leva para enviar um movimento do seu computador para o servidor do Lidraughts e obter a resposta de volta. Depende da sua distância ao Lidraughts (França) e da qualidade da sua conexão à Internet. Os desenvolvedores do Lidraughts não podem consertar o teu WiFi nem fazer a luz andar mais rápido.</string>
+  <string name="lidraughtsServerLatency">Latência do servidor do Limakhos</string>
+  <string name="lidraughtsServerLatencyExplanation">É o tempo que leva para processar um movimento no servidor. É o mesmo para todos, e só depende da carga do servidor. Quanto mais jogadores, mais alto fica, mas os desenvolvedores do Limakhos dão o seu melhor para o manter baixo. Raramente excede 10 ms.</string>
+  <string name="networkBetweenLidraughtsAndYou">Rede entre Limakhos e você</string>
+  <string name="networkBetweenLidraughtsAndYouExplanation">É o tempo que leva para enviar um movimento do seu computador para o servidor do Limakhos e obter a resposta de volta. Depende da sua distância ao Limakhos (França) e da qualidade da sua conexão à Internet. Os desenvolvedores do Limakhos não podem consertar o teu WiFi nem fazer a luz andar mais rápido.</string>
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Você pode encontrar ambos os valores a qualquer momento, clicando em seu nome de usuário na barra superior.</string>
   <string name="lagCompensation">Compensação do atraso</string>
-  <string name="lagCompensationExplanation">O Lidraughts compensa os atrasos da rede. Isto inclui atrasos constantes e ocasionais. Existem limites e heurística baseados no controle de tempo e no atraso compensado até o momento, para que o resultado seja razoável para ambos os jogadores. Assim, ter mais atraso de rede do que seu oponente não é uma desvantagem!</string>
+  <string name="lagCompensationExplanation">O Limakhos compensa os atrasos da rede. Isto inclui atrasos constantes e ocasionais. Existem limites e heurística baseados no controle de tempo e no atraso compensado até o momento, para que o resultado seja razoável para ambos os jogadores. Assim, ter mais atraso de rede do que seu oponente não é uma desvantagem!</string>
 </resources>

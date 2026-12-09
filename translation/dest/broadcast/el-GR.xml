@@ -12,7 +12,7 @@
   <string name="fullDescriptionHelp">Προαιρετική αναλυτική περιγραφή αναμετάδοσης. %1$s είναι διαθέσιμη. Το μήκος πρέπει μικρότερο από %2$s χαρακτήρες.</string>
   <string name="sourceUrlOrGameIds">Url πηγής ή ID παιχνιδιού</string>
   <string name="sourceUrlHelp">URL για λήξη PDN ενημερώσεων. Πρέπει να είναι δημόσια προσβάσιμο μέσω διαδικτύου.</string>
-  <string name="gameIdsHelp">Εναλλακτικά, μπορείτε να εισάγετε έως 64 Lidraughts game IDs, με κενά μεταξύ τους.</string>
+  <string name="gameIdsHelp">Εναλλακτικά, μπορείτε να εισάγετε έως 64 Limakhos game IDs, με κενά μεταξύ τους.</string>
   <string name="roundNumber">Αριθμός Γύρου</string>
   <string name="startDate">Ημερομηνία έναρξης στη δική σας ζώνη ώρας</string>
   <string name="startDateHelp">Προαιρετικό, εάν γνωρίζετε πότε αρχίζει η εκδήλωση</string>

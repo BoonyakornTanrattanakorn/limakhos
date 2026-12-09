@@ -162,7 +162,7 @@
   <string name="logOut">Çıkış</string>
   <string name="signIn">Giriş</string>
   <string name="youMustSignInToJoinIt">Katılmak için %smanız gerekiyor</string>
-  <string name="newToLidraughts">Lidraughts\'da yeni misiniz?</string>
+  <string name="newToLidraughts">Limakhos\'da yeni misiniz?</string>
   <string name="youNeedAnAccountToDoThat">Bunu yapmanız için bir hesaba ihtiyacınız var</string>
   <string name="signUp">Kayıt Ol</string>
   <string name="signupEmailHint">Bunu yalnızca şifre sıfırlaması için kullanacağız.</string>
@@ -503,8 +503,8 @@
   <string name="linkSuggestions">Twitter, Facebook, GitHub, Lichess, ...
 Her satıra bir URL yazın</string>
   <string name="inlineNotation">Notasyonu aynı satırda göster</string>
-  <string name="watchLidraughtsTV">Lidraughts TV\'ye göz at</string>
-  <string name="previouslyOnLidraughtsTV">Lidraughts TV\'de bunlar da vardı;</string>
+  <string name="watchLidraughtsTV">Limakhos TV\'ye göz at</string>
+  <string name="previouslyOnLidraughtsTV">Limakhos TV\'de bunlar da vardı;</string>
   <string name="collection">Koleksiyon</string>
   <string name="customGamesCollection">Özel oyunlar koleksiyonu</string>
   <string name="editCollection">Koleksiyonu düzenle</string>
@@ -519,7 +519,7 @@ Her satıra bir URL yazın</string>
   <string name="activeToday">Bugün aktif</string>
   <string name="activePlayers">Aktif oyuncular</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Dikkat, oyun puanlı ama suresizdir.</string>
-  <string name="standardFmjdRegulationsWithDrawingRules">Lidraughts\'daki standart dama oyunları, FMJD tarafından belirlenen uluslararası dama kurallarına uyar. Bu, tahtada yalnızca birkaç taş kaldığında uygulanan otomatik beraberlik kurallarını da içerir.</string>
+  <string name="standardFmjdRegulationsWithDrawingRules">Limakhos\'daki standart dama oyunları, FMJD tarafından belirlenen uluslararası dama kurallarına uyar. Bu, tahtada yalnızca birkaç taş kaldığında uygulanan otomatik beraberlik kurallarını da içerir.</string>
   <string name="exploreDraughtsVariants">Damanın farklı varyantları bu kuralların bazı kısımlarını kullanır veya tamamen yeni oyun mekanikleri getirebilir. Alışılmışın dışında düşünün ve dama oyununun sunduğu varyantları keşfedin!</string>
   <string name="rulesAndVariants">Kurallar &amp; Varyantlar</string>
   <string name="training">Bulmacalar</string>
@@ -527,7 +527,7 @@ Her satıra bir URL yazın</string>
   <string name="findTheBestMoveForWhite">Beyaz için en iyi hamleyi bulun.</string>
   <string name="findTheBestMoveForBlack">Siyah için en iyi hamleyi bulun.</string>
   <string name="toTrackYourProgress">Gelişimini takip et:</string>
-  <string name="trainingSignupExplanation">Daha iyi alıştırma seansları için Lidraughts size seviyenize uygun bulmacalar sunacaktır.</string>
+  <string name="trainingSignupExplanation">Daha iyi alıştırma seansları için Limakhos size seviyenize uygun bulmacalar sunacaktır.</string>
   <string name="puzzleId">%s. bulmaca</string>
   <string name="puzzleOfTheDay">Günün bulmacası</string>
   <string name="clickToSolve">Çözmek için tıkla</string>
@@ -539,7 +539,7 @@ Her satıra bir URL yazın</string>
   <string name="butYouCanKeepTrying">ama denemeye devam edebilirsin.</string>
   <string name="success">Başarılı</string>
   <string name="wasThisPuzzleAnyGood">Bu bulmacayı nasıl buldun?</string>
-  <string name="pleaseVotePuzzle">Okları kullanarak oylayın, Lidraughts\'in gelişmesine yardımcı olun:</string>
+  <string name="pleaseVotePuzzle">Okları kullanarak oylayın, Limakhos\'in gelişmesine yardımcı olun:</string>
   <string name="thankYou">Teşekkürler!</string>
   <string name="ratingX">Puan: %s</string>
   <string name="hidden">gizli</string>
@@ -663,7 +663,7 @@ Her satıra bir URL yazın</string>
   <string name="itsYourTurn">Sıra sizde!</string>
   <string name="unauthorizedError">Yetkisiz erişim.</string>
   <string name="noInternetConnection">İnternet bağlantısı yok. Hâlâ menüden çevrimdışı oynayabilirsiniz.</string>
-  <string name="connectedToLidraughts">Şimdi lidraughts.org\'a bağlandınız</string>
+  <string name="connectedToLidraughts">Şimdi Limakhos\'a bağlandınız</string>
   <string name="signedOut">Zaten başarıyla çıkış yapmışsınız.</string>
   <string name="loginSuccessful">Giriş başarılı</string>
   <string name="opponent">Rakip</string>
@@ -762,7 +762,7 @@ Her satıra bir URL yazın</string>
   <string name="participantsOnly">Sadece katılımcılar</string>
   <string name="atLeastOneVariant">En az bir varyant seçin!</string>
   <string name="invalidTargetPercentage">50 ila 100 arasında bir değer girin, veya boş bırakın</string>
-  <string name="lidraughtsTournaments">Lidraughts turnuvaları</string>
+  <string name="lidraughtsTournaments">Limakhos turnuvaları</string>
   <string name="tournamentFAQ">Arena turnuvaları SSS</string>
   <string name="tournamentOfficial">Resmî</string>
   <string name="timeBeforeTournamentStarts">Turnuvanın başlama süresi</string>
@@ -828,8 +828,8 @@ Her satıra bir URL yazın</string>
   <string name="accountClosed">%s hesabı kapatılmıştır.</string>
   <string name="accountRegisteredWithoutEmail">%s hesabı e-posta olmadan kaydedildi.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Kaydolarak, %s \'ı kabul etmiş sayılırsınız.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Siz ve Lidraughts arasındaki gecikme (ping)</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Lidraughts üzerindeki hamle süreniz (ms)</string>
+  <string name="networkLagBetweenYouAndLidraughts">Siz ve Limakhos arasındaki gecikme (ping)</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Limakhos üzerindeki hamle süreniz (ms)</string>
   <string name="downloadAnnotated">Açıklamalarıyla beraber indirin</string>
   <string name="downloadRaw">Açıklamasız indirin.</string>
   <string name="downloadImported">İçeri aktarılmış oyunu indir</string>
@@ -846,7 +846,7 @@ Her satıra bir URL yazın</string>
   <string name="kidMode">Çocuk modu</string>
   <string name="kidModeIsEnabled">Çocuk modu etkin.</string>
   <string name="kidModeExplanation">Bu mod çocuğunuzun güvenliği ile ilgilidir. Tüm site bağlantıları devre dışı bırakılır. Eğer çocuklarınızı veya okul öğrencilerinizi diğer internet kullanıcılarına karşı korumak istiyorsanız, bu modu etkinleştirin.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Çocuk modunda, Lidraughts logosu yerine %s belirir, bilin ki çocuğunuz güvendedir.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Çocuk modunda, Limakhos logosu yerine %s belirir, bilin ki çocuğunuz güvendedir.</string>
   <string name="enableKidMode">Çocuk modunu aktifleştir</string>
   <string name="disableKidMode">Çocuk modunu devre dışı bırak</string>
   <string name="security">Güvenlik</string>
@@ -857,7 +857,7 @@ Her satıra bir URL yazın</string>
   <string name="speedUpYourAnalysis">Analizlerinizi hızlandırın!</string>
   <string name="enableFullCaptureAtXPreferences">Analiz tahtasında aynı anda çoklu-taş alımlarını oynayın. Taş alma modu %s tercihlerinde yapılandırılabilir.</string>
   <string name="playDraughtsEverywhere">Heryerde dama oynayın</string>
-  <string name="asFreeAsLidraughts">lidraughts kadar özgür</string>
+  <string name="asFreeAsLidraughts">Limakhos kadar özgür</string>
   <string name="builtForTheLoveOfDraughtsNotMoney">Dama sevgisi için yapıldı, para için değil</string>
   <string name="everybodyGetsAllFeaturesForFree">Bütün özellikler ücretsizdir</string>
   <string name="zeroAdvertisement">Sıfır reklam</string>
@@ -896,7 +896,7 @@ Her satıra bir URL yazın</string>
   <string name="usernameSuffixInvalid">Kullanıcı adınız bir harf veya sayı ile bitmelidir.</string>
   <string name="usernameCharsInvalid">Kullanıcı adı yalnızca harf, sayı, alt çizgi ve çizgi içerebilir.</string>
   <string name="usernameUnacceptable">Bu kullanıcı adı uygun değil.</string>
-  <string name="directlySupportLidraughts">Lidraughts\'i destekleyin</string>
+  <string name="directlySupportLidraughts">Limakhos\'i destekleyin</string>
   <string name="playDraughtsInStyle">Tarzda dama oynayın</string>
   <string name="draughtsBasics">Damanın temelleri</string>
   <string name="coaches">Eğitmenler</string>
@@ -911,7 +911,7 @@ Her satıra bir URL yazın</string>
   <string name="error.unknown">Geçersiz değer</string>
   <string name="error.pattern">Geçersiz karakterler içeriyor</string>
   <string name="error.eventName">Geçersiz karakterler içeriyor. Sadece harfler, rakamlar ve yaygın noktalama işaretleri kabul edilir.</string>
-  <string name="mustNotContainLidraughts">\"lidraughts\" içermemeli</string>
+  <string name="mustNotContainLidraughts">\"Limakhos\" içermemeli</string>
   <string name="mustNotContainATitleThatIsNotVerified">Hesabınız için doğrulanmamış bir başlık içermemelidir</string>
   <string name="custom">Özel</string>
   <string name="notifications">Bildirimler</string>
@@ -1010,11 +1010,11 @@ Her satıra bir URL yazın</string>
   <string name="tryToWin">Oynadığınız her oyunu kazanmaya çalışın (ya da en azından berabere kalmayı deneyin).</string>
   <string name="resignLostGames">Kaybettiğiniz oyunlardan çekilin (sürenin dolmasını beklemeyin).</string>
   <string name="temporaryInconvenience">Verdiğimiz geçici rahatsızlıktan dolayı özür dileriz,</string>
-  <string name="wishYouGreatGames">ve lidraughts.org\'da harika oyunlar dileriz.</string>
+  <string name="wishYouGreatGames">ve Limakhos\'da harika oyunlar dileriz.</string>
   <string name="thankYouForReading">Okuduğunuz için teşekkür ederiz!</string>
   <string name="lifetimeScore">Toplam skor</string>
   <string name="currentMatchScore">Mevcut maç skoru</string>
-  <string name="welcomeToLidraughts">Lidraughts.org\'a hoş geldiniz!</string>
+  <string name="welcomeToLidraughts">Limakhos\'a hoş geldiniz!</string>
   <string name="thisIsYourProfilePage">Bu, sizin profil sayfanız.</string>
   <string name="wouldYouLikeToX">%s yapmak ister misiniz?</string>
   <string name="improveIt" comment="Is included in wouldYouLikeToX as a link. Both together make the question: &#34;Would you like to improve it?&#34;">geliştir</string>
@@ -1023,9 +1023,9 @@ Her satıra bir URL yazın</string>
   <string name="improveWithDraughtsTacticsPuzzles">Dama taktik bulmacaları ile gelişin</string>
   <string name="playTheAI">Yapay zeka ile oyna</string>
   <string name="playOpponentsWorldwide">Dünyanın dört bir yanından rakiplerle oyna</string>
-  <string name="followFriends">Lidraughts\'da arkadaşlarınızı takip edin</string>
+  <string name="followFriends">Limakhos\'da arkadaşlarınızı takip edin</string>
   <string name="playInTournaments">Turnuvalarda oyna</string>
   <string name="learnFromStudies">Çalışmalardan öğren</string>
-  <string name="configureLidraughts">Lidraughts\'u beğenilerinize göre yapılandırın</string>
+  <string name="configureLidraughts">Limakhos\'u beğenilerinize göre yapılandırın</string>
   <string name="exploreTheSiteAndHaveFun">Siteyi keşfedin ve eğlenmenize bakın :)</string>
 </resources>

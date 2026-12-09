@@ -40,8 +40,8 @@ object index {
       moreCss = cssTag("tv.single"),
       draughtsground = false,
       openGraph = lidraughts.app.ui.OpenGraph(
-        title = s"Watch the best ${channel.name.toLowerCase} games of lidraughts.org",
-        description = s"Sit back, relax, and watch the best ${channel.name.toLowerCase} lidraughts players compete on lidraughts TV",
+        title = s"Watch the best ${channel.name.toLowerCase} games of Limakhos",
+        description = s"Sit back, relax, and watch the best ${channel.name.toLowerCase} Limakhos players compete on Limakhos TV",
         url = s"$netBaseUrl${routes.Tv.onChannel(channel.key)}"
       ).some,
       robots = true

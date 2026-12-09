@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">%s, підтвердіть ваш акаунт на lidraughts.org</string>
-  <string name="emailConfirm_click">Натисніть на посилання для активації акаунту Lidraughts:</string>
-  <string name="emailConfirm_ignore">Якщо ви не реєструвалися на Lidraughts, просто проігноруйте це повідомлення.</string>
-  <string name="passwordReset_subject">%s, скидання вашого паролю lidraughts.org</string>
+  <string name="emailConfirm_subject">%s, підтвердіть ваш акаунт на Limakhos</string>
+  <string name="emailConfirm_click">Натисніть на посилання для активації акаунту Limakhos:</string>
+  <string name="emailConfirm_ignore">Якщо ви не реєструвалися на Limakhos, просто проігноруйте це повідомлення.</string>
+  <string name="passwordReset_subject">%s, скидання вашого паролю Limakhos</string>
   <string name="passwordReset_intro">Ми отримали запит на скидання пароля для вашого акаунту.</string>
   <string name="passwordReset_clickOrIgnore">Якщо запит виконано вами, натисніть на посилання нижче. Якщо ні, проігноруйте цей лист.</string>
   <string name="emailChange_subject">%s, підтвердіть нову адресу пошти</string>
   <string name="emailChange_intro">Ми отримали запит на зміну вашої адреси пошти.</string>
   <string name="emailChange_click">Для підтвердження наявності вами доступу до цієї пошти, натисніть на посилання нижче:</string>
-  <string name="welcome_subject">Ласкаво просимо на lidraughts.org, %s</string>
-  <string name="welcome_text">Ви успішно зареєстрували свій акаунт на https://lidraughts.org.
+  <string name="welcome_subject">Ласкаво просимо на Limakhos, %s</string>
+  <string name="welcome_text">Ви успішно зареєстрували свій акаунт на https://limakhos.tanrattanakorn.com.
 
 Ось посилання на Ваш профіль: %1$s. Ви можете налаштувати його тут %2$s.
 

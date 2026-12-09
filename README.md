@@ -1,3 +1,12 @@
+Limakhos
+========
+
+Limakhos is a free, ad-free and open source Thai draughts (หมากฮอส 8 ตัว, Makhos 8, TCA rules) server. Source code: https://github.com/BoonyakornTanrattanakorn/limakhos
+
+Limakhos is based on [lidraughts](https://github.com/RoepStoep/lidraughts) by RoepStoep and contributors, itself a fork of [lichess / lila](https://github.com/lichess-org/lila) by Thibault Duplessis and contributors. Everything is released under the GNU AGPL v3. The rest of this file is the upstream lidraughts README, kept for attribution.
+
+---
+
 [lidraughts.org](https://lidraughts.org)
 ==================================
 

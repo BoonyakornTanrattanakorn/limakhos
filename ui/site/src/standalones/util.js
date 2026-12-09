@@ -1,6 +1,6 @@
 lidraughts = window.lidraughts || {};
 
-lidraughts.engineName = 'Scan 3.1';
+lidraughts.engineName = 'Makhos';
 
 lidraughts.raf = window.requestAnimationFrame.bind(window);
 lidraughts.requestIdleCallback = (window.requestIdleCallback || window.setTimeout).bind(window);

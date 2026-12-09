@@ -7,10 +7,10 @@
 //   puzzle_thai                  puzzles (schema of modules/puzzle/Puzzle.scala; collection name follows puzzle_frisian / puzzle_russian)
 //   study, study_chapter         seed studies (modules/study BSONHandlers): Thai openings, practice drills, basics
 //   flag  (_id "practice")       practice config (HOCON text), only when absent or previously written by this script
-// Optional variables: OWNER (study owner user id, default "lidraughts"), PUZZLE_COLL (default "puzzle_thai"), DRY_RUN=true.
+// Optional variables: OWNER (study owner user id, default "limakhos"), PUZZLE_COLL (default "puzzle_thai"), DRY_RUN=true.
 
 if (typeof DATA_DIR === 'undefined') throw new Error('set DATA_DIR');
-var OWNER_ID = typeof OWNER === 'undefined' ? 'lidraughts' : OWNER;
+var OWNER_ID = typeof OWNER === 'undefined' ? 'limakhos' : OWNER;
 var PUZZLE_COLLECTION = typeof PUZZLE_COLL === 'undefined' ? 'puzzle_thai' : PUZZLE_COLL;
 var DRY = typeof DRY_RUN !== 'undefined' && DRY_RUN;
 var THAI_VARIANT_ID = 13;

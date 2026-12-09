@@ -3,8 +3,8 @@
   <string name="activity">Activiteit</string>
   <string name="hostedALiveStream">Heeft een live stream gehost</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Steunde lidraughts.org voor %1$s maand als %2$s</item>
-    <item quantity="other">Steunde lidraughts.org voor %1$s maanden als %2$s</item>
+    <item quantity="one">Steunde Limakhos voor %1$s maand als %2$s</item>
+    <item quantity="other">Steunde Limakhos voor %1$s maanden als %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Oefende %1$s positie van %2$s</item>
@@ -74,7 +74,7 @@
     <item quantity="one">Eindigde #%1$s in %2$s</item>
     <item quantity="other">Eindigde #%1$s in %2$s</item>
   </plurals>
-  <string name="signedUp">Registreerde op lidraughts.org</string>
+  <string name="signedUp">Registreerde op Limakhos</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Sloot zich aan bij %s team</item>
     <item quantity="other">Sloot zich aan bij %s teams</item>

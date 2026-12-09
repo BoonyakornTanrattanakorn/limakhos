@@ -9,7 +9,7 @@ case class OpenGraph(
     url: String,
     `type`: String = "website",
     image: Option[String] = None,
-    siteName: String = "lidraughts.org",
+    siteName: String = "Limakhos",
     more: List[(String, String)] = Nil
 ) {
 

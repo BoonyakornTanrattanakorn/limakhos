@@ -420,7 +420,7 @@
   <string name="biography">Biografie</string>
   <string name="socialMediaLinks">Link-urile rețelelor de socializare</string>
   <string name="inlineNotation">Notație integrată</string>
-  <string name="previouslyOnLidraughtsTV">Anterior pe Lidraughts TV</string>
+  <string name="previouslyOnLidraughtsTV">Anterior pe Limakhos TV</string>
   <string name="onlinePlayers">Jucători conectați</string>
   <string name="activePlayers">Jucători activi</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Atenție, partida este oficială, dar se joacă fără ceas!</string>
@@ -593,7 +593,7 @@
   <string name="simulAddExtraTime">Poți adăuga timp în plus pe ceasul tău pentru a te ajuta să faci față simultanului.</string>
   <string name="simulHostExtraTime">Timp suplimentar pe ceasul gazdei</string>
   <string name="everyone">Toată lumea</string>
-  <string name="lidraughtsTournaments">Turnee Lidraughts</string>
+  <string name="lidraughtsTournaments">Turnee Limakhos</string>
   <string name="tournamentFAQ">Întrebări și răspunsuri pentru turneu</string>
   <string name="timeBeforeTournamentStarts">Timp până la începerea turneului</string>
   <string name="keyboardShortcuts">Scurtături taste</string>
@@ -634,8 +634,8 @@
   <string name="accountClosed">Contul %s este închis.</string>
   <string name="accountRegisteredWithoutEmail">Contul %s a fost înregistrat fără o adresă de email.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Înregistrându-te, ești de acord cu %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Întârziere de rețea între tine și Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Timpul necesar procesării unei mutări pe serverul Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Întârziere de rețea între tine și Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Timpul necesar procesării unei mutări pe serverul Limakhos</string>
   <string name="downloadAnnotated">Descarcă cu note</string>
   <string name="downloadRaw">Descarcă brut</string>
   <string name="downloadImported">Descarcă importat</string>
@@ -654,7 +654,7 @@
   <string name="disableKidMode">Dezactivează modul „copil”</string>
   <string name="security">Securitate</string>
   <string name="revokeAllSessions">revocați toate sesiunile</string>
-  <string name="asFreeAsLidraughts">Gratis ca Lidraughts</string>
+  <string name="asFreeAsLidraughts">Gratis ca Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Toată lumea are access la toate opțiunile, gratuit</string>
   <string name="zeroAdvertisement">Zero reclame</string>
   <string name="fullFeatured">Toate opțiunile</string>
@@ -776,7 +776,7 @@
   <string name="tryToWin">Încercați să câștigați (sau măcar să faceți remiză) fiecare meci pe care-l jucați.</string>
   <string name="resignLostGames">Abandonați partidele pierdute (nu lăsați timpul să expire).</string>
   <string name="temporaryInconvenience">Ne pare rău pentru neplăcerile temporare</string>
-  <string name="wishYouGreatGames">și vă dorim partide deosebite pe Lidraughts.org.</string>
+  <string name="wishYouGreatGames">și vă dorim partide deosebite pe Limakhos.</string>
   <string name="thankYouForReading">Îți mulțumim pentru atenție!</string>
   <string name="lifetimeScore">Scorul total</string>
   <string name="currentMatchScore">Scorul curent</string>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLidraughtsLagging">Vai Lidraughts atpaliek?</string>
+  <string name="isLidraughtsLagging">Vai Limakhos atpaliek?</string>
   <string name="measurementInProgressThreeDot">Notiek mērijumi...</string>
   <string name="noAndYourNetworkIsGood">Nē. Turklāt jums ir labs savienojums.</string>
   <string name="noAndYourNetworkIsBad">Nē, taču jums ir slikts savienojums.</string>
   <string name="yesItWillBeFixedSoon">Jā. Tas drīz tiks labots!</string>
   <string name="andNowTheLongAnswerLagComposedOfTwoValues">Un tagad, pilnā atbilde! Spēļu kavēšanās ir atkarīga no divām nesaistītām vērtībām (jo tās mazākas, jo labāk):</string>
-  <string name="lidraughtsServerLatency">Lidraughts servera latentums</string>
-  <string name="lidraughtsServerLatencyExplanation">Laiks, ko aizņem gājiena apstrāde serverī. Tas ir visiem vienāds, un ir atkarīgs no servera noslodzes. Jo vairāk spēlētāju, jo tas kļūst lielāks, bet Lidraughts izstrādātāji cenšas to samazināt. Tikai reti tas pārsniedz 10ms.</string>
-  <string name="networkBetweenLidraughtsAndYou">Tīkls starp jums un Lidraughts</string>
-  <string name="networkBetweenLidraughtsAndYouExplanation">Laiks, kas vajadzīgs, lai pārsūtītu gājienu no jūsu datora uz Lidraughts serveri, un saņemtu atbildi. Tas atkarīgs no attāluma starp jums un Lidraughts (Francijā), un no jūsu savienojuma kvalitātes. Lidraughts izstrādātāji nevar uzlabot jūsu WiFi vai paātrināt gaismu.</string>
+  <string name="lidraughtsServerLatency">Limakhos servera latentums</string>
+  <string name="lidraughtsServerLatencyExplanation">Laiks, ko aizņem gājiena apstrāde serverī. Tas ir visiem vienāds, un ir atkarīgs no servera noslodzes. Jo vairāk spēlētāju, jo tas kļūst lielāks, bet Limakhos izstrādātāji cenšas to samazināt. Tikai reti tas pārsniedz 10ms.</string>
+  <string name="networkBetweenLidraughtsAndYou">Tīkls starp jums un Limakhos</string>
+  <string name="networkBetweenLidraughtsAndYouExplanation">Laiks, kas vajadzīgs, lai pārsūtītu gājienu no jūsu datora uz Limakhos serveri, un saņemtu atbildi. Tas atkarīgs no attāluma starp jums un Limakhos (Francijā), un no jūsu savienojuma kvalitātes. Limakhos izstrādātāji nevar uzlabot jūsu WiFi vai paātrināt gaismu.</string>
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Šīs vērtības varat jebkurā laikā apskatīt, noklikšķinot uz sava lietotājvārda augšpuses joslā.</string>
   <string name="lagCompensation">Aizkavēšanās kompensācija</string>
-  <string name="lagCompensationExplanation">Lidraughts atlīdzina tīkla aizturi, tai skaitā pastāvīgu aizkavēšanos un īslaicīgus aizkavēšanās pieaugumus. Kompensāciju ierobežo heiristika, kas balstīta uz laika kontroli un līdzšinējo aizkavēšanās kompensāciju, lai abiem spēlētājiem rezultāts būtu apmierinošs. Līdz ar to, ilgāka tīkla aizkavēšanās nav zaudējums!</string>
+  <string name="lagCompensationExplanation">Limakhos atlīdzina tīkla aizturi, tai skaitā pastāvīgu aizkavēšanos un īslaicīgus aizkavēšanās pieaugumus. Kompensāciju ierobežo heiristika, kas balstīta uz laika kontroli un līdzšinējo aizkavēšanās kompensāciju, lai abiem spēlētājiem rezultāts būtu apmierinošs. Līdz ar to, ilgāka tīkla aizkavēšanās nav zaudējums!</string>
 </resources>

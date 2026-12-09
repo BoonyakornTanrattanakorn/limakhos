@@ -176,7 +176,7 @@
   <string name="logOut">Выйти</string>
   <string name="signIn">Войти</string>
   <string name="youMustSignInToJoinIt">Вы должны %s, чтобы присоединиться</string>
-  <string name="newToLidraughts">Впервые на Lidraughts?</string>
+  <string name="newToLidraughts">Впервые на Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Вам нужно зарегистрироваться, чтобы сделать это</string>
   <string name="signUp">Регистрация</string>
   <string name="signupEmailHint">Мы будем использовать его только для сброса пароля.</string>
@@ -562,8 +562,8 @@
   <string name="linkSuggestions">Такие, как Twitter, Facebook, GitHub, Lichess, ...
 Один URL на строку</string>
   <string name="inlineNotation">Строчная нотация</string>
-  <string name="watchLidraughtsTV">Смотреть Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Ранее на Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Смотреть Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Ранее на Limakhos TV</string>
   <string name="collection">Коллекция</string>
   <string name="customGamesCollection">Коллекция пользовательских игр</string>
   <string name="editCollection">Редактировать коллекцию</string>
@@ -578,15 +578,15 @@
   <string name="activeToday">Активные сегодня</string>
   <string name="activePlayers">Активные игроки</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Внимание, это рейтинговая игра, хотя и без ограничения по времени!</string>
-  <string name="standardFmjdRegulationsWithDrawingRules">Стандартные игры на lidraughts следуют правилам международных шашек, установленных FMJD. Это включает в себя правила автоматической ничьей, применяемые по остатку всего нескольких шашек на доске.</string>
-  <string name="exploreDraughtsVariants">Варианты шашек используют вариации этих правил или могут вводить новую игровую механику. Мыслите нестандартно и исследуйте варианты, предоставляемые lidraughts!</string>
+  <string name="standardFmjdRegulationsWithDrawingRules">Стандартные игры на Limakhos следуют правилам международных шашек, установленных FMJD. Это включает в себя правила автоматической ничьей, применяемые по остатку всего нескольких шашек на доске.</string>
+  <string name="exploreDraughtsVariants">Варианты шашек используют вариации этих правил или могут вводить новую игровую механику. Мыслите нестандартно и исследуйте варианты, предоставляемые Limakhos!</string>
   <string name="rulesAndVariants">Правила &amp; Варианты</string>
   <string name="training">Задачи</string>
   <string name="yourPuzzleRatingX">Ваш рейтинг в решении задач: %s</string>
   <string name="findTheBestMoveForWhite">Найдите лучший ход за белых.</string>
   <string name="findTheBestMoveForBlack">Найдите лучший ход за чёрных.</string>
   <string name="toTrackYourProgress">Зарегистрируйтесь, чтобы следить за своими успехами:</string>
-  <string name="trainingSignupExplanation">Lidraughts подберёт задачи для вашего уровня, чтобы повысить эффективность ваших тренировок.</string>
+  <string name="trainingSignupExplanation">Limakhos подберёт задачи для вашего уровня, чтобы повысить эффективность ваших тренировок.</string>
   <string name="puzzleId">Задача № %s</string>
   <string name="puzzleOfTheDay">Задача дня</string>
   <string name="clickToSolve">Нажмите, чтобы решить</string>
@@ -598,7 +598,7 @@
   <string name="butYouCanKeepTrying">Но вы можете попробовать ещё раз.</string>
   <string name="success">Задача решена</string>
   <string name="wasThisPuzzleAnyGood">Была ли задача интересной?</string>
-  <string name="pleaseVotePuzzle">Голосуйте стрелками «вверх» и «вниз», сделайте Lidraughts лучше:</string>
+  <string name="pleaseVotePuzzle">Голосуйте стрелками «вверх» и «вниз», сделайте Limakhos лучше:</string>
   <string name="thankYou">Спасибо!</string>
   <string name="ratingX">Рейтинг: %s</string>
   <string name="hidden">скрыто</string>
@@ -730,7 +730,7 @@
   <string name="itsYourTurn">Ваш ход!</string>
   <string name="unauthorizedError">Неавторизованный доступ.</string>
   <string name="noInternetConnection">Нет интернет соединения. Вы можете пока играть офлайн из меню.</string>
-  <string name="connectedToLidraughts">Сейчас вы подключены к lidraughts.org</string>
+  <string name="connectedToLidraughts">Сейчас вы подключены к Limakhos</string>
   <string name="signedOut">Вы вышли</string>
   <string name="loginSuccessful">Вы вошли</string>
   <string name="opponent">Соперник</string>
@@ -831,7 +831,7 @@
   <string name="participantsOnly">Только участники</string>
   <string name="atLeastOneVariant">Выберите хотя бы один вариант!</string>
   <string name="invalidTargetPercentage">Введите значение от 50 до 100, или оставьте пустым</string>
-  <string name="lidraughtsTournaments">Турниры Lidraughts</string>
+  <string name="lidraughtsTournaments">Турниры Limakhos</string>
   <string name="tournamentFAQ">Вопросы и ответы про Арену</string>
   <string name="tournamentOfficial">Официальный</string>
   <string name="timeBeforeTournamentStarts">Время до начала турнира</string>
@@ -890,7 +890,7 @@
   <string name="accountClosed">Аккаунт %s закрыт.</string>
   <string name="accountRegisteredWithoutEmail">Учётная запись %s зарегистрирована без электронной почты.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Регистрируясь, вы берёте на себя обязанность соблюдать наше %s</string>
-  <string name="networkLagBetweenYouAndLidraughts">Задержки передачи данных между вами и серверами Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Задержки передачи данных между вами и серверами Limakhos</string>
   <string name="timeToProcessAMoveOnLidraughtsServer">Время обработки хода на сервере</string>
   <string name="downloadAnnotated">Скачать с аннотациями</string>
   <string name="downloadRaw">Скачать в исходном виде</string>
@@ -908,7 +908,7 @@
   <string name="kidMode">Детский режим</string>
   <string name="kidModeIsEnabled">Детский режим включен.</string>
   <string name="kidModeExplanation">Это для безопасности. В детском режиме отключены все коммуникации на сайте. Включите его для ваших детей и учеников, чтобы защитить их от других пользователей интернета.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">В детском режиме к логотипу Lidraughts добавляется значок в виде %s, чтобы вы знали, что ваши дети находятся в безопасности.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">В детском режиме к логотипу Limakhos добавляется значок в виде %s, чтобы вы знали, что ваши дети находятся в безопасности.</string>
   <string name="enableKidMode">Включить детский режим</string>
   <string name="disableKidMode">Отключить детский режим</string>
   <string name="security">Безопасность</string>
@@ -919,7 +919,7 @@
   <string name="speedUpYourAnalysis">Ускорьте анализ!</string>
   <string name="enableFullCaptureAtXPreferences">Играйте несколько захватов одновременно на досках анализа. Режим захвата можно изменить в настройках %s.</string>
   <string name="playDraughtsEverywhere">Играйте в шашки везде</string>
-  <string name="asFreeAsLidraughts">Бесплатен, как Lidraughts</string>
+  <string name="asFreeAsLidraughts">Бесплатен, как Limakhos</string>
   <string name="builtForTheLoveOfDraughtsNotMoney">С любовью к шашкам, а не деньгам</string>
   <string name="everybodyGetsAllFeaturesForFree">Все возможности для всех бесплатно</string>
   <string name="zeroAdvertisement">Никакой рекламы</string>
@@ -960,7 +960,7 @@
   <string name="usernameSuffixInvalid">Имя пользователя должно заканчиваться буквой или цифрой.</string>
   <string name="usernameCharsInvalid">Имя пользователя должно состоять только из букв, цифр, подчёркиваний и дефисов.</string>
   <string name="usernameUnacceptable">Это имя пользователя уже занято или недопустимо.</string>
-  <string name="directlySupportLidraughts">Поддержать Lidraughts</string>
+  <string name="directlySupportLidraughts">Поддержать Limakhos</string>
   <string name="playDraughtsInStyle">Играть стильно</string>
   <string name="draughtsBasics">Основы шашек</string>
   <string name="coaches">Тренеры</string>
@@ -975,7 +975,7 @@
   <string name="error.unknown">Неверное значение</string>
   <string name="error.pattern">Содержит недопустимые символы</string>
   <string name="error.eventName">Содержит недопустимые символы. Принимаются только буквы, цифры и основные знаки препинания.</string>
-  <string name="mustNotContainLidraughts">Не должно содержать \"lidraughts\"</string>
+  <string name="mustNotContainLidraughts">Не должно содержать \"Limakhos\"</string>
   <string name="mustNotContainATitleThatIsNotVerified">Не должно содержать названия, которое не подтверждено для вашей учетной записи</string>
   <string name="custom">Своя игра</string>
   <string name="notifications">Уведомления</string>
@@ -1084,11 +1084,11 @@
   <string name="tryToWin">Попытайтесь выиграть (или хотя бы свести на ничью) каждую свою партию.</string>
   <string name="resignLostGames">Сдавайтесь в безнадёжной позиции (а не ждите, когда время закончится).</string>
   <string name="temporaryInconvenience">Приносим извинения за временные неудобства,</string>
-  <string name="wishYouGreatGames">и желаем вам отличной игры на lidraughts.org.</string>
+  <string name="wishYouGreatGames">и желаем вам отличной игры на Limakhos.</string>
   <string name="thankYouForReading">Спасибо за внимание!</string>
   <string name="lifetimeScore">Счёт за всё время</string>
   <string name="currentMatchScore">Счёт в текущем матче</string>
-  <string name="welcomeToLidraughts">Добро пожаловать на lidraughts.org!</string>
+  <string name="welcomeToLidraughts">Добро пожаловать на Limakhos!</string>
   <string name="thisIsYourProfilePage">Это ваша страница профиля.</string>
   <string name="wouldYouLikeToX">Хотите попробовать %s?</string>
   <string name="improveIt" comment="Is included in wouldYouLikeToX as a link. Both together make the question: &#34;Would you like to improve it?&#34;">улучшить</string>
@@ -1097,9 +1097,9 @@
   <string name="improveWithDraughtsTacticsPuzzles">Улучшить с шашечными тактическими головоломками</string>
   <string name="playTheAI">Сыграть с искусственным интеллектом</string>
   <string name="playOpponentsWorldwide">Играть с соперниками со всего мира</string>
-  <string name="followFriends">Следите за друзьями в lidraughts</string>
+  <string name="followFriends">Следите за друзьями в Limakhos</string>
   <string name="playInTournaments">Играть в турнирах</string>
   <string name="learnFromStudies">Учиться в классах</string>
-  <string name="configureLidraughts">Настроить lidraughts по вашему вкусу</string>
+  <string name="configureLidraughts">Настроить Limakhos по вашему вкусу</string>
   <string name="exploreTheSiteAndHaveFun">Исследуйте сайт и веселитесь :)</string>
 </resources>

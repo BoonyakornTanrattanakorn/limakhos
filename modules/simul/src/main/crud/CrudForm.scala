@@ -69,7 +69,7 @@ object CrudForm {
   )
 
   val imageChoices = List(
-    "" -> "Lidraughts",
+    "" -> "Limakhos",
     "draughts64.logo.png" -> "Draughts 64"
   )
   val imageDefault = ""
@@ -84,7 +84,7 @@ object CrudForm {
   val cevalDefault = "disabled"
 
   val fmjdChoices = List(
-    "never" -> "Lidraughts rating",
+    "never" -> "Limakhos rating",
     "available" -> "FMJD when available",
     "always" -> "FMJD only"
   )

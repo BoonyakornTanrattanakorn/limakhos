@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Κάντε δωρεά</string>
-  <string name="lidraughtsPatron">Υποστηρικτής του Lidraughts</string>
+  <string name="lidraughtsPatron">Υποστηρικτής του Limakhos</string>
   <string name="freeAccount">Δωρεάν λογαριασμός</string>
-  <string name="becomePatron">Υποστηρίξτε το Lidraughts</string>
-  <string name="xBecamePatron">%s έγινε Δωρητής του Lidraughts</string>
+  <string name="becomePatron">Υποστηρίξτε το Limakhos</string>
+  <string name="xBecamePatron">%s έγινε Δωρητής του Limakhos</string>
   <string name="newPatrons">Νέοι Υποστηρικτές</string>
   <string name="freeDraughts">Δωρεάν ντάμα για όλους, για πάντα!</string>
   <string name="noAdsNoSubs">Χωρίς διαφημίσεις, χωρίς συνδρομές, αλλά με ανοιχτό κώδικα και πάθος.</string>
@@ -13,10 +13,10 @@
   <string name="patronUntil">Έχετε έναν λογαριασμό Δωρητή μέχρι %s.</string>
   <string name="ifNotRenewed">Εάν δεν ανανεώσετε, θα υποβαθμιστείτε σε ελεύθερο.</string>
   <string name="weAreVolunteers">Είμαστε μια μικρή ομάδα εθελοντών που πιστεύει ότι όλοι πρέπει να έχουν πρόσβαση σε μια δωρεάν, παγκόσμιας κλάσης πλατφόρμα για ντάμα.</string>
-  <string name="weRelyOnSupport">Βασιζόμαστε στην υποστήριξη από ανθρώπους σαν εσάς για να το πραγματοποιήσουμε. Αν νιώθετε ευχαρίστηση να χρησιμοποιείτε το Lidraughts, παρακαλώ σκεφτείτε να μας υποστηρίξετε με δωρεά και να γίνεται Δωρητής!</string>
+  <string name="weRelyOnSupport">Βασιζόμαστε στην υποστήριξη από ανθρώπους σαν εσάς για να το πραγματοποιήσουμε. Αν νιώθετε ευχαρίστηση να χρησιμοποιείτε το Limakhos, παρακαλώ σκεφτείτε να μας υποστηρίξετε με δωρεά και να γίνεται Δωρητής!</string>
   <string name="lifetime">Εφ\' όρου ζωής</string>
-  <string name="payLifetimeOnce">Πληρώστε %s μια φορά. Γίνετε Lidraughts Δωρητής για πάντα!</string>
-  <string name="lifetimePatron">Εφ όρου ζωής Lidraughts Δωρητής</string>
+  <string name="payLifetimeOnce">Πληρώστε %s μια φορά. Γίνετε Limakhos Δωρητής για πάντα!</string>
+  <string name="lifetimePatron">Εφ όρου ζωής Limakhos Δωρητής</string>
   <string name="makeExtraDonation">Κάντε μια επιπλέον δωρεά;</string>
   <string name="monthly">Μηνιαία</string>
   <string name="recurringBilling">Επαναλαμβανόμενη χρέωση, ανανέωση των φτερών Δωρητή κάθε μήνα.</string>
@@ -28,26 +28,26 @@
   <string name="withPaypal">Δωρεά μέσω PayPal</string>
   <string name="donatingPubliclyAs">Δημόσια δωρεά ως %s</string>
   <string name="weAreSmallTeam">Είμαστε μια μικρή ομάδα, επομένως η υποστήριξή σας κάνει μεγάλη διαφορά!</string>
-  <string name="celebratedPatrons">Οι διάσημοι Δωρητές που έκαναν το Lidraughts πραγματικότητα</string>
+  <string name="celebratedPatrons">Οι διάσημοι Δωρητές που έκαναν το Limakhos πραγματικότητα</string>
   <string name="whereMoneyGoes">Που πηγαίνουν τα χρήματα;</string>
-  <string name="serversAndExpenses">Οι διακομιστές που τρέχουν το lidraughts και την ανάλυση της μηχανής Scan.
+  <string name="serversAndExpenses">Οι διακομιστές που τρέχουν το Limakhos και την ανάλυση της μηχανής Scan.
 Άλλα λειτουργικά έξοδα, όπως το mailgun και φιλοξενία.</string>
   <string name="changeMonthlySupport">Μπορώ να αλλάξω/ακυρώσω την μηνιαία υποστήριξη μου;</string>
   <string name="changeOrContact">Ναι, ανά πάσα στιγμή. Συνδεθείτε στο λογαριασμό σας στο PayPal και πηγαίνετε στις αυτόματες πληρωμές.
 Ή μπορείτε %s.</string>
-  <string name="contactSupport">επικοινωνήστε με την εξυπηρέτηση του Lidraughts</string>
+  <string name="contactSupport">επικοινωνήστε με την εξυπηρέτηση του Limakhos</string>
   <string name="otherMethods">Άλλοι τρόποι δωρεάς;</string>
   <string name="bankTransfers">Δεχόμαστε επίσης τραπεζικές μεταφορές. Παρακαλούμε στείλτε ένα email στο %s για λεπτομέρειες.</string>
   <string name="bitcoin">Και εδώ είναι η bitcoin διεύθυνσή μας: %s</string>
   <string name="patronFeatures">Υπάρχουν κάποιες δυνατότητες μόνο για Δωρητές;</string>
-  <string name="noPatronFeatures">Όχι, επειδή το Lidraughts είναι δωρεάν, εφ όρου ζωής, και για όλους. Αυτό είναι υπόσχεση.
+  <string name="noPatronFeatures">Όχι, επειδή το Limakhos είναι δωρεάν, εφ όρου ζωής, και για όλους. Αυτό είναι υπόσχεση.
 Όμως, οι Δωρητές μπορούν να καυχιούνται με ένα υπέροχο εικονίδιο στο προφίλ τους.</string>
   <string name="featuresComparison">Δείτε την αναλυτική σύγκριση δυνατοτήτων</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Lidraughts Δωρητής για ένα μήνα</item>
-    <item quantity="other">Lidraughts Δωρητής για %s μήνες</item>
+    <item quantity="one">Limakhos Δωρητής για ένα μήνα</item>
+    <item quantity="other">Limakhos Δωρητής για %s μήνες</item>
   </plurals>
-  <string name="youSupportWith">Υποστηρίξατε το lidraughts.org με %s μηνιαίως.</string>
+  <string name="youSupportWith">Υποστηρίξατε το Limakhos με %s μηνιαίως.</string>
   <string name="tyvm">Ευχαριστούμε πολύ για την βοήθεια. Τα σπάτε!</string>
   <string name="currentStatus">Τρέχουσα κατάσταση</string>
   <string name="nextPayment">Επόμενη πληρωμή</string>
@@ -57,12 +57,12 @@
   <string name="changeMonthlyAmount">Αλλαγή του μηνιαίου ποσού (%s)</string>
   <string name="cancelSupport">Διακοπή της υποστήριξής σας</string>
   <string name="xOrY">%1$s ή %2$s</string>
-  <string name="decideHowMuch">Αποφασίστε πόσο αξίζει το Lidraughts για εσάς:</string>
+  <string name="decideHowMuch">Αποφασίστε πόσο αξίζει το Limakhos για εσάς:</string>
   <string name="stopPayments">Αφαίρεση της πιστωτικής κάρτας και παύση πληρωμών:</string>
-  <string name="noLongerSupport">Διακοπή υποστήριξης του Lidraughts</string>
+  <string name="noLongerSupport">Διακοπή υποστήριξης του Limakhos</string>
   <string name="paymentHistory">Ιστορικό πληρωμών</string>
   <string name="paid">Πληρώθηκε</string>
-  <string name="viewOthers">Προβολή άλλων Δωρητών Lidraughts</string>
+  <string name="viewOthers">Προβολή άλλων Δωρητών Limakhos</string>
   <string name="date">Ημερομηνία</string>
   <string name="amount">Ποσό</string>
   <string name="transactionCompleted">Η συναλλαγή σας ολοκληρώθηκε, και μια απόδειξη για την δωρεά σας έχει αποσταλεί στην ηλ. διεύθυνσή σας.</string>
@@ -70,8 +70,8 @@
   <string name="paypalRenew">Σε ένα μήνα, το PayPal θα ανανεώσει αυτόματα την πληρωμή σας.
 Για να ακυρώσετε τη μηνιαία σας υποστήριξη, συνδεθείτε στο λογαριασμό σας PayPal και πηγαίνετε στις αυτόματες πληρωμές.</string>
   <string name="checkOutProfile">Ελέγξτε την σελίδα του προφίλ σας!</string>
-  <string name="nowLifetime">Είστε πλέον ένας εφ όρου ζωής Lidraughts Δωρητής!</string>
-  <string name="nowOneMonth">Πλέον είστε Lidraughts Δωρητής για ένα μήνα!</string>
-  <string name="downgradeNextMonth">Σε ένα μήνα, ΔΕΝ θα χρεωθείτε ξανά, και ο Lidraughts λογαριασμός σας θα υποβαθμιστεί σε ελεύθερο.</string>
+  <string name="nowLifetime">Είστε πλέον ένας εφ όρου ζωής Limakhos Δωρητής!</string>
+  <string name="nowOneMonth">Πλέον είστε Limakhos Δωρητής για ένα μήνα!</string>
+  <string name="downgradeNextMonth">Σε ένα μήνα, ΔΕΝ θα χρεωθείτε ξανά, και ο Limakhos λογαριασμός σας θα υποβαθμιστεί σε ελεύθερο.</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">Απεριόριστο</string>
 </resources>

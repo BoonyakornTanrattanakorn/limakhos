@@ -3,10 +3,10 @@
   <string name="activity">Aktywność</string>
   <string name="hostedALiveStream">Udostępnił stream na żywo</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Wspomógł Lidraughts przez miesiąc jako %2$s</item>
-    <item quantity="few">Wspomógł Lidraughts przez %1$s miesiące jako %2$s</item>
-    <item quantity="many">Wspomógł Lidraughts przez %1$s miesięcy jako %2$s</item>
-    <item quantity="other">Wspomógł Lidraughts przez %1$s miesięcy jako %2$s</item>
+    <item quantity="one">Wspomógł Limakhos przez miesiąc jako %2$s</item>
+    <item quantity="few">Wspomógł Limakhos przez %1$s miesiące jako %2$s</item>
+    <item quantity="many">Wspomógł Limakhos przez %1$s miesięcy jako %2$s</item>
+    <item quantity="other">Wspomógł Limakhos przez %1$s miesięcy jako %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Przerobione %1$s ćwiczenie w %2$s</item>
@@ -98,7 +98,7 @@
     <item quantity="many">%1$s miejsce w klasyfikacji (top %2$s%%) z %3$s partiami w %4$s</item>
     <item quantity="other">%1$s miejsce w klasyfikacji (top %2$s%%) z %3$s partiami w %4$s</item>
   </plurals>
-  <string name="signedUp">Rejestracja na lidraughts.org</string>
+  <string name="signedUp">Rejestracja na Limakhos</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Dołączył do %s klubu</item>
     <item quantity="few">Dołączył do %s klubów</item>

@@ -475,8 +475,8 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="country">Šalis</string>
   <string name="socialMediaLinks">Socialinių tinklų nuorodos</string>
   <string name="inlineNotation">Įterptas žymėjimas</string>
-  <string name="watchLidraughtsTV">Žiūrėti „lidraughts TV“</string>
-  <string name="previouslyOnLidraughtsTV">Anksčiau per „lidraughts TV“</string>
+  <string name="watchLidraughtsTV">Žiūrėti „Limakhos TV“</string>
+  <string name="previouslyOnLidraughtsTV">Anksčiau per „Limakhos TV“</string>
   <string name="onlinePlayers">Prisijungę žaidėjai</string>
   <string name="activeToday">Šiandienos aktyvumas</string>
   <string name="activePlayers">Aktyvumas</string>
@@ -486,7 +486,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="findTheBestMoveForWhite">Suraskite geriausią baltųjų ėjimą.</string>
   <string name="findTheBestMoveForBlack">Suraskite geriausią juodųjų ėjimą.</string>
   <string name="toTrackYourProgress">Sekite savo pažangą:</string>
-  <string name="trainingSignupExplanation">Siekiant didžiausios naudos iš treniruočių, „lidraughts“ pateiks jūsų gebėjimus atitinkančias užduotis.</string>
+  <string name="trainingSignupExplanation">Siekiant didžiausios naudos iš treniruočių, „Limakhos“ pateiks jūsų gebėjimus atitinkančias užduotis.</string>
   <string name="puzzleId">Užduotis Nr. %s</string>
   <string name="puzzleOfTheDay">Dienos užduotis</string>
   <string name="clickToSolve">Spustelėkite, norėdami spręsti</string>
@@ -498,7 +498,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="butYouCanKeepTrying">Tačiau galite bandyti vėl.</string>
   <string name="success">Pavyko</string>
   <string name="wasThisPuzzleAnyGood">Ar užduotis buvo gera?</string>
-  <string name="pleaseVotePuzzle">Padėkite „Lidraughts“ tobulėti įvertindami užduotį (spustelėkite rodyklę į viršų ar apačią):</string>
+  <string name="pleaseVotePuzzle">Padėkite „Limakhos“ tobulėti įvertindami užduotį (spustelėkite rodyklę į viršų ar apačią):</string>
   <string name="thankYou">Ačiū!</string>
   <string name="ratingX">Reitingas: %s</string>
   <string name="hidden">paslėptas</string>
@@ -624,7 +624,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="itsYourTurn">Jūsų ėjimas!</string>
   <string name="unauthorizedError">Priėjimas neautorizuotas.</string>
   <string name="noInternetConnection">Nėra interneto ryšio. Pasirinkę per meniu galite žaisti be interneto.</string>
-  <string name="connectedToLidraughts">Prisijungėte prie lidraughts.org</string>
+  <string name="connectedToLidraughts">Prisijungėte prie Limakhos</string>
   <string name="signedOut">Atsijungėte</string>
   <string name="loginSuccessful">Prisijungėte</string>
   <string name="opponent">Varžovas</string>
@@ -689,7 +689,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="simulAddExtraTime">Pridėti pradinio laiko prie jūsų laikrodžio už kiekvieną prie simultano prisijungiantį žaidėją.</string>
   <string name="simulHostExtraTime">Papildomas laikas šeimininkui</string>
   <string name="everyone">Visiems</string>
-  <string name="lidraughtsTournaments">„Lidraughts“ turnyrai</string>
+  <string name="lidraughtsTournaments">„Limakhos“ turnyrai</string>
   <string name="tournamentFAQ">Arenos turnyrų DUK</string>
   <string name="tournamentOfficial">Oficialūs</string>
   <string name="timeBeforeTournamentStarts">Laikas iki turnyro pradžios</string>
@@ -738,8 +738,8 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="accountClosed">Paskyra %s - uždaryta.</string>
   <string name="accountRegisteredWithoutEmail">Paskyra %s buvo sukurta su el. pašto adresu.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Registruodamiesi sutinkate su mūsų %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Tinklo delsa tarp jūsų ir „Lidraughts“</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Laikas, per kurį „Lidraughts“ serveris apdoroja ėjimą</string>
+  <string name="networkLagBetweenYouAndLidraughts">Tinklo delsa tarp jūsų ir „Limakhos“</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Laikas, per kurį „Limakhos“ serveris apdoroja ėjimą</string>
   <string name="downloadAnnotated">Siųstis anotuotą</string>
   <string name="downloadRaw">Siųstis neapdorotą</string>
   <string name="downloadImported">Siųstis importuotą</string>
@@ -755,14 +755,14 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="youHaveAlreadyRegisteredTheEmail">Jūs jau esate susieję šį el. pašto adresą: %s</string>
   <string name="kidMode">Vaiko veiksena</string>
   <string name="kidModeExplanation">Tai yra dėl saugumo. Vaiko veiksenoje išjungiamas visas bendravimas svetainėje. Įjunkite tai savo vaikams bei moksleiviams, norėdami juos apsaugoti nuo kitų interneto naudotojų.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Vaiko veiksenoje „Lidraughts“ logotipas gauna %s piktogramą tam, kad žinotumėte, jog jūsų vaikai yra saugūs.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Vaiko veiksenoje „Limakhos“ logotipas gauna %s piktogramą tam, kad žinotumėte, jog jūsų vaikai yra saugūs.</string>
   <string name="enableKidMode">Įjungti vaiko veikseną</string>
   <string name="disableKidMode">Išjungti vaiko veikseną</string>
   <string name="security">Saugumas</string>
   <string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Toliau pateikiamas sąrašas įrenginių, kurie yra prisijungę prie jūsų paskyros. Panaikinkite visus seansus, kurių neatpažįstate.</string>
   <string name="alternativelyYouCanX">Arba galite %s.</string>
   <string name="revokeAllSessions">atšaukti visus seansus</string>
-  <string name="asFreeAsLidraughts">Nemokama, kaip ir „lidraughts“</string>
+  <string name="asFreeAsLidraughts">Nemokama, kaip ir „Limakhos“</string>
   <string name="everybodyGetsAllFeaturesForFree">Kiekvienas gauna visas galimybes už dyką</string>
   <string name="zeroAdvertisement">Jokių reklamų</string>
   <string name="fullFeatured">Visiškai parengta</string>
@@ -802,7 +802,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="usernameSuffixInvalid">Vartotojo vardas turi baigtis raide arba skaičiumi.</string>
   <string name="usernameCharsInvalid">Vartotojo vardui naudokite tik raides, skaičius, pabraukimo brūkšnius ir brūkšnelius.</string>
   <string name="usernameUnacceptable">Šis vartotojo vardas yra netinkamas.</string>
-  <string name="directlySupportLidraughts">Paremkite „lidraughts“ tiesiogiai</string>
+  <string name="directlySupportLidraughts">Paremkite „Limakhos“ tiesiogiai</string>
   <string name="coaches">Treneriai</string>
   <string name="invalidPdn">Netinkamas PDN</string>
   <string name="invalidFen">Netinkamas FEN</string>
@@ -895,7 +895,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="tryToWin">Stenkitės laimėti (ar bent sužaisti lygiosiomis) kiekvieną kartą.</string>
   <string name="resignLostGames">Pasiduokite pralaimėtose partijose (nelaukite kol pasibaigs laikas).</string>
   <string name="temporaryInconvenience">Atsiprašome dėl laikinų nepatogumų,</string>
-  <string name="wishYouGreatGames">ir linkime jums puikių partijų per lidraughts.org.</string>
+  <string name="wishYouGreatGames">ir linkime jums puikių partijų per Limakhos.</string>
   <string name="thankYouForReading">Ačiū, kad perskaitėte!</string>
   <string name="lifetimeScore">Visų laikų rezultatas</string>
   <string name="currentMatchScore">Dabartinės partijos rezultatas</string>

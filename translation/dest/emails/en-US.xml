@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Confirm your lidraughts.org account, %s</string>
-  <string name="emailConfirm_click">Click the link to enable your Lidraughts account:</string>
-  <string name="emailConfirm_ignore">If you did not register with Lidraughts you can safely ignore this message.</string>
-  <string name="passwordReset_subject">Reset your lidraughts.org password, %s</string>
+  <string name="emailConfirm_subject">Confirm your Limakhos account, %s</string>
+  <string name="emailConfirm_click">Click the link to enable your Limakhos account:</string>
+  <string name="emailConfirm_ignore">If you did not register with Limakhos you can safely ignore this message.</string>
+  <string name="passwordReset_subject">Reset your Limakhos password, %s</string>
   <string name="passwordReset_intro">We received a request to reset the password for your account.</string>
   <string name="passwordReset_clickOrIgnore">If you made this request, click the link below. If not, you can ignore this email.</string>
   <string name="emailChange_subject">Confirm new email address, %s</string>
   <string name="emailChange_intro">You have requested to change your email address.</string>
   <string name="emailChange_click">To confirm you have access to this email, please click the link below:</string>
-  <string name="welcome_subject">Welcome to lidraughts.org, %s</string>
-  <string name="welcome_text">You have successfully created your account on https://lidraughts.org.
+  <string name="welcome_subject">Welcome to Limakhos, %s</string>
+  <string name="welcome_text">You have successfully created your account on https://limakhos.tanrattanakorn.com.
 
 Here is your profile page: %1$s. You can personalize it on %2$s.
 

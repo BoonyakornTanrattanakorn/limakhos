@@ -66,11 +66,9 @@ object Main extends LidraughtsController {
     }
   }
 
+  // Limakhos has no native app: the old lidraughts mobile page is now just the home page
   def mobile = Open { implicit ctx =>
-    pageHit
-    OptionOk(Prismic getBookmark "mobile-apk") {
-      case (doc, resolver) => html.mobile(doc, resolver)
-    }
+    Redirect(routes.Lobby.home).fuccess
   }
 
   def jslog(id: String) = Open { ctx =>
@@ -130,30 +128,27 @@ Disallow: /games/export
   def manifest = Action { req =>
     Ok {
       Json.obj(
-        "name" -> Env.api.Net.Domain,
-        "short_name" -> "Lidraughts",
+        "name" -> "Limakhos — หมากฮอส 8 ตัว (Thai Draughts)",
+        "short_name" -> "Limakhos",
         "start_url" -> "/",
         "display" -> "standalone",
         "background_color" -> "#161512",
         "theme_color" -> "#161512",
-        "description" -> "The (really) free, no-ads, open source draughts server.",
-        "icons" -> List(32, 64, 128, 192, 256, 512, 1024).map { size =>
+        "description" -> "Free online Thai draughts (Makhos 8): play, analysis, puzzles and openings. No ads, open source.",
+        "lang" -> "th",
+        "icons" -> (List(32, 64, 128, 192, 256, 512).map { size =>
           Json.obj(
             "src" -> s"//${Env.api.Net.AssetDomain}/assets/favicon.$size.png",
             "sizes" -> s"${size}x${size}",
-            "type" -> "image/png"
+            "type" -> "image/png",
+            "purpose" -> "any"
           )
-        },
-        "related_applications" -> Json.arr(
-          Json.obj(
-            "platform" -> "play",
-            "url" -> "https://play.google.com/store/apps/details?id=org.lidraughts.mobileapp"
-          ),
-          Json.obj(
-            "platform" -> "itunes",
-            "url" -> "https://itunes.apple.com/us/app/lidraughts-online-draughts/id1485028698"
-          )
-        )
+        } :+ Json.obj(
+          "src" -> s"//${Env.api.Net.AssetDomain}/assets/favicon.svg",
+          "sizes" -> "any",
+          "type" -> "image/svg+xml",
+          "purpose" -> "any"
+        ))
       )
     } as JSON withHeaders (CACHE_CONTROL -> "max-age=1209600")
   }
@@ -186,7 +181,7 @@ Disallow: /games/export
         case 2 => routes.Stat.ratingDistribution("blitz").url
         case 11 | 18 => routes.Main.mobile.url
         case 19 => s"$faq#timeout"
-        case 38 => "https://lidraughts.org/forum/lidraughts-feedback/a-text-file-for-tournaments-as-available-on-playok"
+        case 38 => routes.ForumCateg.index.url
         case _ => faq
       }
     }.fuccess

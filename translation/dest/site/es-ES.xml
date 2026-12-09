@@ -129,7 +129,7 @@
   <string name="viewInFullSize">Ver en tamaño completo</string>
   <string name="logOut">Cerrar sesión</string>
   <string name="signIn">Iniciar sesión</string>
-  <string name="newToLidraughts">¿Nuevo en Lidraughts?</string>
+  <string name="newToLidraughts">¿Nuevo en Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Necesitas crear una cuenta para hacer eso</string>
   <string name="signUp">Registrarse</string>
   <string name="signupEmailHint">Solo lo usaremos para restablecer la contraseña.</string>
@@ -427,8 +427,8 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="country">País</string>
   <string name="socialMediaLinks">Enlaces a redes sociales</string>
   <string name="inlineNotation">Notación compacta</string>
-  <string name="watchLidraughtsTV">Ver Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Anteriormente en Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Ver Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Anteriormente en Limakhos TV</string>
   <string name="onlinePlayers">Jugadores en línea</string>
   <string name="activeToday">Activos hoy</string>
   <string name="activePlayers">Jugadores activos</string>
@@ -438,7 +438,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="findTheBestMoveForWhite">Encuentra el mejor movimiento para las blancas.</string>
   <string name="findTheBestMoveForBlack">Encuentra el mejor movimiento para las negras.</string>
   <string name="toTrackYourProgress">Para hacer un seguimiento de tu progreso:</string>
-  <string name="trainingSignupExplanation">Lidraughts te proporcionará ejercicios adaptados a tu habilidad para optimizar tus sesiones de entrenamiento.</string>
+  <string name="trainingSignupExplanation">Limakhos te proporcionará ejercicios adaptados a tu habilidad para optimizar tus sesiones de entrenamiento.</string>
   <string name="puzzleId">Ejercicio %s</string>
   <string name="puzzleOfTheDay">Ejercicio del día</string>
   <string name="clickToSolve">Clic para resolver</string>
@@ -450,7 +450,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="butYouCanKeepTrying">Pero puedes seguir intentándolo.</string>
   <string name="success">Éxito</string>
   <string name="wasThisPuzzleAnyGood">¿Crees que este ejercicio es bueno?</string>
-  <string name="pleaseVotePuzzle">Ayuda a Lidraughts a mejorar. Vota usando las flechas arriba o abajo:</string>
+  <string name="pleaseVotePuzzle">Ayuda a Limakhos a mejorar. Vota usando las flechas arriba o abajo:</string>
   <string name="thankYou">¡Gracias!</string>
   <string name="ratingX">Puntuacion: %s</string>
   <string name="hidden">oculto</string>
@@ -565,7 +565,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="itsYourTurn">¡Es tu turno!</string>
   <string name="unauthorizedError">Acceso no autorizado.</string>
   <string name="noInternetConnection">No hay conexión a Internet. Puede jugar sin conexión desde el menú.</string>
-  <string name="connectedToLidraughts">Estás conectado a lidraughts.org</string>
+  <string name="connectedToLidraughts">Estás conectado a Limakhos</string>
   <string name="signedOut">Has cerrado la sesión</string>
   <string name="loginSuccessful">Conectado</string>
   <string name="opponent">Oponente</string>
@@ -618,7 +618,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="returnToSimulHomepage">Volver a la página de simultáneas</string>
   <string name="aboutSimul">En las simultáneas, un jugador se enfrenta a varios oponentes al mismo tiempo.</string>
   <string name="aboutSimulImage">De 169 oponentes, Sijbrands ganó 115 partidas, empató 43 y perdió 11.</string>
-  <string name="aboutSimulRealLife">El concepto de simultáneas en Lidraughts se toma de la vida real, donde el anfitrión va de mesa en mesa para hacer sus movimientos.</string>
+  <string name="aboutSimulRealLife">El concepto de simultáneas en Limakhos se toma de la vida real, donde el anfitrión va de mesa en mesa para hacer sus movimientos.</string>
   <string name="aboutSimulRules">Cuando la simultánea empieza, cada jugador comienza una partida con el anfitrión. La simultánea termina cuando se acaban todas las partidas.</string>
   <string name="aboutSimulSettings">Las simultáneas son siempre partidas amistosas. Las opciones de petición de revancha, deshacer jugada y agregar tiempo están deshabilitadas.</string>
   <string name="create">Crear</string>
@@ -628,7 +628,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="simulAddExtraTime">Puedes añadir tiempo adicional a tu reloj para ayudarte en la simultánea.</string>
   <string name="simulHostExtraTime">Tiempo extra del anfitrión</string>
   <string name="everyone">Todo el mundo</string>
-  <string name="lidraughtsTournaments">Torneos de Lidraughts</string>
+  <string name="lidraughtsTournaments">Torneos de Limakhos</string>
   <string name="tournamentFAQ">Preguntas frecuentes de los torneos</string>
   <string name="tournamentOfficial">Oficial</string>
   <string name="timeBeforeTournamentStarts">El torneo comenzará dentro de</string>
@@ -676,8 +676,8 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="accountClosed">La cuenta %s está cerrada.</string>
   <string name="accountRegisteredWithoutEmail">La cuenta %s se registró sin un correo.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Al registrarte, aceptas las %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Retardo de conexión entre tú y Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Tiempo para procesar un movimiento en el servidor de Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Retardo de conexión entre tú y Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Tiempo para procesar un movimiento en el servidor de Limakhos</string>
   <string name="downloadAnnotated">Descargar la partida anotada</string>
   <string name="downloadRaw">Descargar la partida sin anotar</string>
   <string name="downloadImported">Descargar la partida importada</string>
@@ -693,14 +693,14 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="youHaveAlreadyRegisteredTheEmail">Ya has registrado el correo electrónico: %s</string>
   <string name="kidMode">Modo infantil</string>
   <string name="kidModeExplanation">Por seguridad, en el modo infantil se desactivan todas las comunicaciones con otros usuarios de la página. Activa esto para proteger a los menores de otros usuarios de Internet.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">En el modo infantil, el logo de lidraughts tiene un icono de %s, indicando que los niños están seguros.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">En el modo infantil, el logo de Limakhos tiene un icono de %s, indicando que los niños están seguros.</string>
   <string name="enableKidMode">Activar el modo infantil</string>
   <string name="disableKidMode">Desactivar el modo infantil</string>
   <string name="security">Seguridad</string>
   <string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Esta es una lista de dispositivos desde los que ha iniciado sesión. Cierre todas las sesiones que no reconozca.</string>
   <string name="alternativelyYouCanX">O también puedes %s.</string>
   <string name="revokeAllSessions">cerrar todas las sesiones</string>
-  <string name="asFreeAsLidraughts">Tan gratis como lidraughts</string>
+  <string name="asFreeAsLidraughts">Tan gratis como Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Todos tienen acceso gratuito a todas las opciones</string>
   <string name="zeroAdvertisement">Sin anuncios</string>
   <string name="fullFeatured">Todas las funciones</string>
@@ -737,7 +737,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="usernameSuffixInvalid">El nombre de usuario debe finalizar con una letra o un número.</string>
   <string name="usernameCharsInvalid">El nombre de usuario debe contener sólo letras, números, guiones bajos y guiones.</string>
   <string name="usernameUnacceptable">Este nombre de usuario no es válido.</string>
-  <string name="directlySupportLidraughts">Apoyar económicamente a Lidraughts</string>
+  <string name="directlySupportLidraughts">Apoyar económicamente a Limakhos</string>
   <string name="coaches">Entrenadores</string>
   <string name="invalidPdn">PDN inválido</string>
   <string name="invalidFen">FEN no válido</string>
@@ -822,7 +822,7 @@ un análisis por ordenador, un chat de juego y una URL para compartir.</string>
   <string name="tryToWin">Intenta ganar (o, al menos, empatar) cada partida que juegues.</string>
   <string name="resignLostGames">Abandona en posiciones perdidas (no dejes que el tiempo se agote sin más).</string>
   <string name="temporaryInconvenience">Te pedimos disculpas por las molestias</string>
-  <string name="wishYouGreatGames">y esperamos que disfrutes de lidraughts.org.</string>
+  <string name="wishYouGreatGames">y esperamos que disfrutes de Limakhos.</string>
   <string name="thankYouForReading">¡Gracias por tomarte el tiempo para leer esto!</string>
   <string name="lifetimeScore">Puntuación histórica</string>
   <string name="currentMatchScore">Resultados de este enfrentamiento</string>

@@ -66,7 +66,7 @@ final class DataForm {
 
   private val nameType = eventName(2, 30).verifying(
     Constraint[String] { (t: String) =>
-      if (t.toLowerCase contains "lidraughts") validation.Invalid(validation.ValidationError("mustNotContainLidraughts"))
+      if ((t.toLowerCase contains "lidraughts") || (t.toLowerCase contains "limakhos")) validation.Invalid(validation.ValidationError("mustNotContainLidraughts"))
       else validation.Valid
     }
   )

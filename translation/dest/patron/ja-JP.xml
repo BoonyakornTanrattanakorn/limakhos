@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">寄付</string>
-  <string name="lidraughtsPatron">Lidraughts パトロン</string>
+  <string name="lidraughtsPatron">Limakhos パトロン</string>
   <string name="freeAccount">無料アカウント</string>
-  <string name="becomePatron">Lidraughts のパトロンになる</string>
-  <string name="xBecamePatron">%s は Lidraughts パトロンになりました</string>
+  <string name="becomePatron">Limakhos のパトロンになる</string>
+  <string name="xBecamePatron">%s は Limakhos パトロンになりました</string>
   <string name="newPatrons">新しいパトロン</string>
   <string name="noAdsNoSubs">広告なし、課金なし。オープンソースと情熱あり。</string>
   <string name="thankYou">ご寄付ありがとう！</string>
   <string name="youHaveLifetime">あなたに永久パトロン・アカウントを贈ります。すばらしい！</string>
   <string name="patronUntil">%s までのパトロン・アカウントを贈ります。</string>
   <string name="ifNotRenewed">更新しないと無料アカウントに戻ります。</string>
-  <string name="weRelyOnSupport">そのためにはあなたのような方からのサポートが必要です。Lidraughts を楽しんでいるのなら、寄付をしてパトロンになってみるのはどうでしょう。</string>
+  <string name="weRelyOnSupport">そのためにはあなたのような方からのサポートが必要です。Limakhos を楽しんでいるのなら、寄付をしてパトロンになってみるのはどうでしょう。</string>
   <string name="lifetime">永久</string>
   <string name="payLifetimeOnce">%s を一度寄付すれば永久パトロンです。</string>
-  <string name="lifetimePatron">永久 Lidraughts パトロン</string>
+  <string name="lifetimePatron">永久 Limakhos パトロン</string>
   <string name="makeExtraDonation">さらに寄付しますか？</string>
   <string name="monthly">毎月</string>
   <string name="recurringBilling">月ぎめの請求で毎月パトロンの翼マークを更新します。</string>
@@ -23,19 +23,19 @@
   <string name="otherAmount">その他</string>
   <string name="withCreditCard">クレジットカード</string>
   <string name="weAreSmallTeam">小さな団体なのであなたのサポートはほんとうに助けになります！</string>
-  <string name="celebratedPatrons">Lidraughts の実現に貢献しているパトロンのみなさん</string>
+  <string name="celebratedPatrons">Limakhos の実現に貢献しているパトロンのみなさん</string>
   <string name="whereMoneyGoes">このお金は何に使われますか？</string>
   <string name="changeMonthlySupport">月ぎめの寄付を変更／キャンセルできますか？</string>
   <string name="otherMethods">寄付するのにほかの方法は？</string>
-  <string name="bitcoin">Lidraughts のビットコインアドレスでも：%s</string>
+  <string name="bitcoin">Limakhos のビットコインアドレスでも：%s</string>
   <string name="patronFeatures">パトロン限定の機能はありますか？</string>
-  <string name="noPatronFeatures">いいえ、Lidraughts は誰に対しても永久に無料です。これは約束です。
+  <string name="noPatronFeatures">いいえ、Limakhos は誰に対しても永久に無料です。これは約束です。
 ただパトロンになるとプロフィールに翼マークがついて自慢できます。</string>
   <string name="featuresComparison">詳しい機能比較はこちら</string>
   <plurals name="patronForMonths">
-    <item quantity="other">Lidraughts パトロン %s か月</item>
+    <item quantity="other">Limakhos パトロン %s か月</item>
   </plurals>
-  <string name="youSupportWith">lidraughts.org に毎月 %s の寄付をします。</string>
+  <string name="youSupportWith">Limakhos に毎月 %s の寄付をします。</string>
   <string name="tyvm">ご支援ほんとうにありがとう。すごいよ！</string>
   <string name="currentStatus">現在の状態</string>
   <string name="nextPayment">次の支払い</string>
@@ -45,19 +45,19 @@
   <string name="changeMonthlyAmount">月ぎめ額の変更（%s）</string>
   <string name="cancelSupport">サポートをキャンセル</string>
   <string name="xOrY">%1$s または %2$s</string>
-  <string name="decideHowMuch">Lidraughts の値打ちをご自分で決めてください：</string>
+  <string name="decideHowMuch">Limakhos の値打ちをご自分で決めてください：</string>
   <string name="stopPayments">クレジットカードでの支払いを止める：</string>
-  <string name="noLongerSupport">Lidraughts への寄付をやめました</string>
+  <string name="noLongerSupport">Limakhos への寄付をやめました</string>
   <string name="paymentHistory">支払い履歴</string>
   <string name="paid">支払い完了</string>
-  <string name="viewOthers">他の Lidraughts パトロンを表示</string>
+  <string name="viewOthers">他の Limakhos パトロンを表示</string>
   <string name="date">日付</string>
   <string name="amount">金額</string>
   <string name="transactionCompleted">トランザクション完了、寄付の領収書があなたにメール送信されました。</string>
   <string name="permanentPatron">アカウントが永久パトロン・アカウントになります。</string>
   <string name="checkOutProfile">自分のプロフィールのページを見て！</string>
-  <string name="nowLifetime">あなたは Lidraughts の永久パトロンです！</string>
-  <string name="nowOneMonth">あなたはこれから 1 か月の間 Lidraughts パトロンです！</string>
+  <string name="nowLifetime">あなたは Limakhos の永久パトロンです！</string>
+  <string name="nowOneMonth">あなたはこれから 1 か月の間 Limakhos パトロンです！</string>
   <string name="downgradeNextMonth">1 か月後にまた請求されることはなく、無料アカウントに戻ります。</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">無制限</string>
 </resources>

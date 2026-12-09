@@ -201,7 +201,7 @@ export function view(ctrl: StudyChapterNewFormCtrl): VNode {
         activeTab === 'game' ? h('div.form-group', [
           h('label.form-label', {
             attrs: { 'for': 'chapter-game' }
-          }, 'Load a game from lidraughts.org'),
+          }, 'Load a game from Limakhos'),
           h('input#chapter-game.form-control', {
             attrs: { placeholder: trans.noarg('urlOfTheGame') }
           })

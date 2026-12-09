@@ -105,19 +105,19 @@ final class PdnDump(
   private def rating(p: Player) = p.rating.fold("?")(_.toString)
 
   def player(p: Player, u: Option[LightUser]) =
-    p.aiLevel.fold(u.fold(p.name | lidraughts.user.User.anonymous)(_.name))("Lidraughts AI level " + _)
+    p.aiLevel.fold(u.fold(p.name | lidraughts.user.User.anonymous)(_.name))("Makhos level " + _)
 
   private val customStartPosition: Set[draughts.variant.Variant] =
     Set(draughts.variant.Russian, draughts.variant.Brazilian, draughts.variant.Frysk, draughts.variant.FromPosition)
 
   private def eventOf(game: Game) = {
     val perf = game.perfType.fold("Standard")(_.name)
-    game.tournamentId.map { id =>
-      s"${game.mode} $perf tournament https://lidraughts.org/tournament/$id"
-    } orElse game.swissId.map { id =>
-      s"$perf swiss https://lidraughts.org/swiss/$id"
-    } orElse game.simulId.map { id =>
-      s"$perf simul https://lidraughts.org/simul/$id"
+    game.tournamentId.map { _ =>
+      s"${game.mode} $perf tournament"
+    } orElse game.swissId.map { _ =>
+      s"$perf swiss"
+    } orElse game.simulId.map { _ =>
+      s"$perf simul"
     } getOrElse {
       s"${game.mode} $perf game"
     }

@@ -18,10 +18,10 @@ object index {
           )
         ),
         p(cls := "box__pad")(
-          "Want to build something that integrates with and extends Lidraughts? Register a new OAuth App to get started developing on the Lidraughts API.",
+          "Want to build something that integrates with and extends Limakhos? Register a new OAuth App to get started developing on the Limakhos API.",
           br, br,
           "Here's a ",
-          a(href := "https://github.com/roepstoep/lidraughts-api/tree/master/example/oauth-authorization-code")("lidraughts OAuth app example"),
+          a(href := "https://github.com/roepstoep/lidraughts-api/tree/master/example/oauth-authorization-code")("Limakhos OAuth app example"),
           ", and the ", a(href := routes.Api.index)("API documentation"), "."
         ),
         table(cls := "slist slist-pad")(

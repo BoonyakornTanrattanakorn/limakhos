@@ -145,7 +145,7 @@
   <string name="viewInFullSize">Zobrazit v plné velikosti</string>
   <string name="logOut">Odhlásit se</string>
   <string name="signIn">Přihlásit se</string>
-  <string name="newToLidraughts">Jste na Lidraughts nový?</string>
+  <string name="newToLidraughts">Jste na Limakhos nový?</string>
   <string name="youNeedAnAccountToDoThat">Pro následující akci je vyžadován účet</string>
   <string name="signUp">Registrace</string>
   <string name="signupEmailHint">Bude použit pouze pro obnovení hesla.</string>
@@ -480,8 +480,8 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="country">Země</string>
   <string name="socialMediaLinks">Odkazy na sociální sítě</string>
   <string name="inlineNotation">Notace v řádcích</string>
-  <string name="watchLidraughtsTV">Sledujte Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Dříve na Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Sledujte Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Dříve na Limakhos TV</string>
   <string name="onlinePlayers">Hráči online</string>
   <string name="activeToday">Aktivní dnes</string>
   <string name="activePlayers">Aktivní hráči</string>
@@ -491,7 +491,7 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="findTheBestMoveForWhite">Najděte nejlepší tah bílého.</string>
   <string name="findTheBestMoveForBlack">Najděte nejlepší tah černého.</string>
   <string name="toTrackYourProgress">Pro sledování Vašeho pokroku:</string>
-  <string name="trainingSignupExplanation">Pro lepší trénink Vám Lidraughts vybere úlohy odpovídající Vašim schopnostem.</string>
+  <string name="trainingSignupExplanation">Pro lepší trénink Vám Limakhos vybere úlohy odpovídající Vašim schopnostem.</string>
   <string name="puzzleId">Úloha %s</string>
   <string name="puzzleOfTheDay">Úloha dne</string>
   <string name="clickToSolve">Přejít k řešení</string>
@@ -503,7 +503,7 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="butYouCanKeepTrying">Ale můžete to zkoušet znovu.</string>
   <string name="success">Úspěch</string>
   <string name="wasThisPuzzleAnyGood">Líbila se Vám tato úloha?</string>
-  <string name="pleaseVotePuzzle">Pomozte zlepšit Lidraughts díky hlasování, pomocí šipek nahoru a dolů:</string>
+  <string name="pleaseVotePuzzle">Pomozte zlepšit Limakhos díky hlasování, pomocí šipek nahoru a dolů:</string>
   <string name="thankYou">Děkujeme!</string>
   <string name="ratingX">Rating: %s</string>
   <string name="hidden">skryté</string>
@@ -630,7 +630,7 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="itsYourTurn">Jste na tahu!</string>
   <string name="unauthorizedError">Přístup není autorizovaný.</string>
   <string name="noInternetConnection">Bez internetového připojení. Je možné hrát offline z menu.</string>
-  <string name="connectedToLidraughts">Nyní jste připojeni do lidraughts.org</string>
+  <string name="connectedToLidraughts">Nyní jste připojeni do Limakhos</string>
   <string name="signedOut">Byli jste odhlášeni.</string>
   <string name="loginSuccessful">Přihlášení úspěšné</string>
   <string name="opponent">Protihráč</string>
@@ -695,7 +695,7 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="simulAddExtraTime">Můžete si přidat více času, abyste  tu simultánku lépe zvládli.</string>
   <string name="simulHostExtraTime">Hostův bonusový čas</string>
   <string name="everyone">Kdokoli</string>
-  <string name="lidraughtsTournaments">Lidraughts turnaje</string>
+  <string name="lidraughtsTournaments">Limakhos turnaje</string>
   <string name="tournamentFAQ">Arena turnaj - často kladené otázky</string>
   <string name="tournamentOfficial">oficiální</string>
   <string name="timeBeforeTournamentStarts">Čas do začátku turnaje</string>
@@ -738,8 +738,8 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="accountClosed">Účet %s je uzavřen.</string>
   <string name="accountRegisteredWithoutEmail">Účet %s byl zaregistrován bez e-mailu.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Registrací berete na vědomí naše %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Síťové zpoždění mezi vámi a Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Čas na zpracování tahu na Lidraughts serveru.</string>
+  <string name="networkLagBetweenYouAndLidraughts">Síťové zpoždění mezi vámi a Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Čas na zpracování tahu na Limakhos serveru.</string>
   <string name="downloadAnnotated">Stáhnout s poznámkami</string>
   <string name="downloadRaw">Stáhnout jako text</string>
   <string name="downloadImported">Stáhnout importované</string>
@@ -753,14 +753,14 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="youHaveAlreadyRegisteredTheEmail">Již máte zaregistrován email: %s</string>
   <string name="kidMode">Dětský režim</string>
   <string name="kidModeExplanation">To je pro bezpečnost. V dětském režimu je jakákoli komunikace zablokována. Zapněte to pro děti a studenty, pro ochranu před ostatními na Internetu.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Když je zapnutý dětský režim, tak se u loga Lidraughts objeví ikona %s. Podle toho poznáte, je je Vaše dítě v bezpečí.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Když je zapnutý dětský režim, tak se u loga Limakhos objeví ikona %s. Podle toho poznáte, je je Vaše dítě v bezpečí.</string>
   <string name="enableKidMode">Povolit dětský režim</string>
   <string name="disableKidMode">Vypnout dětský režim</string>
   <string name="security">Zabezpečení</string>
   <string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Toto je přehled zařízení, na kterých došlo k přihlášení k Vašemu účtu. Pokud některé zařízení nepoznáváte, můžete zrušit jeho relaci.</string>
   <string name="alternativelyYouCanX">Nebo můžete %s.</string>
   <string name="revokeAllSessions">odebrat všechny relace</string>
-  <string name="asFreeAsLidraughts">Svobodný jako lidraughts</string>
+  <string name="asFreeAsLidraughts">Svobodný jako Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Každý dostane všechny možnosti zdarma</string>
   <string name="zeroAdvertisement">Bez reklam</string>
   <string name="fullFeatured">Plně vybavený</string>
@@ -797,7 +797,7 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="usernameSuffixInvalid">Uživatelské jméno musí končit písmenem nebo číslem.</string>
   <string name="usernameCharsInvalid">Uživatelské jméno musí obsahovat pouze písmena, číslice, podtržítka a pomlčky.</string>
   <string name="usernameUnacceptable">Toto uživatelské jméno není přijatelné.</string>
-  <string name="directlySupportLidraughts">Podpořte Lidraughts přímo</string>
+  <string name="directlySupportLidraughts">Podpořte Limakhos přímo</string>
   <string name="coaches">Trenéři</string>
   <string name="invalidPdn">Neplatný formát PDN</string>
   <string name="invalidFen">Neplatný formát FEN</string>
@@ -890,7 +890,7 @@ získáte počítačovou analýzu, chat ke hře a URL ke sdílení hry.</string>
   <string name="tryToWin">Zkus vyhrát (nebo alespoň remizovat) každou hru.</string>
   <string name="resignLostGames">Odstup od prohraných her (nenechávej dojít hodiny).</string>
   <string name="temporaryInconvenience">Omlouváme se za dočasnou nedostupnost,</string>
-  <string name="wishYouGreatGames">a přejeme ti mnoho dobrých partií na lidraughts.org.</string>
+  <string name="wishYouGreatGames">a přejeme ti mnoho dobrých partií na Limakhos.</string>
   <string name="thankYouForReading">Díky za přečtení!</string>
   <string name="lifetimeScore">Celoživotní skóre</string>
   <string name="currentMatchScore">Současné výsledky zápasů</string>

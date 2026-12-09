@@ -21,7 +21,7 @@ object RelayForm {
     "markup" -> optional(cleanText(maxLength = 20000)),
     "official" -> optional(boolean),
     "homepageHours" -> optional(number(min = 0, max = maxHomepageHours)),
-    "syncUrl" -> nonEmptyText.verifying("Lidraughts tournaments can't be used as broadcast source", u => !isTournamentApi(u)),
+    "syncUrl" -> nonEmptyText.verifying("Limakhos tournaments can't be used as broadcast source", u => !isTournamentApi(u)),
     "gameIndices" -> optional(nonEmptyText.verifying("Invalid game indices", u => isCommaSeparatedNumbers(u))),
     "gameIds" -> optional(nonEmptyText.verifying("Invalid game IDs", u => isCommaSeparatedGameIds(u))),
     "simulId" -> optional(nonEmptyText),

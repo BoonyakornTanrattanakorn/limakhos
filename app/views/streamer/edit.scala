@@ -111,7 +111,7 @@ object edit {
                     form3.split(
                       form3.checkbox(form("approval.chat"), frag("Embed stream chat too"), help = modsOnly, half = true),
                       if (granted)
-                        form3.checkbox(form("approval.featured"), frag("Feature on lidraughts homepage"), help = modsOnly, half = true)
+                        form3.checkbox(form("approval.featured"), frag("Feature on Limakhos homepage"), help = modsOnly, half = true)
                       else
                         form3.checkbox(form("approval.ignored"), frag("Ignore further approval requests"), help = modsOnly, half = true)
                     ),

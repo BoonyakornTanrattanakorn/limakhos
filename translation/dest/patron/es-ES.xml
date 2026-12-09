@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Donar</string>
-  <string name="lidraughtsPatron">Patrón de Lidraughts</string>
+  <string name="lidraughtsPatron">Patrón de Limakhos</string>
   <string name="freeAccount">Cuenta gratuita</string>
-  <string name="becomePatron">Hazte patrón de Lidraughts</string>
-  <string name="xBecamePatron">%s se hizo Patrón de Lidraughts</string>
+  <string name="becomePatron">Hazte patrón de Limakhos</string>
+  <string name="xBecamePatron">%s se hizo Patrón de Limakhos</string>
   <string name="newPatrons">Nuevos Patrones</string>
   <string name="noAdsNoSubs">Sin anuncios, sin suscripciones, sólo código abierto y pasión.</string>
   <string name="thankYou">¡Gracias por tu donación!</string>
   <string name="youHaveLifetime">Tienes una cuenta de patrón de por vida. ¡Qué impresionante!</string>
   <string name="patronUntil">Tienes una cuenta de patrón hasta el %s.</string>
   <string name="ifNotRenewed">Si no se renueva, se te degradará a la versión gratuita.</string>
-  <string name="weRelyOnSupport">Lo hacemos posible gracias al apoyo de gente como tú. Si te gusta Lidraughts, por favor ¡considera apoyarnos donando y convirtiéndote en patrón!</string>
+  <string name="weRelyOnSupport">Lo hacemos posible gracias al apoyo de gente como tú. Si te gusta Limakhos, por favor ¡considera apoyarnos donando y convirtiéndote en patrón!</string>
   <string name="lifetime">De por vida</string>
-  <string name="payLifetimeOnce">Paga %s una vez. ¡Sé un patrón de Lidraughts para siempre!</string>
-  <string name="lifetimePatron">Patrón de Lidraughts de por vida</string>
+  <string name="payLifetimeOnce">Paga %s una vez. ¡Sé un patrón de Limakhos para siempre!</string>
+  <string name="lifetimePatron">Patrón de Limakhos de por vida</string>
   <string name="makeExtraDonation">¿Hacer una donación adicional?</string>
   <string name="monthly">Mensual</string>
   <string name="recurringBilling">Facturación recurrente, renovando tus alas de patrón cada mes.</string>
@@ -23,20 +23,20 @@
   <string name="otherAmount">Otro</string>
   <string name="withCreditCard">Tarjeta de crédito</string>
   <string name="weAreSmallTeam">Somos un equipo pequeño, ¡por eso tu apoyo marca una gran diferencia!</string>
-  <string name="celebratedPatrons">Los célebres patrones que hacen posible Lidraughts</string>
+  <string name="celebratedPatrons">Los célebres patrones que hacen posible Limakhos</string>
   <string name="whereMoneyGoes">¿A dónde va el dinero?</string>
   <string name="changeMonthlySupport">¿Puedo cambiar/cancelar mi aporte mensual?</string>
   <string name="otherMethods">¿Hay otras maneras de donar?</string>
   <string name="bitcoin">Y aquí está nuestra dirección de bitcoin: %s</string>
   <string name="patronFeatures">¿Hay algunas características reservadas a los patrones?</string>
-  <string name="noPatronFeatures">No, porque Lidraughts es completamente gratuito, para siempre y para todos. Eso es una promesa.
+  <string name="noPatronFeatures">No, porque Limakhos es completamente gratuito, para siempre y para todos. Eso es una promesa.
 Sin embargo, los patrones obtienen derecho a presumir de su nuevo icono de perfil.</string>
   <string name="featuresComparison">Ver la comparación detallada de características</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Patrón de Lidraughts por un mes</item>
-    <item quantity="other">Patrón de Lidraughts por %s meses</item>
+    <item quantity="one">Patrón de Limakhos por un mes</item>
+    <item quantity="other">Patrón de Limakhos por %s meses</item>
   </plurals>
-  <string name="youSupportWith">Apoyas a lidraughts.org con %s al mes.</string>
+  <string name="youSupportWith">Apoyas a Limakhos con %s al mes.</string>
   <string name="tyvm">¡Muchas gracias por tu apoyo! ¡Eres genial!</string>
   <string name="currentStatus">Estado actual</string>
   <string name="nextPayment">Próximo pago</string>
@@ -46,19 +46,19 @@ Sin embargo, los patrones obtienen derecho a presumir de su nuevo icono de perfi
   <string name="changeMonthlyAmount">Cambiar la cantidad mensual (%s)</string>
   <string name="cancelSupport">Cancela tu apoyo</string>
   <string name="xOrY">%1$s o %2$s</string>
-  <string name="decideHowMuch">Decide cuanto vale Lidraughts para ti:</string>
+  <string name="decideHowMuch">Decide cuanto vale Limakhos para ti:</string>
   <string name="stopPayments">Retira tu tarjeta de crédito y detén los pagos:</string>
-  <string name="noLongerSupport">Ya no apoyas a Lidraughts</string>
+  <string name="noLongerSupport">Ya no apoyas a Limakhos</string>
   <string name="paymentHistory">Historial de pagos</string>
   <string name="paid">Pagado</string>
-  <string name="viewOthers">Ver otros Patrones de Lidraughts</string>
+  <string name="viewOthers">Ver otros Patrones de Limakhos</string>
   <string name="date">Fecha</string>
   <string name="amount">Cantidad</string>
   <string name="transactionCompleted">La transacción ha sido completada y el recibo de la donación se te ha enviado por correo electrónico.</string>
   <string name="permanentPatron">Ahora tienes una cuenta de Patrón permanente.</string>
   <string name="checkOutProfile">¡Échale un vistazo a tu página de perfil!</string>
-  <string name="nowLifetime">¡Ahora eres un Patrón de Lidraughts de por vida!</string>
-  <string name="nowOneMonth">¡Ahora eres un Patrón de Lidraughts por un mes!</string>
-  <string name="downgradeNextMonth">En un mes, NO se te cobrará de nuevo, y tu cuenta de Lidraughts será reducida a la versión normal.</string>
+  <string name="nowLifetime">¡Ahora eres un Patrón de Limakhos de por vida!</string>
+  <string name="nowOneMonth">¡Ahora eres un Patrón de Limakhos por un mes!</string>
+  <string name="downgradeNextMonth">En un mes, NO se te cobrará de nuevo, y tu cuenta de Limakhos será reducida a la versión normal.</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">Ilimitado</string>
 </resources>

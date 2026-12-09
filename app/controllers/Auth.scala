@@ -126,7 +126,7 @@ object Auth extends LidraughtsController {
     lidraughts.security.Store.delete(currentSessionId) >>
       Env.push.webSubscriptionApi.unsubscribeBySession(currentSessionId) >>
       negotiate(
-        html = Redirect(routes.Main.mobile).fuccess,
+        html = Redirect(routes.Lobby.home).fuccess,
         api = _ => Ok(Json.obj("ok" -> true)).fuccess
       ).dmap(_.withCookies(LidraughtsCookie.newSession))
   }

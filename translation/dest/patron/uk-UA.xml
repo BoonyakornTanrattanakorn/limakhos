@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Зробити внесок</string>
-  <string name="lidraughtsPatron">Покровитель Lidraughts</string>
+  <string name="lidraughtsPatron">Покровитель Limakhos</string>
   <string name="freeAccount">Безкоштовний обліковий запис</string>
-  <string name="becomePatron">Стати Покровителем Lidraughts</string>
-  <string name="xBecamePatron">%s став Покровителем Lidraughts</string>
+  <string name="becomePatron">Стати Покровителем Limakhos</string>
+  <string name="xBecamePatron">%s став Покровителем Limakhos</string>
   <string name="newPatrons">Нові Спонсори</string>
   <string name="noAdsNoSubs">Без реклами та підписок, але з відкритим вихідним кодом і відданістю.</string>
   <string name="thankYou">Дякуємо Вам за внесок!</string>
   <string name="youHaveLifetime">У Вас пожиттєвий обліковий запис \"Покровителя\". Це доволі круто!</string>
   <string name="patronUntil">У вас є обліковий запис Покровителя до %s.</string>
   <string name="ifNotRenewed">Якщо не продовжите, то Ви будете знижені до безкоштовного.</string>
-  <string name="weRelyOnSupport">Ми покладаємося на підтримку таких як Ви, щоб зробити його можливим. Якщо Вам подобається користуватися Lidraughts, будь ласка, підтримайте нас, зробивши внесок і ставши Покровителем!</string>
+  <string name="weRelyOnSupport">Ми покладаємося на підтримку таких як Ви, щоб зробити його можливим. Якщо Вам подобається користуватися Limakhos, будь ласка, підтримайте нас, зробивши внесок і ставши Покровителем!</string>
   <string name="lifetime">Пожиттєва</string>
   <string name="payLifetimeOnce">Заплатіть %s один раз. Станьте Покровителем назавжди!</string>
-  <string name="lifetimePatron">Пожиттєве покровительство Lidraughts</string>
+  <string name="lifetimePatron">Пожиттєве покровительство Limakhos</string>
   <string name="makeExtraDonation">Зробити додатковий внесок?</string>
   <string name="monthly">Щомісячно</string>
   <string name="recurringBilling">Регулярні платежі продовжують ваші \"крила\" Покровителя щомісяця.</string>
@@ -24,22 +24,22 @@
   <string name="withCreditCard">Кредитна карта</string>
   <string name="withPaypal">PayPal</string>
   <string name="weAreSmallTeam">Ми невелика команда, тому Ваша підтримка має велике значення!</string>
-  <string name="celebratedPatrons">Видатні Покровителі, завдяки яким існує Lidraughts</string>
+  <string name="celebratedPatrons">Видатні Покровителі, завдяки яким існує Limakhos</string>
   <string name="whereMoneyGoes">Куди підуть мої гроші?</string>
   <string name="changeMonthlySupport">Я можу змінити/скасувати свою місячну підтримку?</string>
   <string name="otherMethods">Інші методи пожертвування?</string>
   <string name="bitcoin">А ось наша біткойн адреса: %s</string>
   <string name="patronFeatures">Чи деякі функції зарезервовані для Покровителів?</string>
-  <string name="noPatronFeatures">Ні, тому що Lidraughts повністю безкоштовний, назавжди і для всіх. Це обіцянка.
+  <string name="noPatronFeatures">Ні, тому що Limakhos повністю безкоштовний, назавжди і для всіх. Це обіцянка.
 Тим не менш, Покровителі отримують нову класну іконку профілю.</string>
   <string name="featuresComparison">Ознайомтеся з докладним порівнянням функцій</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Покровитель Lidraughts на один місяць</item>
-    <item quantity="few">Покровитель Lidraughts на %s місяці</item>
-    <item quantity="many">Покровитель Lidraughts на %s місяців</item>
-    <item quantity="other">Покровитель Lidraughts на %s місяців</item>
+    <item quantity="one">Покровитель Limakhos на один місяць</item>
+    <item quantity="few">Покровитель Limakhos на %s місяці</item>
+    <item quantity="many">Покровитель Limakhos на %s місяців</item>
+    <item quantity="other">Покровитель Limakhos на %s місяців</item>
   </plurals>
-  <string name="youSupportWith">Ви підтримуєте lidraughts.org сумою %s на місяць.</string>
+  <string name="youSupportWith">Ви підтримуєте Limakhos сумою %s на місяць.</string>
   <string name="tyvm">Дуже дякуємо за Вашу допомогу. Ви круті!</string>
   <string name="currentStatus">Поточний статус</string>
   <string name="nextPayment">Наступний платіж</string>
@@ -49,19 +49,19 @@
   <string name="changeMonthlyAmount">Змінити місячну суму (%s)</string>
   <string name="cancelSupport">Скасувати підтримку</string>
   <string name="xOrY">%1$s або %2$s</string>
-  <string name="decideHowMuch">Виріште, наскільки цінним Lidraughts є для Вас:</string>
+  <string name="decideHowMuch">Виріште, наскільки цінним Limakhos є для Вас:</string>
   <string name="stopPayments">Відкликати вашу кредитну картку і припинити платежі:</string>
-  <string name="noLongerSupport">Припинити підтримку Lidraughts</string>
+  <string name="noLongerSupport">Припинити підтримку Limakhos</string>
   <string name="paymentHistory">Історія платежів</string>
   <string name="paid">Сплачено</string>
-  <string name="viewOthers">Переглянути інших Покровителів Lidraughts</string>
+  <string name="viewOthers">Переглянути інших Покровителів Limakhos</string>
   <string name="date">Дата</string>
   <string name="amount">Сума</string>
   <string name="transactionCompleted">Вашу транзакцію завершено, а на пошту надіслано квитанцію про Ваше пожертвування.</string>
   <string name="permanentPatron">Тепер у Вас обліковий запис пожиттєвого Покровителя.</string>
   <string name="checkOutProfile">Перевірте свою сторінку профілю!</string>
-  <string name="nowLifetime">Тепер Ви - пожиттєвий Покровитель Lidraughts!</string>
-  <string name="nowOneMonth">Тепер Ви Покровитель Lidraughts на один місяць!</string>
-  <string name="downgradeNextMonth">Через один місяць з Вас НЕ буде списано кошти знову, а Ваш обліковий запис Lidraughts буде повернено до звичайного.</string>
+  <string name="nowLifetime">Тепер Ви - пожиттєвий Покровитель Limakhos!</string>
+  <string name="nowOneMonth">Тепер Ви Покровитель Limakhos на один місяць!</string>
+  <string name="downgradeNextMonth">Через один місяць з Вас НЕ буде списано кошти знову, а Ваш обліковий запис Limakhos буде повернено до звичайного.</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">Необмежено</string>
 </resources>

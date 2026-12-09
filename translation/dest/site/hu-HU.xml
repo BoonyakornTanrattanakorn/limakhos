@@ -403,7 +403,7 @@
   <string name="biography">Bemutatkozás</string>
   <string name="socialMediaLinks">Közösségi média</string>
   <string name="inlineNotation">Megjegyzések beszúrása</string>
-  <string name="previouslyOnLidraughtsTV">A Lidraughts TV korábbi műsorai</string>
+  <string name="previouslyOnLidraughtsTV">A Limakhos TV korábbi műsorai</string>
   <string name="onlinePlayers">Online játékosok</string>
   <string name="activePlayers">Aktív játékosok</string>
   <string name="bewareTheGameIsRatedButHasNoClock">A játszma értékelt, de nincs időmérés!</string>
@@ -574,7 +574,7 @@
   <string name="simulAddExtraTime">Plusz időt adhatsz az órához, hogy a szimultán könnyebb legyen.</string>
   <string name="simulHostExtraTime">Időbónusz</string>
   <string name="everyone">Mindenki</string>
-  <string name="lidraughtsTournaments">Lidraughts versenyek</string>
+  <string name="lidraughtsTournaments">Limakhos versenyek</string>
   <string name="tournamentFAQ">Aréna verseny GYIK</string>
   <string name="timeBeforeTournamentStarts">Kezdés ennyi perc múlva</string>
   <string name="keyboardShortcuts">Billentyű kombinációk</string>
@@ -615,8 +615,8 @@
   <string name="accountClosed">%s felhasználói fiók zárolva van.</string>
   <string name="accountRegisteredWithoutEmail">A %s felhasználói fiók e-mail cím nélkül lett regisztrálva.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">A regisztrációval elfogadod a %s-t</string>
-  <string name="networkLagBetweenYouAndLidraughts">Hálózati késleltetés a számítógéped és a Lidraughts szervere között</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Az az idő, amíg a Lidraughts szerver egy lépést feldolgoz</string>
+  <string name="networkLagBetweenYouAndLidraughts">Hálózati késleltetés a számítógéped és a Limakhos szervere között</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Az az idő, amíg a Limakhos szerver egy lépést feldolgoz</string>
   <string name="downloadAnnotated">Letöltés elemzéssel</string>
   <string name="downloadRaw">Letöltés elemzés nélkül</string>
   <string name="downloadImported">Importált PDN letöltése</string>
@@ -629,12 +629,12 @@
   <string name="withEverybody">Mindenkivel</string>
   <string name="kidMode">Gyereküzemmód</string>
   <string name="kidModeExplanation">A Gyereküzemmód a biztonságról szól. A mód bekapcsolásával az összes kommunikáció megszűnik a többi játékossal, így megvédheted a gyermekeid vagy a diákjaid a többi felhasználó elől.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Gyereküzemmódban a Lidraughts logón megjelenik egy %s ikon, így tudhatod, hogy gyermekeid biztonságos felületen játszanak.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Gyereküzemmódban a Limakhos logón megjelenik egy %s ikon, így tudhatod, hogy gyermekeid biztonságos felületen játszanak.</string>
   <string name="enableKidMode">Gyereküzemmód bekapcsolása</string>
   <string name="disableKidMode">Gyereküzemmód kikapcsolása</string>
   <string name="security">Biztonság</string>
   <string name="revokeAllSessions">eltávolíthatod az összes eszközt</string>
-  <string name="asFreeAsLidraughts">Olyannyira ingyenes mint a Lidraughts</string>
+  <string name="asFreeAsLidraughts">Olyannyira ingyenes mint a Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Az összes funkció ingyenes, mindenki számára</string>
   <string name="zeroAdvertisement">Nincsenek hirdetések</string>
   <string name="fullFeatured">Teljeskörű funkciók</string>
@@ -754,7 +754,7 @@
   <string name="tryToWin">Minden játszmát próbálj megnyerni, vagy legalább döntetlent kihozni.</string>
   <string name="resignLostGames">Az elveszett játszmákat add fel (ne hagyd lejárni az időt).</string>
   <string name="temporaryInconvenience">Elnézést kérünk az átmeneti kellemetlenségért</string>
-  <string name="wishYouGreatGames">és további sok jó játékot kívánunk a lidraughts.org-on.</string>
+  <string name="wishYouGreatGames">és további sok jó játékot kívánunk a Limakhos-on.</string>
   <string name="thankYouForReading">Köszönjük, hogy elolvastad!</string>
   <string name="lifetimeScore">Mindenkori pontszám</string>
   <string name="currentMatchScore">Jelenlegi pontszám</string>

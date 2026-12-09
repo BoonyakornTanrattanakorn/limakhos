@@ -34,14 +34,14 @@ object bits {
       height := size,
       cls := "picture",
       src := dbImageUrl(path.value),
-      alt := s"${u.titleUsername} Lidraughts streamer picture"
+      alt := s"${u.titleUsername} Limakhos streamer picture"
     )
     case _ => img(
       width := size,
       height := size,
       cls := "default picture",
       src := staticUrl("images/streamer-nopic.svg"),
-      alt := "Default Lidraughts streamer picture"
+      alt := "Default Limakhos streamer picture"
     )
   }
 

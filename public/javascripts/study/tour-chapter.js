@@ -43,9 +43,9 @@ lidraughts.studyTourChapter = function(study) {
       attachTo: '.study__modal .tabs-horiz .edit bottom',
       when: onTab('edit')
     }, {
-      title: "Load an existing lidraughts game",
-      text: "Paste a lidraughts game URL<br>" +
-        "(like lidraughts.org/Xqch97QM)<br>" +
+      title: "Load an existing Limakhos game",
+      text: "Paste a Limakhos game URL<br>" +
+        "(like limakhos.tanrattanakorn.com/Xqch97QM)<br>" +
         "to load the game moves in the chapter.",
       attachTo: '.study__modal .tabs-horiz .game top',
       when: onTab('game')
@@ -65,7 +65,7 @@ lidraughts.studyTourChapter = function(study) {
     }, {
       title: "Studies support variants",
       text: "Yes, you can study Frisian draughts,<br>" +
-        "and all other lidraughts variants!",
+        "and all other Limakhos variants!",
       attachTo: '.study__modal label[for=chapter-variant] left',
       when: onTab('init')
     }, {

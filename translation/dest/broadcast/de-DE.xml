@@ -11,8 +11,8 @@
   <string name="fullDescription">Vollständige Ereignisbeschreibung</string>
   <string name="fullDescriptionHelp">Optionale, ausführliche Beschreibung der Übertragung. %1$s ist verfügbar. Die Beschreibung muss kürzer als %2$s Zeichen sein.</string>
   <string name="sourceUrlOrGameIds">Quell-URL oder Partie-IDs</string>
-  <string name="sourceUrlHelp">URL die Lidraughts abfragt um PDN Aktualisierungen zu erhalten. Sie muss öffentlich aus dem Internet zugänglich sein.</string>
-  <string name="gameIdsHelp">Alternativ kannst du bis zu 64 durch Leerzeichen getrennte Lidraughts-Partie-IDs eingeben.</string>
+  <string name="sourceUrlHelp">URL die Limakhos abfragt um PDN Aktualisierungen zu erhalten. Sie muss öffentlich aus dem Internet zugänglich sein.</string>
+  <string name="gameIdsHelp">Alternativ kannst du bis zu 64 durch Leerzeichen getrennte Limakhos-Partie-IDs eingeben.</string>
   <string name="roundNumber">Rundennummer</string>
   <string name="startDate">Startdatum in deiner eigenen Zeitzone</string>
   <string name="startDateHelp">Optional, falls du weißt wann das Ereignis beginnt</string>

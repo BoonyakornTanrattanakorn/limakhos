@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Confirme sua conta lidraughts.org, %s</string>
-  <string name="emailConfirm_click">Clique no link para habilitar sua conta Lidraughts:</string>
-  <string name="emailConfirm_ignore">Se você não se registrou no Lidraughts esta mensagem pode ser ignorada com segurança.</string>
-  <string name="passwordReset_subject">Redefina sua senha em lidraughts.org, %s</string>
+  <string name="emailConfirm_subject">Confirme sua conta Limakhos, %s</string>
+  <string name="emailConfirm_click">Clique no link para habilitar sua conta Limakhos:</string>
+  <string name="emailConfirm_ignore">Se você não se registrou no Limakhos esta mensagem pode ser ignorada com segurança.</string>
+  <string name="passwordReset_subject">Redefina sua senha em Limakhos, %s</string>
   <string name="passwordReset_intro">Nós recebemos um pedido para redefinir a senha em sua conta.</string>
   <string name="passwordReset_clickOrIgnore">Se você solicitou isso, clique no link abaixo. Se não, você pode ignorar este e-mail.</string>
   <string name="emailChange_subject">Confirmar o novo endereço de e-mail, %s</string>
   <string name="emailChange_intro">Você solicitou mudar seu endereço de e-mail.</string>
   <string name="emailChange_click">Para confirmar que você tem acesso a este e-mail, por favor clique no link abaixo:</string>
-  <string name="welcome_subject">Bem-vindo ao lidraughts.org, %s</string>
-  <string name="welcome_text">Você criou com sucesso sua conta em https://lidraughts.org.
+  <string name="welcome_subject">Bem-vindo ao Limakhos, %s</string>
+  <string name="welcome_text">Você criou com sucesso sua conta em https://limakhos.tanrattanakorn.com.
 
 Aqui está sua página de perfil: %1$s. Você pode personalizá-la em %2$s.
 

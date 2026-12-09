@@ -265,7 +265,7 @@ object home {
       i("?"),
       p(
         strong("What about other tournament systems?"),
-        "We don't plan to add more tournament systems to Lidraughts at the moment."
+        "We don't plan to add more tournament systems to Limakhos at the moment."
       )
     )
   )

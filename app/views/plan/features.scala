@@ -16,7 +16,7 @@ object features {
     openGraph = lidraughts.app.ui.OpenGraph(
       title = title,
       url = s"$netBaseUrl${routes.Plan.features.url}",
-      description = "All of Lidraughts features are free for all and forever. We do it for draughts!"
+      description = "All of Limakhos features are free for all and forever. We do it for draughts!"
     ).some
   ) {
       main(cls := "box box-pad features")(
@@ -75,7 +75,7 @@ object features {
             ),
             tr(unlimited)(
               a(href := routes.Search.index(1))("Advanced search"),
-              " through all Lidraughts games"
+              " through all Limakhos games"
             ),
             /*tr(unlimited)(
               a(href := routes.Video.index)("Draughts video library")
@@ -132,11 +132,11 @@ object features {
               strong("All features to come, forever")
             )
           ),
-          header(h1("Support Lidraughts")),
+          header(h1("Support Limakhos")),
           tbody(cls := "support")(
             st.tr(
               th(
-                "Contribute to Lidraughts and",
+                "Contribute to Limakhos and",
                 br,
                 "get a cool looking Patron icon"
               ),
@@ -153,13 +153,13 @@ object features {
         p(cls := "explanation")(
           strong("Yes, both accounts have the same features!"),
           br,
-          "That is because Lidraughts is built for the love of draughts.",
+          "That is because Limakhos is built for the love of draughts.",
           br,
           "We believe every draughts player deserves the best, and so:",
           br, br,
           strong("all features are free for everybody, forever!"),
           br,
-          "If you love Lidraughts, ",
+          "If you love Limakhos, ",
           a(cls := "button", href := routes.Plan.index)("Support us with a Patron account!")
         )
       )
@@ -179,7 +179,7 @@ object features {
 
   private def tr(value: Frag)(text: Frag*) = st.tr(th(text), all(value))
 
-  private val title = "Lidraughts features"
+  private val title = "Limakhos features"
 
   private val engineName = "Scan 3.1"
 }

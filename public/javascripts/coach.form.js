@@ -9,7 +9,7 @@ $(function() {
     var $checkbox = $editor.find('#form3-listed');
 
     var must = [{
-      html: '<a href="/account/profile">Complete your lidraughts profile</a>',
+      html: '<a href="/account/profile">Complete your Limakhos profile</a>',
       check: function() {
         return $el.data('profile');
       }

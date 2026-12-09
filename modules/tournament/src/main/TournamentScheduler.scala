@@ -97,7 +97,7 @@ private final class TournamentScheduler private (api: TournamentApi) extends Act
             val yo = date.getYear - 2018
             Schedule(Unique, Blitz, Standard, std, date) plan {
               _.copy(
-                name = s"${date.getYear} Lidraughts Anniversary",
+                name = s"${date.getYear} Limakhos Anniversary",
                 minutes = 12 * 60,
                 spotlight = Spotlight(
                   headline = s"${if (yo == 1) "One year" else s"$yo years"} of free draughts!",

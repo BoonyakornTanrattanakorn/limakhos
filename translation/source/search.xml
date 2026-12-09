@@ -20,7 +20,7 @@
   <string name="from">From</string>
   <string name="to">To</string>
   <string name="humanOrComputer">Whether the player's opponent was human or a computer</string>
-  <string name="aiLevel">A.I. level</string>
+  <string name="aiLevel">Makhos level</string>
   <string name="source">Source</string>
   <string name="numberOfTurns">Number of turns</string>
   <string name="numberOfTurnsExplanation">The number of full turns played (both players moved)</string>  

@@ -67,6 +67,7 @@ object LameName {
       "resign",
       "pedo",
       "lidraughts",
+      "limakhos",
       "moderator",
       "cheat",
       "administrator",

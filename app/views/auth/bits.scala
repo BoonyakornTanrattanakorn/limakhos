@@ -122,8 +122,8 @@ body { margin-top: 45px; }
     ) {
       main(cls := "page-small box box-pad")(
         h1(cls := "text", dataIcon := "2")("Ooops"),
-        p("Sorry, you can't signup to lidraughts through TOR!"),
-        p("As an Anonymous user, you can play, train, and use all lidraughts features.")
+        p("Sorry, you can't signup to Limakhos through TOR!"),
+        p("As an Anonymous user, you can play, train, and use all Limakhos features.")
       )
     }
 }

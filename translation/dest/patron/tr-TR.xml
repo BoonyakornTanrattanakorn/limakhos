@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Bağış Yap</string>
-  <string name="lidraughtsPatron">Lidraughts Destekçisi</string>
+  <string name="lidraughtsPatron">Limakhos Destekçisi</string>
   <string name="freeAccount">Ücretsiz Hesap</string>
-  <string name="becomePatron">Lidraughts Destekçisi olun</string>
-  <string name="xBecamePatron">%s Lidraughts Destekçisi oldu</string>
+  <string name="becomePatron">Limakhos Destekçisi olun</string>
+  <string name="xBecamePatron">%s Limakhos Destekçisi oldu</string>
   <string name="newPatrons">Yeni Destekçiler</string>
   <string name="freeDraughts">Herkes için ücretsiz dama, sonsuza kadar!</string>
   <string name="noAdsNoSubs">Ne reklam var ne abonelik; kodumuz açık kaynaklı, tutkumuz epik.</string>
@@ -13,10 +13,10 @@
   <string name="patronUntil">Destekçi hesabınızın süresi %s tarihinde sona erecek.</string>
   <string name="ifNotRenewed">Yeniden bağış yapmadığınız takdirde hesabınız ücretsiz hesaba çevrilecektir.</string>
   <string name="weAreVolunteers">Herkesin ücretsiz ve kaliteli bir dama platformuna kolayca ulaşabilmesi gerektiğine gönülden inandığımız için hiçbir kâr amacı gütmüyoruz.</string>
-  <string name="weRelyOnSupport">Lidraughts sizler gibi insanların desteği sayesinde ayakta duruyor. Bu çorbada sizin de tuzunuz olsun istiyorsanız lütfen bizden desteğinizi esirgemeyin.</string>
+  <string name="weRelyOnSupport">Limakhos sizler gibi insanların desteği sayesinde ayakta duruyor. Bu çorbada sizin de tuzunuz olsun istiyorsanız lütfen bizden desteğinizi esirgemeyin.</string>
   <string name="lifetime">Ömür Boyu</string>
-  <string name="payLifetimeOnce">Tek seferde %s ödeyin ve sonsuza değin Lidraughts destekçisi olun!</string>
-  <string name="lifetimePatron">Bir Ömür Lidraughts Destekçisi</string>
+  <string name="payLifetimeOnce">Tek seferde %s ödeyin ve sonsuza değin Limakhos destekçisi olun!</string>
+  <string name="lifetimePatron">Bir Ömür Limakhos Destekçisi</string>
   <string name="makeExtraDonation">Fazladan ödeme yap?</string>
   <string name="monthly">Aylık</string>
   <string name="recurringBilling">Tekrarlayan ödeme, Destekçi kanatlarınız her ay yenilenecek.</string>
@@ -28,27 +28,27 @@
   <string name="withPaypal">PayPal ile bağış yap</string>
   <string name="donatingPubliclyAs">Kamuoyuna %s kadar bağış yapılıyor</string>
   <string name="weAreSmallTeam">Biz küçük bir ekibiz, dolayısıyla desteğiniz büyük bir fark yaratacak!</string>
-  <string name="celebratedPatrons">Lidraughts\'i mümkün kılan değerli destekçilerimiz</string>
+  <string name="celebratedPatrons">Limakhos\'i mümkün kılan değerli destekçilerimiz</string>
   <string name="whereMoneyGoes">Bağışlar nereye gidiyor?</string>
-  <string name="serversAndExpenses">Lidraughts ve tarama motoru analizini çalıştıran sunucular.
+  <string name="serversAndExpenses">Limakhos ve tarama motoru analizini çalıştıran sunucular.
 Mailgun ve hosting gibi diğer işletme giderleri.</string>
   <string name="changeMonthlySupport">Aylık desteğimi değiştirebilir veya iptal edebilir miyim?</string>
   <string name="changeOrContact">Evet, istediğiniz zaman. PayPal hesabınıza giriş yapın ve otomatik ödemelere gidin.
 Veya %s yapabilirsiniz.</string>
-  <string name="contactSupport">Lidraughts destek ekibiyle iletişime geçin</string>
+  <string name="contactSupport">Limakhos destek ekibiyle iletişime geçin</string>
   <string name="otherMethods">Farklı bir bağış yapma yolu var mı?</string>
   <string name="bankTransfers">Banka havalelerini de kabul ediyoruz. Ayrıntılar için lütfen %s adresine email gönderin.</string>
   <string name="bitcoin">Bitcoin adresimiz: %s</string>
   <string name="patronFeatures">Destekçilere özel ayrıcalıklar var mı?</string>
-  <string name="noPatronFeatures">Hayır çünkü Lidraughts herkes için tamamen ve sonsuza kadar ücretsiz bir platform olarak kalacaktır. Buna söz veriyoruz.
+  <string name="noPatronFeatures">Hayır çünkü Limakhos herkes için tamamen ve sonsuza kadar ücretsiz bir platform olarak kalacaktır. Buna söz veriyoruz.
 
 Ancak Destekçilerimiz, müthiş profil simgeleriyle sonuna kadar övünme hakkına sahiptirler.</string>
   <string name="featuresComparison">Detaylı ayrıcalık karşılaştırmasına göz atın</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Bir aydır Lidraughts Destekçisi</item>
-    <item quantity="other">%s aydır Lidraughts Destekçisi</item>
+    <item quantity="one">Bir aydır Limakhos Destekçisi</item>
+    <item quantity="other">%s aydır Limakhos Destekçisi</item>
   </plurals>
-  <string name="youSupportWith">Ayda %s ile lidraughts.org\'u destekliyorsunuz.</string>
+  <string name="youSupportWith">Ayda %s ile Limakhos\'u destekliyorsunuz.</string>
   <string name="tyvm">Desteğin için çok teşekkür ederiz. Harikasın!</string>
   <string name="currentStatus">Mevcut durum</string>
   <string name="nextPayment">Sonraki ödeme</string>
@@ -58,12 +58,12 @@ Ancak Destekçilerimiz, müthiş profil simgeleriyle sonuna kadar övünme hakk�
   <string name="changeMonthlyAmount">Aylık ücreti değiştir (%s)</string>
   <string name="cancelSupport">Desteğini iptal et</string>
   <string name="xOrY">%1$s veya %2$s</string>
-  <string name="decideHowMuch">Lidraughts\'in sizin için ne kadar değerli olduğuna karar verin:</string>
+  <string name="decideHowMuch">Limakhos\'in sizin için ne kadar değerli olduğuna karar verin:</string>
   <string name="stopPayments">Kredi kartınızı geri çekin ve ödemeleri durdurun:</string>
-  <string name="noLongerSupport">Artık Lidraughts\'i desteklemiyor</string>
+  <string name="noLongerSupport">Artık Limakhos\'i desteklemiyor</string>
   <string name="paymentHistory">Ödeme geçmişi</string>
   <string name="paid">Ödenen</string>
-  <string name="viewOthers">Diğer Lidraughts Destekçilerini gör</string>
+  <string name="viewOthers">Diğer Limakhos Destekçilerini gör</string>
   <string name="date">Tarih</string>
   <string name="amount">Tutar</string>
   <string name="transactionCompleted">İşleminiz tamamlandı ve yaptığınız bağışın makbuzu e-posta adresinize gönderildi.</string>
@@ -72,7 +72,7 @@ Ancak Destekçilerimiz, müthiş profil simgeleriyle sonuna kadar övünme hakk�
 Aylık desteğinizi iptal etmek için PayPal hesabınıza giriş yapın ve otomatik ödemeler bölümüne gidin.</string>
   <string name="checkOutProfile">Profil sayfanıza bir bakın derim!</string>
   <string name="nowLifetime">Bu desteğiniz bize bir ömür yeter!</string>
-  <string name="nowOneMonth">Bir aylığına Lidraughts Destekçisi oldunuz!</string>
-  <string name="downgradeNextMonth">Bir ay içinde sizden tekrar ücret talep edilmeyecek ve Lidraughts hesabınız ücretsiz hâline dönecek.</string>
+  <string name="nowOneMonth">Bir aylığına Limakhos Destekçisi oldunuz!</string>
+  <string name="downgradeNextMonth">Bir ay içinde sizden tekrar ücret talep edilmeyecek ve Limakhos hesabınız ücretsiz hâline dönecek.</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">Sınırsız</string>
 </resources>

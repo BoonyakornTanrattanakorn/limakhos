@@ -3,10 +3,10 @@
   <string name="activity">Активность</string>
   <string name="hostedALiveStream">Проведён стрим</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Стал покровителем (%2$s), поддержал lidraughts.org на %1$s месяц</item>
-    <item quantity="few">Стал покровителем (%2$s), поддержал lidraughts.org на %1$s месяца</item>
-    <item quantity="many">Стал покровителем (%2$s), поддержал lidraughts.org на %1$s месяцев</item>
-    <item quantity="other">Стал покровителем (%2$s), поддержал lidraughts.org на %1$s месяцев</item>
+    <item quantity="one">Стал покровителем (%2$s), поддержал Limakhos на %1$s месяц</item>
+    <item quantity="few">Стал покровителем (%2$s), поддержал Limakhos на %1$s месяца</item>
+    <item quantity="many">Стал покровителем (%2$s), поддержал Limakhos на %1$s месяцев</item>
+    <item quantity="other">Стал покровителем (%2$s), поддержал Limakhos на %1$s месяцев</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Выполнил %1$s упражнение в %2$s</item>
@@ -98,7 +98,7 @@
     <item quantity="many">Достиг #%1$s места (вошёл в %2$s%% лучших), сыграв %3$s игр в турнире %4$s</item>
     <item quantity="other">Достиг #%1$s места (вошёл в %2$s%% лучших), сыграв %3$s игр в турнире %4$s</item>
   </plurals>
-  <string name="signedUp">Зарегистрировался на lidraughts.org</string>
+  <string name="signedUp">Зарегистрировался на Limakhos</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Вступил в %s клуб</item>
     <item quantity="few">Вступил в %s клуба</item>

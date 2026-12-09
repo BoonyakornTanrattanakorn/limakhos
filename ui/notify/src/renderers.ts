@@ -78,7 +78,7 @@ export const renderers: Renderers = {
   titledTourney: {
     html: n => generic(n, '/tournament/' + n.content.id, 'g', [
       h('span', [
-        h('strong', 'Lidraughts Titled Tournament'),
+        h('strong', 'Limakhos Titled Tournament'),
         drawTime(n)
       ]),
       h('span', n.content.text)
@@ -136,9 +136,9 @@ export const renderers: Renderers = {
         h('strong', 'Thank you!'),
         drawTime(n)
       ]),
-      h('span', 'You just became a lidraughts Patron.')
+      h('span', 'You just became a Limakhos Patron.')
     ]),
-    text: _ => 'You just became a lidraughts Patron.'
+    text: _ => 'You just became a Limakhos Patron.'
   },
   planExpire: {
     html: n => generic(n, '/patron', '', [

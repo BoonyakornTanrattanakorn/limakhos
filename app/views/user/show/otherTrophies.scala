@@ -57,7 +57,7 @@ object otherTrophies {
       a(
         href := routes.Coach.show(u.username),
         cls := "trophy award icon3d coach",
-        ariaTitle("Lidraughts Coach")
+        ariaTitle("Limakhos Coach")
       )(":"),*/
     info.isStreamer option
       a(
@@ -66,7 +66,7 @@ object otherTrophies {
           "trophy award icon3d streamer" -> true,
           "streaming" -> isStreaming(u.id)
         ),
-        ariaTitle(if (isStreaming(u.id)) "Live now!" else "Lidraughts Streamer")
+        ariaTitle(if (isStreaming(u.id)) "Live now!" else "Limakhos Streamer")
       )("")
   )
 

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lidraughtsStreamers">Lidraughts streamers</string>
-  <string name="lidraughtsStreamer">Lidraughts streamer</string>
+  <string name="lidraughtsStreamers">Limakhos streamers</string>
+  <string name="lidraughtsStreamer">Limakhos streamer</string>
   <string name="live">ΖΩΝΤΑΝΑ!</string>
   <string name="offline">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
   <string name="currentlyStreaming">Αυτή τη στιγμή μεταδίδουν: %s</string>
   <string name="lastStream">Τελευταία μετάδοση %s</string>
-  <string name="becomeStreamer">Γίνετε Lidraughts streamer</string>
+  <string name="becomeStreamer">Γίνετε Limakhos streamer</string>
   <string name="doYouHaveStream">Έχετε μια μετάδοση Twitch ή YouTube;</string>
   <string name="hereWeGo">Ξεκινάμε!</string>
   <string name="allStreamers">Όλοι οι streamers</string>
@@ -15,27 +15,27 @@
   <string name="downloadKit">Κατέβασμα πακέτου μετάδοσης</string>
   <string name="xIsStreaming">%s μεταδίδει</string>
   <string name="rules">Κανόνες μετάδοσης</string>
-  <string name="rule1">Συμπεριλάβετε την λέξη \"lidraughts.org\" στο τίτλο μετάδοσης όταν μεταδίδετε στο Lidraughts.</string>
-  <string name="rule2">Διαγράψτε την λέξη-κλειδί αφού σταματήσετε να μεταδίδετε θέματα σχετικά με το Lidraughts.</string>
-  <string name="rule3">Το Lidraughts θα ανιχνεύσει την μετάδοσή σας αυτόματα και θα έχετε τα ακόλουθα πλεονεκτήματα:</string>
+  <string name="rule1">Συμπεριλάβετε την λέξη \"Limakhos\" στο τίτλο μετάδοσης όταν μεταδίδετε στο Limakhos.</string>
+  <string name="rule2">Διαγράψτε την λέξη-κλειδί αφού σταματήσετε να μεταδίδετε θέματα σχετικά με το Limakhos.</string>
+  <string name="rule3">Το Limakhos θα ανιχνεύσει την μετάδοσή σας αυτόματα και θα έχετε τα ακόλουθα πλεονεκτήματα:</string>
   <string name="perks">Πλεονεκτήματα μετάδοσης με την λέξη-κλειδί</string>
-  <string name="perk1">Αποκτήστε το εικονίδιο του flaming streamer στο προφίλ σας στο Lidraughts.</string>
+  <string name="perk1">Αποκτήστε το εικονίδιο του flaming streamer στο προφίλ σας στο Limakhos.</string>
   <string name="perk2">Ανεβείτε στη κορυφή της λίστας των streamers.</string>
-  <string name="perk3">Ενημερώστε τους ακόλουθούς σας στο Lidraughts.</string>
+  <string name="perk3">Ενημερώστε τους ακόλουθούς σας στο Limakhos.</string>
   <string name="perk4">Δείξτε την μετάδοσής σας στα παιχνίδια, τουρνουά και μελέτες σας.</string>
   <string name="approved">Η μετάδοσή σας εγκρίθηκε.</string>
   <string name="pendingReview">Η μετάδοσή σας αξιολογείται από τους διαχειριστές.</string>
   <string name="pleaseFillIn">Παρακαλώ συμπληρώστε τις πληροφορίες σας και ανεβάστε μια εικόνα.</string>
-  <string name="whenReady">Όταν είσαστε έτοιμος να εμφανιστείτε ως Lidraughts streamer, %s</string>
+  <string name="whenReady">Όταν είσαστε έτοιμος να εμφανιστείτε ως Limakhos streamer, %s</string>
   <string name="requestReview">ζητήστε αξιολόγηση από κάποιον διαχειριστή</string>
   <string name="anotherLanguage">Αν η μετάδοσή σας είναι σε γλώσσα διαφορετικά από τα Αγγλικά, συμπεριλάβετε την σωστή ετικέτα γλώσσας (%s), σε ορθογώνιες αγκύλες, στην αρχή του τίτλου μετάδοσης.
 Παράδειγμα, συμπεριλάβετε \"[RU]\" για Ρώσικα, \"[GR]\" για Ελληνικά, \"[FR]\" για Γαλλικά, κ. ο. κ.
-Τοποθετήστε το στο τίτλο μετάδοσης στη σελίδα του Twitch ή YouTube, και όχι στις ρυθμίσεις μετάδοσης του Lidraughts.
+Τοποθετήστε το στο τίτλο μετάδοσης στη σελίδα του Twitch ή YouTube, και όχι στις ρυθμίσεις μετάδοσης του Limakhos.
 Αν η μετάδοσή σας είναι στα Αγγλικά, δεν χρειάζεται να συμπεριλάβετε μια ετικέτα γλώσσας.</string>
   <string name="twitchUsername">Το όνομα χρήστη σας στο Twitch ή το URL του προφίλ σας</string>
   <string name="optionalOrEmpty">Προαιρετικό. Αφήστε το κενό αν δεν υπάρχει</string>
   <string name="youtubeChannel">Το ID του καναλιού σας στο YouTube ή το URL</string>
-  <string name="streamerName">Το όνομα μεταδότη στο Lidraughts</string>
+  <string name="streamerName">Το όνομα μεταδότη στο Limakhos</string>
   <plurals name="keepItShort">
     <item quantity="one">Σύντομη περιγραφή: %s χαρακτήρας το πολύ</item>
     <item quantity="other">Σύντομη περιγραφή: %s χαρακτήρες το πολύ</item>
@@ -53,6 +53,6 @@
   <string name="installBlocker">Εγκαταστήστε έναν malware blocker!</string>
   <string name="beSafe">Για να είστε ασφαλείς από διαφημίσεις και
 παρακολούθηση από το Twitch και το YouTube.
-To Lidraughts προτείνει το uBlock Origin που είναι
+To Limakhos προτείνει το uBlock Origin που είναι
 δωρεάν και ανοικτού κώδικα λογισμικό.</string>
 </resources>

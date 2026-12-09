@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Ziedot</string>
-  <string name="lidraughtsPatron">Lidraughts Sponsors</string>
+  <string name="lidraughtsPatron">Limakhos Sponsors</string>
   <string name="freeAccount">Bezmaksas konts</string>
-  <string name="becomePatron">Kļūstiet par Lidraughts Sponsoru</string>
-  <string name="xBecamePatron">%s kļuva par Lidraughts Sponsoru</string>
+  <string name="becomePatron">Kļūstiet par Limakhos Sponsoru</string>
+  <string name="xBecamePatron">%s kļuva par Limakhos Sponsoru</string>
   <string name="newPatrons">Jaunākie Sponsori</string>
   <string name="noAdsNoSubs">Bez reklāmām, bez abonementiem, tikai atvērtais kods un mūsu aizraušanās.</string>
   <string name="thankYou">Paldies par ziedojumu!</string>
   <string name="youHaveLifetime">Jums ir Mūžīgs Sponsora konts. Tas ir lieliski!</string>
   <string name="patronUntil">Jums ir Sponsora konts līdz %s.</string>
   <string name="ifNotRenewed">Ja neatjaunosiet, tiksiet pazemināts uz bezmaksas kontu.</string>
-  <string name="weRelyOnSupport">Mēs paļaujamies uz jums, lai to padarītu iespējamu. Ja jums patīk izmantot Lidraughts, lūdzu atbalstiet mūs ziedojot un kļūstot par Sponsoru!</string>
+  <string name="weRelyOnSupport">Mēs paļaujamies uz jums, lai to padarītu iespējamu. Ja jums patīk izmantot Limakhos, lūdzu atbalstiet mūs ziedojot un kļūstot par Sponsoru!</string>
   <string name="lifetime">Mūžīgi</string>
-  <string name="payLifetimeOnce">Samaksājiet %s vienreiz. Kļūstiet par Lidraughts Sponsoru mūžīgi!</string>
-  <string name="lifetimePatron">Mūžīgs Lidraughts Sponsors</string>
+  <string name="payLifetimeOnce">Samaksājiet %s vienreiz. Kļūstiet par Limakhos Sponsoru mūžīgi!</string>
+  <string name="lifetimePatron">Mūžīgs Limakhos Sponsors</string>
   <string name="makeExtraDonation">Veikt papildu ziedojumu?</string>
   <string name="monthly">Ik mēnesi</string>
   <string name="recurringBilling">Periodisks norēķins, kas atjauno jūsu Sponsora spārnus katru mēnesi.</string>
@@ -23,21 +23,21 @@
   <string name="otherAmount">Cits</string>
   <string name="withCreditCard">Kredītkarte</string>
   <string name="weAreSmallTeam">Esam maza komanda, tādēļ jūsu atbalsts rada milzīgu atšķirību!</string>
-  <string name="celebratedPatrons">Cildinātie Sponsori, kas padara Lidraughts iespējamu</string>
+  <string name="celebratedPatrons">Cildinātie Sponsori, kas padara Limakhos iespējamu</string>
   <string name="whereMoneyGoes">Kur nauda tiek ieguldīta?</string>
   <string name="changeMonthlySupport">Vai varu mainīt/atcelt savu ikmēneša atbalstu?</string>
   <string name="otherMethods">Citi ziedojumu veidi?</string>
   <string name="bitcoin">Un lūk mūsu bitcoin adrese: %s</string>
   <string name="patronFeatures">Vai dažas iespējas ir rezervētas Sponsoriem?</string>
-  <string name="noPatronFeatures">Nē, jo Lidraughts ir pilnīgi bezmaksas visiem mūžīgi. Tas ir solījums.
+  <string name="noPatronFeatures">Nē, jo Limakhos ir pilnīgi bezmaksas visiem mūžīgi. Tas ir solījums.
 Taču Sponsoriem ir tiesības lielīties ar jaunu stilīgu profila ikonu.</string>
   <string name="featuresComparison">Skatīt detalizētu iespēju salīdzinājumu</string>
   <plurals name="patronForMonths">
-    <item quantity="zero">Lidraughts Sponsors %s mēnešus</item>
-    <item quantity="one">Lidraughts Sponsors vienu mēnesi</item>
-    <item quantity="other">Lidraughts Sponsors %s mēnešus</item>
+    <item quantity="zero">Limakhos Sponsors %s mēnešus</item>
+    <item quantity="one">Limakhos Sponsors vienu mēnesi</item>
+    <item quantity="other">Limakhos Sponsors %s mēnešus</item>
   </plurals>
-  <string name="youSupportWith">Atbalstāt lidraughts.org ar %s mēnesī.</string>
+  <string name="youSupportWith">Atbalstāt Limakhos ar %s mēnesī.</string>
   <string name="tyvm">Liels paldies par palīdzību. Jūs rullējat!</string>
   <string name="currentStatus">Pašreizējais statuss</string>
   <string name="nextPayment">Nākamais maksājums</string>
@@ -47,19 +47,19 @@ Taču Sponsoriem ir tiesības lielīties ar jaunu stilīgu profila ikonu.</strin
   <string name="changeMonthlyAmount">Mainīt ikmēneša daudzumu (%s)</string>
   <string name="cancelSupport">Atcelt savu atbalstu</string>
   <string name="xOrY">%1$s vai %2$s</string>
-  <string name="decideHowMuch">Izlemiet, cik jums Lidraughts ir vērts:</string>
+  <string name="decideHowMuch">Izlemiet, cik jums Limakhos ir vērts:</string>
   <string name="stopPayments">Noņemt kredītkarti un beigt maksājumus:</string>
-  <string name="noLongerSupport">Vairāk neatbalstīt Lidraughts</string>
+  <string name="noLongerSupport">Vairāk neatbalstīt Limakhos</string>
   <string name="paymentHistory">Darījumu vēsture</string>
   <string name="paid">Samaksāts</string>
-  <string name="viewOthers">Skatīt citus Lidraughts Sponsorus</string>
+  <string name="viewOthers">Skatīt citus Limakhos Sponsorus</string>
   <string name="date">Datums</string>
   <string name="amount">Summa</string>
   <string name="transactionCompleted">Jūsu maksājums ir pabeigts, un ziedojuma rēķins jums nosūtīts e-pastā.</string>
   <string name="permanentPatron">Jums tagad ir pastāvīgs Sponsora konts.</string>
   <string name="checkOutProfile">Apskatiet savu profila lapu!</string>
-  <string name="nowLifetime">Tagad esat mūžīgs Lidraughts Sponsors!</string>
-  <string name="nowOneMonth">Tagad būsiet Lidraughts sponsors vienu mēnesi!</string>
-  <string name="downgradeNextMonth">Pēc mēneša NETIKS veikts vēl viens maksājums, un jūsu Lidraughts konts tiks pazemināts uz bezmaksas kontu.</string>
+  <string name="nowLifetime">Tagad esat mūžīgs Limakhos Sponsors!</string>
+  <string name="nowOneMonth">Tagad būsiet Limakhos sponsors vienu mēnesi!</string>
+  <string name="downgradeNextMonth">Pēc mēneša NETIKS veikts vēl viens maksājums, un jūsu Limakhos konts tiks pazemināts uz bezmaksas kontu.</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">Bezgalīgs</string>
 </resources>

@@ -60,7 +60,7 @@ object thanks {
                 )
               }
             },
-            p("Success! ", a(href := routes.Lobby.home)("Return to Lidraughts homepage"), ".")
+            p("Success! ", a(href := routes.Lobby.home)("Return to Limakhos homepage"), ".")
           )
         )
       }

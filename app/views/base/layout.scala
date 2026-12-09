@@ -16,7 +16,7 @@ object layout {
   object bits {
     val doctype = raw("<!DOCTYPE html>")
     def htmlTag(implicit lang: Lang) = html(st.lang := lang.code)
-    val topComment = raw("""<!-- Lidraughts is open source, a fork of Lichess! See https://github.com/roepstoep/lidraughts -->""")
+    val topComment = raw("""<!-- Limakhos is free and open source (AGPL), based on lidraughts and lichess. See https://github.com/BoonyakornTanrattanakorn/limakhos -->""")
     val charset = raw("""<meta charset="utf-8">""")
     val viewport = raw("""<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">""")
     def metaCsp(csp: ContentSecurityPolicy): Frag = raw {
@@ -39,7 +39,7 @@ object layout {
   private val favicons = raw {
     List(512, 256, 192, 128, 64) map { px =>
       s"""<link rel="icon" type="image/png" href="${staticUrl(s"favicon.$px.png")}" sizes="${px}x${px}">"""
-    } mkString ("", "", s"""<link id="favicon" rel="icon" type="image/png" href="${staticUrl("images/favicon-32-white.png")}" sizes="32x32">""")
+    } mkString ("", "", s"""<link rel="icon" type="image/svg+xml" href="${staticUrl("favicon.svg")}" sizes="any"><link rel="apple-touch-icon" href="${staticUrl("apple-touch-icon.png")}"><link id="favicon" rel="icon" type="image/png" href="${staticUrl("images/favicon-32-white.png")}" sizes="32x32">""")
   }
   private def blindModeForm(implicit ctx: Context) = raw(s"""<form id="blind-mode" action="${routes.Main.toggleBlindMode}" method="POST"><input type="hidden" name="enable" value="${if (ctx.blind) 0 else 1}"><input type="hidden" name="redirect" value="${ctx.req.path}"><button type="submit">Accessibility: ${if (ctx.blind) "Disable" else "Enable"} blind mode</button></form>""")
   private val zenToggle = raw("""<a data-icon="E" id="zentog" class="text fbt active">ZEN MODE</a>""")
@@ -117,9 +117,9 @@ object layout {
         metaCsp(csp),
         metaThemeColor,
         if (isProd && !isStage) frag(
-          st.headTitle(fullTitle | s"$title • lidraughts.org")
+          st.headTitle(fullTitle | s"$title • Limakhos")
         )
-        else st.headTitle(s"[dev] ${fullTitle | s"$title • lidraughts.org"}"),
+        else st.headTitle(s"[dev] ${fullTitle | s"$title • Limakhos"}"),
         cssTag("site"),
         ctx.pageData.inquiry.isDefined option cssTagNoTheme("mod.inquiry"),
         ctx.userContext.impersonatedBy.isDefined option cssTagNoTheme("mod.impersonate"),
@@ -243,8 +243,9 @@ object layout {
             if (ctx.kid) span(title := trans.kidMode.txt(), cls := "kiddo")(":)")
             else ctx.isBot option botImage,
             a(href := "/")(
-              "lidraughts",
-              span(if (isProd && !isStage) ".org" else ".dev")
+              img(cls := "site-logo", src := staticUrl("favicon.svg"), alt := "", width := 28, height := 28),
+              "Limakhos",
+              (!isProd || isStage) option span(".dev")
             )
           ),
           ctx.blind option h2("Navigation"),

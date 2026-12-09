@@ -13,9 +13,9 @@ object ModPreset {
 
 Warning: Offensive language
 
-On Lidraughts, you *must* be nice when communicating with other players. At all times.
+On Limakhos, you *must* be nice when communicating with other players. At all times.
 
-Lidraughts is intended to be a fun and friendly environment for everyone. Please note that repeated violation of chat policy will result in loss of chat privileges.
+Limakhos is intended to be a fun and friendly environment for everyone. Please note that repeated violation of chat policy will result in loss of chat privileges.
 
 """, /* ---------------------------------------------------------------*/ """
 
@@ -33,25 +33,25 @@ In your game history, you have several games where the opponent clearly has inte
 
 Warning: Excessive draw offers
 
-Offering an excessive amount of draws in order to distract or annoy an opponent is not acceptable on Lidraughts. If this behavior continues to happen, your account will be terminated.
+Offering an excessive amount of draws in order to distract or annoy an opponent is not acceptable on Limakhos. If this behavior continues to happen, your account will be terminated.
 
 """, /* ---------------------------------------------------------------*/ """
 
 En passant
 
-This is called "en passant" and is one of the rules of draughts. Check https://lidraughts.org/learn#/15 to learn more about it.
+This is called "en passant" and is one of the rules of draughts. Check https://limakhos.tanrattanakorn.com/learn#/15 to learn more about it.
 
 """, /* ---------------------------------------------------------------*/ """
 
 Use /report
 
-In order to report players for bad behavior, please visit https://lidraughts.org/report
+In order to report players for bad behavior, please visit https://limakhos.tanrattanakorn.com/report
 
 """, /* ---------------------------------------------------------------*/ """
 
 Warning: Accusations
 
-Accusing other players of using computer assistance or otherwise cheating is not acceptable on Lidraughts. If you are confident that a player is cheating, use the report button on their profile page to report them to the moderators.
+Accusing other players of using computer assistance or otherwise cheating is not acceptable on Limakhos. If you are confident that a player is cheating, use the report button on their profile page to report them to the moderators.
 
 """, /* ---------------------------------------------------------------*/ """
 
@@ -70,13 +70,13 @@ Please also remember that, over the long run, ratings tend to gravitate towards 
 
 Warning: Username that implies you are a titled player
 
-The username policy (https://github.com/ornicar/lila/wiki/Username-policy) for Lidraughts states that you can't have a username that implies that you have a FMJD title or the Lidraughts Master title. Actual titled players can send an email to contact@lidraughts.org with evidence that documents their identity, e.g. a scanned ID card, driving license, passport or similar. We will then verify your identity and title, and your title will be shown in front of your username and on your Lidraughts user profile. Since your username implies that you have a title, we reserve the right to close your account within two weeks, if you have not verified your title within that time.
+The username policy (https://github.com/ornicar/lila/wiki/Username-policy) for Limakhos states that you can't have a username that implies that you have a FMJD title or the Limakhos Master title. Actual titled players can get in touch via https://github.com/BoonyakornTanrattanakorn/limakhos/issues with evidence that documents their identity, e.g. a scanned ID card, driving license, passport or similar. We will then verify your identity and title, and your title will be shown in front of your username and on your Limakhos user profile. Since your username implies that you have a title, we reserve the right to close your account within two weeks, if you have not verified your title within that time.
 
 """, /* ---------------------------------------------------------------*/ """
 
 Account marked for computer assistance
 
-Our cheating detection algorithms have marked your account for using computer assistance. If you want to contest the mark, please send an email to Lidraughts Contact contact@lidraughts.org. If you are a titled player, we will need a proof of your identity. It can be a picture of a document, like an ID card or a driving license.
+Our cheating detection algorithms have marked your account for using computer assistance. If you want to contest the mark, please contact the Limakhos maintainers (https://github.com/BoonyakornTanrattanakorn/limakhos/issues). If you are a titled player, we will need a proof of your identity. It can be a picture of a document, like an ID card or a driving license.
 
 """, /* ---------------------------------------------------------------*/ """
 
@@ -104,7 +104,7 @@ Thank you for creating a streamer profile! However your channel is empty, and we
   lazy val sandbagAuto = ModPreset(
     subject = "Warning: possible sandbagging",
     text = """You have lost a couple games after a few moves. Please note that you MUST try to win every rated game.
-Losing rated games on purpose is called "sandbagging", and is not allowed on Lidraughts.
+Losing rated games on purpose is called "sandbagging", and is not allowed on Limakhos.
 
 Thank you for your understanding."""
   )
@@ -117,8 +117,8 @@ This can be very annoying for your opponents. If this behavior continues to happ
 
   def maxFollow(username: String, max: Int) = ModPreset(
     subject = "Follow limit reached!",
-    text = s"""Sorry, you can't follow more than $max players on Lidraughts.
-To follow new players, you must first unfollow some on https://lidraughts.org/@/$username/following.
+    text = s"""Sorry, you can't follow more than $max players on Limakhos.
+To follow new players, you must first unfollow some on https://limakhos.tanrattanakorn.com/@/$username/following.
 
 Thank you for your understanding."""
   )

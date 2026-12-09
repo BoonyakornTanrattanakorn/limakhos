@@ -5,7 +5,7 @@
 #   COMPOSE_PROJECT=limakhos-content sh content/limakhos/scripts/import.sh
 #   MONGO_CONTAINER=name sh content/limakhos/scripts/import.sh # or address the container directly
 #
-# Optional: OWNER=<user id owning the seed studies, default lidraughts>, DRY_RUN=true, PUZZLE_COLL=<collection>.
+# Optional: OWNER=<user id owning the seed studies, default limakhos>, DRY_RUN=true, PUZZLE_COLL=<collection>.
 # Idempotent. Needs only docker; the data files in content/limakhos/data are committed.
 set -eu
 

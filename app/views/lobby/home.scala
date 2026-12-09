@@ -35,7 +35,7 @@ object home {
   )(implicit ctx: Context) = views.html.base.layout(
     title = "",
     fullTitle = Some {
-      s"lidraughts.${if (isProd && !isStage) "org" else "dev"} • ${trans.freeOnlineDraughts.txt()}"
+      s"Limakhos${if (isProd && !isStage) "" else ".dev"} • ${trans.freeOnlineDraughts.txt()}"
     },
     moreJs = frag(
       jsAt(s"compiled/lidraughts.lobby${isProd ?? (".min")}.js", defer = true),
@@ -57,8 +57,8 @@ object home {
     moreCss = cssTag("lobby"),
     draughtsground = false,
     openGraph = lidraughts.app.ui.OpenGraph(
-      image = staticUrl("images/lidraughts-tile-wide.png").some,
-      title = "The best free, adless draughts server",
+      image = staticUrl("images/limakhos-og.png").some,
+      title = "Limakhos • Thai draughts (Makhos 8)",
       url = netBaseUrl,
       description = trans.siteDescription.txt()
     ).some,
@@ -122,9 +122,9 @@ object home {
             )
           } getOrElse div(cls := "about-side")(
             ctx.blind option h2("About"),
-            trans.xIsAFreeYLibreOpenSourceDraughtsServer("Lidraughts", a(cls := "blue", href := routes.Plan.features)(trans.really.txt())),
+            trans.xIsAFreeYLibreOpenSourceDraughtsServer("Limakhos", a(cls := "blue", href := "/about")(trans.really.txt())),
             " ",
-            a(href := "/about")(trans.aboutX("Lidraughts"), "...")
+            a(href := "/about")(trans.aboutX("Limakhos"), "...")
           )
         ),
         featured map { g =>
@@ -150,31 +150,15 @@ object home {
           )
         ),
         bits.lastPosts(lastPost),
-        div(cls := "lobby__support")(
-          a(href := routes.Plan.index)(
-            iconTag(patronIconChar),
-            span(cls := "lobby__support__text")(
-              strong(trans.patron.donate()),
-              span(trans.patron.becomePatron())
-            )
-          )
-        /*a(href := routes.Page.swag)(
-            iconTag(""),
-            span(cls := "lobby__support__text")(
-              strong("Swag Store"),
-              span(trans.playDraughtsInStyle())
-            )
-          )*/
-        ),
         div(cls := "lobby__about")(
           ctx.blind option h2("About"),
-          a(href := "/about")(trans.aboutX("Lidraughts")),
+          a(href := "/about")(trans.aboutX("Limakhos")),
           a(href := "/faq")(trans.faqMenu()),
           a(href := "/contact")(trans.contact()),
-          a(href := "/mobile")(trans.mobileApp()),
           a(href := routes.Page.tos)(trans.termsOfService()),
           a(href := routes.Page.privacy)(trans.privacy()),
-          a(href := "https://github.com/roepstoep/lidraughts")(trans.sourceCode())
+          a(href := limakhosSourceUrl)(trans.sourceCode()),
+          a(href := upstreamSourceUrl, title := "Limakhos is based on lidraughts and lichess (AGPL)")(trans.basedOnLidraughts())
         )
       )
     }

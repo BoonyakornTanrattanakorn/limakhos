@@ -14,14 +14,14 @@ object categ {
     title = trans.forum.txt(),
     moreCss = cssTag("forum"),
     openGraph = lidraughts.app.ui.OpenGraph(
-      title = "Lidraughts community forum",
+      title = "Limakhos community forum",
       url = s"$netBaseUrl${routes.ForumCateg.index.url}",
-      description = "Draughts discussions and feedback about lidraughts development"
+      description = "Draughts discussions and feedback about Limakhos development"
     ).some
   ) {
       main(cls := "forum index box")(
         div(cls := "box__top")(
-          h1(dataIcon := "d", cls := "text")("Lidraughts Forum"),
+          h1(dataIcon := "d", cls := "text")("Limakhos Forum"),
           bits.searchForm()
         ),
         showCategs(categs.filterNot(_.categ.isTeam)),

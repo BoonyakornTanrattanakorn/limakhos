@@ -48,7 +48,7 @@ object dev {
           div(id := "dev-cli", cls := "page-menu__content box box-pad")(
             h1(title),
             p(
-              "Run arbitrary lidraughts commands.", br,
+              "Run arbitrary Limakhos commands.", br,
               "Only use if you know exactly what you're doing."
             ),
             res.map { r =>
@@ -60,7 +60,7 @@ object dev {
             ),
             h2("Command examples:"),
             pre("""uptime
-announce 10 minutes Lidraughts will restart!
+announce 10 minutes Limakhos will restart!
 announce cancel
 change asset version
 puzzle disable {variant} 150

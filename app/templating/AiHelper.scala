@@ -7,7 +7,7 @@ import lidraughts.user.UserContext
 trait AiHelper { self: I18nHelper =>
 
   def aiName(level: Int, withRating: Boolean = true)(implicit ctx: UserContext): String = {
-    val name = lidraughts.i18n.I18nKeys.aiNameLevelAiLevel.txt("Scan AI", level)
+    val name = lidraughts.i18n.I18nKeys.aiNameLevelAiLevel.txt("Makhos", level)
     val rating = withRating ?? {
       aiRating(level) ?? { r => s" ($r)" }
     }

@@ -16,8 +16,8 @@ function notify(msg: string | (() => string)) {
   if (document.hasFocus() || Date.now() - parseInt(storage.get()!, 10) < 1000) return;
   storage.set('' + Date.now());
   if ($.isFunction(msg)) msg = msg();
-  const notification = new Notification('lidraughts.org', {
-    icon: '//lidraughts.org/assets/images/logo.256.png',
+  const notification = new Notification('Limakhos', {
+    icon: '/assets/images/logo.256.png',
     body: msg
   });
   notification.onclick = () => window.focus();

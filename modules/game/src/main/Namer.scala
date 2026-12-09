@@ -10,7 +10,7 @@ object Namer {
       player.userId.flatMap(lightUser).fold(player.name | "Anon.") { u =>
         player.rating.ifTrue(withRating).fold(u.titleName) { r => s"${u.titleName} ($r)" }
       }
-    ) { level => s"A.I. level $level" }
+    ) { level => s"Makhos level $level" }
 
   def gameVsText(game: Game, withRatings: Boolean = false)(implicit lightUser: LightUser.GetterSync): String =
     s"${playerText(game.whitePlayer, withRatings)} - ${playerText(game.blackPlayer, withRatings)}"

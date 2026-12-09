@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="isLidraughtsLagging">Ar „Lidraughts“ stringa?</string>
+  <string name="isLidraughtsLagging">Ar „Limakhos“ stringa?</string>
   <string name="measurementInProgressThreeDot">Vyksta matavimai...</string>
   <string name="noAndYourNetworkIsGood">Ne. O jūsų ryšys yra geras.</string>
   <string name="noAndYourNetworkIsBad">Ne. Bet jūsų ryšys yra blogas.</string>
   <string name="yesItWillBeFixedSoon">Taip. Netrukus bus sutvarkyta!</string>
   <string name="andNowTheLongAnswerLagComposedOfTwoValues">O dabar, ilgas atsakymas! Žaidimo delsa susideda iš dviejų nesusijusių reikšmių (mažesnė yra geriau):</string>
-  <string name="lidraughtsServerLatency">„Lidraughts“ serverio delsa</string>
-  <string name="lidraughtsServerLatencyExplanation">Tai laikas, kurį užtrunka ėjimo apdorojimas serveryje. Jis yra vienodas visiems, ir priklauso tik nuo serverio apkrovos. Kuo daugiau žaidėjų, tuo apkrovimas didesnis, tačiau „Lidraughts“ programuotojai stengiasi jį išlaikyti kuo žemesnį. Dažniausiai jis neviršija 10ms.</string>
-  <string name="networkBetweenLidraughtsAndYou">Ryšys tarp „Lidraughts“ ir jūsų</string>
-  <string name="networkBetweenLidraughtsAndYouExplanation">Tai laikas, kurį užtrunka ėjimo perdavimas iš jūsų kompiuterio į „Lidraughts“ serverį, ir atsakymo gavimas. Jis priklauso nuo jūsų atstumo iki „Lidraughts“ serverių (Prancūzija), ir jūsų interneto ryšio kokybės. „Lidraughts“ programuotojai negali sutvarkyti jūsų „WiFi“, ar priversti šviesą keliauti greičiau.</string>
+  <string name="lidraughtsServerLatency">„Limakhos“ serverio delsa</string>
+  <string name="lidraughtsServerLatencyExplanation">Tai laikas, kurį užtrunka ėjimo apdorojimas serveryje. Jis yra vienodas visiems, ir priklauso tik nuo serverio apkrovos. Kuo daugiau žaidėjų, tuo apkrovimas didesnis, tačiau „Limakhos“ programuotojai stengiasi jį išlaikyti kuo žemesnį. Dažniausiai jis neviršija 10ms.</string>
+  <string name="networkBetweenLidraughtsAndYou">Ryšys tarp „Limakhos“ ir jūsų</string>
+  <string name="networkBetweenLidraughtsAndYouExplanation">Tai laikas, kurį užtrunka ėjimo perdavimas iš jūsų kompiuterio į „Limakhos“ serverį, ir atsakymo gavimas. Jis priklauso nuo jūsų atstumo iki „Limakhos“ serverių (Prancūzija), ir jūsų interneto ryšio kokybės. „Limakhos“ programuotojai negali sutvarkyti jūsų „WiFi“, ar priversti šviesą keliauti greičiau.</string>
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Šias reikšmes galite pamatyti bet kuriuo metu, spustelėdami savo naudotojo vardą viršutinėje juostoje.</string>
   <string name="lagCompensation">Delsos kompensavimas</string>
-  <string name="lagCompensationExplanation">„Lidraughts“ kompensuoja ryšio delsą. Į tai įeina pastovi delsa ir kartais įvykstantys delsos šuoliai. Egzistuoja ribos ir heuristiniai algoritmai priklausomai nuo partijų trukmės ir iki šiol kompensuotos delsos, kad rezultatas būtų priimtinas abiems žaidėjams. Tad jei turite didesnę ryšio delsą negu jūsų varžovas, tai nėra kliūtis laimėti!</string>
+  <string name="lagCompensationExplanation">„Limakhos“ kompensuoja ryšio delsą. Į tai įeina pastovi delsa ir kartais įvykstantys delsos šuoliai. Egzistuoja ribos ir heuristiniai algoritmai priklausomai nuo partijų trukmės ir iki šiol kompensuotos delsos, kad rezultatas būtų priimtinas abiems žaidėjams. Tad jei turite didesnę ryšio delsą negu jūsų varžovas, tai nėra kliūtis laimėti!</string>
 </resources>
