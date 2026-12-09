@@ -140,7 +140,7 @@
      "order": 7,
      "name": "Promotion to Flying King: Crowning on the Back Rank",
      "orientation": "white",
-     "rootFen": "W:W6:B29:H0:F1",
+     "rootFen": "W:W6:BK29:H0:F1",
      "rootPly": 0,
      "comments": [
       {
@@ -153,7 +153,7 @@
      "tags": [],
      "practice": false,
      "children": [],
-     "tcaFen": "W:W27:B4"
+     "tcaFen": "W:W27:BK4"
     },
     {
      "key": "basics-basics-promotion-ends-turn",

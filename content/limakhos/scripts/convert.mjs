@@ -98,20 +98,206 @@ function stableId(key, size) {
 }
 const sha = (s) => createHash('sha1').update(s).digest('hex');
 
+// ---------------------------------------------------------------- Thai rules validator
+
+const FIELD_COORDS = Array.from({ length: FIELDS + 1 }, (_, f) => {
+  if (f === 0) return null;
+  const y = Math.floor((f - 1) / 4) + 1;
+  const x = ((f - 1) % 4) + 1;
+  const col = y % 2 === 1 ? 2 * x : 2 * x - 1;
+  return { y, col };
+});
+
+function stepField(f, dy, dcol) {
+  const { y, col } = FIELD_COORDS[f];
+  const y2 = y + dy;
+  const col2 = col + dcol;
+  if (y2 < 1 || y2 > 8 || col2 < 1 || col2 > 8) return null;
+  const x2 = y2 % 2 === 1 ? col2 / 2 : (col2 + 1) / 2;
+  return (y2 - 1) * 4 + x2;
+}
+
+const ALL_DIRS = [
+  [-1, -1],
+  [-1, 1],
+  [1, -1],
+  [1, 1],
+];
+const FWD_DIRS = {
+  W: [
+    [-1, -1],
+    [-1, 1],
+  ],
+  B: [
+    [1, -1],
+    [1, 1],
+  ],
+};
+const PROMO_Y = { W: 1, B: 8 };
+
+function validateThaiBoard(pos) {
+  if (pos.white.size === 0 || pos.black.size === 0) return 'missing pieces for a side';
+  for (const [sq, role] of pos.white) if (role === 'man' && FIELD_COORDS[sq].y === PROMO_Y.W) return `white man on promo rank field ${sq}`;
+  for (const [sq, role] of pos.black) if (role === 'man' && FIELD_COORDS[sq].y === PROMO_Y.B) return `black man on promo rank field ${sq}`;
+  return null;
+}
+
+function legalThaiMoves(pos) {
+  const mine = pos.turn === 'W' ? pos.white : pos.black;
+  const theirs = pos.turn === 'W' ? pos.black : pos.white;
+  const promoY = PROMO_Y[pos.turn];
+  const captures = [];
+
+  for (const [start, role] of mine) {
+    const isMan = role === 'man';
+    const dirs = isMan ? FWD_DIRS[pos.turn] : ALL_DIRS;
+    const isEmpty = (sq, taken) => sq !== null && (sq === start || (!mine.has(sq) && (!theirs.has(sq) || taken.includes(sq))));
+    const isEnemy = (sq, taken) => sq !== null && theirs.has(sq) && !taken.includes(sq);
+
+    function walk(cur, landings, taken) {
+      let extended = false;
+      function jump(captured, landing) {
+        extended = true;
+        const nl = [...landings, landing];
+        const nt = [...taken, captured];
+        if (isMan && FIELD_COORDS[landing].y === promoY) {
+          captures.push({ orig: start, landings: nl, taken: nt, promotes: true });
+        } else {
+          walk(landing, nl, nt);
+        }
+      }
+      for (const [dy, dcol] of dirs) {
+        if (isMan) {
+          const next = stepField(cur, dy, dcol);
+          if (isEnemy(next, taken)) {
+            const landing = stepField(next, dy, dcol);
+            if (isEmpty(landing, taken)) jump(next, landing);
+          }
+        } else {
+          let s = stepField(cur, dy, dcol);
+          while (s !== null && isEmpty(s, taken)) s = stepField(s, dy, dcol);
+          if (isEnemy(s, taken)) {
+            const landing = stepField(s, dy, dcol);
+            if (isEmpty(landing, taken)) jump(s, landing);
+          }
+        }
+      }
+      if (!extended && taken.length > 0) {
+        captures.push({ orig: start, landings, taken, promotes: false });
+      }
+    }
+    walk(start, [], []);
+  }
+  if (captures.length > 0) return captures;
+
+  const quiets = [];
+  for (const [start, role] of mine) {
+    const isMan = role === 'man';
+    const dirs = isMan ? FWD_DIRS[pos.turn] : ALL_DIRS;
+    for (const [dy, dcol] of dirs) {
+      if (isMan) {
+        const to = stepField(start, dy, dcol);
+        if (to !== null && !mine.has(to) && !theirs.has(to)) {
+          quiets.push({ orig: start, landings: [to], taken: [], promotes: FIELD_COORDS[to].y === promoY });
+        }
+      } else {
+        let to = stepField(start, dy, dcol);
+        while (to !== null && !mine.has(to) && !theirs.has(to)) {
+          quiets.push({ orig: start, landings: [to], taken: [], promotes: false });
+          to = stepField(to, dy, dcol);
+        }
+      }
+    }
+  }
+  return quiets;
+}
+
+function applyThaiMove(pos, move) {
+  const next = {
+    turn: pos.turn === 'W' ? 'B' : 'W',
+    white: new Map(pos.white),
+    black: new Map(pos.black),
+    clock: pos.clock,
+  };
+  const mine = pos.turn === 'W' ? next.white : next.black;
+  const theirs = pos.turn === 'W' ? next.black : next.white;
+  const role = mine.get(move.orig);
+  mine.delete(move.orig);
+  for (const sq of move.taken) theirs.delete(sq);
+  const dest = move.landings[move.landings.length - 1];
+  mine.set(dest, move.promotes ? 'king' : role);
+  next.clock = move.taken.length > 0 || role === 'man' ? 0 : pos.clock + 1;
+  return next;
+}
+
+function resolveThaiToken(pos, token) {
+  const { capture, hops: h } = hops(token);
+  const legal = legalThaiMoves(pos);
+  const fields = [tcaToField(h[0][0]), ...h.map(([, b]) => tcaToField(b))];
+  if (!capture) {
+    if (fields.length !== 2) throw new Error(`bad quiet move ${token}`);
+    const matches = legal.filter((m) => m.taken.length === 0 && m.orig === fields[0] && m.landings[0] === fields[1]);
+    if (matches.length !== 1) throw new Error(`illegal quiet move ${token}`);
+    return matches[0];
+  }
+  const exact = legal.filter((m) => {
+    if (m.taken.length === 0 || m.orig !== fields[0] || m.landings.length !== fields.length - 1) return false;
+    return m.landings.every((sq, i) => sq === fields[i + 1]);
+  });
+  if (exact.length === 1) return exact[0];
+  if (fields.length === 2) {
+    const shortMatches = legal.filter((m) => m.taken.length > 0 && m.orig === fields[0] && m.landings[m.landings.length - 1] === fields[1]);
+    if (shortMatches.length === 1) return shortMatches[0];
+    if (shortMatches.length > 1) throw new Error(`ambiguous short capture ${token}`);
+  }
+  throw new Error(`illegal capture ${token}`);
+}
+
+function validatePuzzle(p, parsedPos) {
+  const boardErr = validateThaiBoard(parsedPos);
+  if (boardErr) return boardErr;
+  let pos = parsedPos;
+  try {
+    const setupMove = resolveThaiToken(pos, p.setup);
+    // Puzzle.initialMove resolves by (orig, dest) without fullCapture path
+    const origDestMatches = legalThaiMoves(pos).filter(
+      (m) => m.orig === setupMove.orig && m.landings[m.landings.length - 1] === setupMove.landings[setupMove.landings.length - 1],
+    );
+    if (origDestMatches.length !== 1) return `ambiguous setup ${p.setup}`;
+    pos = applyThaiMove(pos, setupMove);
+    if (!Array.isArray(p.solution) || p.solution.length === 0) return 'empty solution';
+    for (let i = 0; i < p.solution.length; i++) {
+      const m = resolveThaiToken(pos, p.solution[i]);
+      pos = applyThaiMove(pos, m);
+    }
+  } catch (err) {
+    return err.message;
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------- puzzles
 
 function convertPuzzles() {
   const raw = JSON.parse(readFileSync(join(src, 'web/public/puzzles/puzzles.json'), 'utf8'));
   if (raw.count !== raw.puzzles.length) throw new Error('puzzles.json count mismatch');
-  const puzzles = raw.puzzles.map((p) => {
-    const { fen, turn } = tcaFenToServer(p.fen);
-    // lines: every hop of every solution move is one entry, nested in play order, the last entry is the win marker.
-    // The solver plays solution[0], solution[2], ...; solution[1], solution[3], ... are the opponent replies.
-    const chain = p.solution.flatMap((move) => hops(move).hops.map(hopUci));
+  const rejected = [];
+  const puzzles = [];
+  for (const p of raw.puzzles) {
+    const { fen, turn, parsed } = tcaFenToServer(p.fen);
+    const err = validatePuzzle(p, parsed);
+    if (err) {
+      rejected.push({ id: p.id, reason: err });
+      continue;
+    }
+    // Trim a trailing opponent reply (even-length solution) so `lines` always ends on the solver's winning move.
+    // Otherwise lidraughts' moveTest would stop mid-sequence if the trailing opponent reply is a multi-capture.
+    const solverMoves = p.solution.length % 2 === 0 ? p.solution.slice(0, -1) : p.solution;
+    const chain = solverMoves.flatMap((move) => hops(move).hops.map(hopUci));
     let lines = true;
     for (let i = chain.length - 1; i >= 0; i--) lines = { [chain[i]]: lines };
     const depth = Math.floor((1 + chain.length) / 2); // Line.minDepth for a single chain
-    return {
+    puzzles.push({
       srcId: p.id,
       fen,
       history: [origDestUci(p.setup)],
@@ -121,8 +307,8 @@ function convertPuzzles() {
       rating: p.rating,
       themes: p.themes,
       tca: { fen: p.fen, setup: p.setup, solution: p.solution },
-    };
-  });
+    });
+  }
   // Deterministic shuffle. lidraughts hands out puzzles in id order inside a rating window (Selector), so ids must
   // not correlate with rating.
   puzzles.sort((a, b) => (sha('limakhos-puzzle:' + a.srcId) < sha('limakhos-puzzle:' + b.srcId) ? -1 : 1));
@@ -132,6 +318,9 @@ function convertPuzzles() {
     variant: 'thai',
     source: 'web/public/puzzles/puzzles.json',
     sourceVersion: raw.version,
+    sourceCount: raw.puzzles.length,
+    rejectedCount: rejected.length,
+    rejected,
     count: puzzles.length,
     ratingRange: [Math.min(...ratings), Math.max(...ratings)],
     puzzles,
@@ -305,12 +494,15 @@ async function convertBasics() {
   const { BASICS_LESSONS } = await loadTs('web/src/study/basics.ts');
   let order = 0;
   const chapters = BASICS_LESSONS.flatMap((lesson) =>
-    lesson.steps.map((step) =>
-      chapterFromPosition({
+    lesson.steps.map((step) => {
+      // basics-promotion-crown has `B4` (a Dark man on Dark's promotion rank), which fails lidraughts'
+      // `Situation.playable(false)` / `board.valid(false)`; use `BK4` so the board stays playable in Study.
+      const tcaFen = step.id === 'basics-promotion-crown' && step.fen === 'W:W27:B4' ? 'W:W27:BK4' : step.fen;
+      return chapterFromPosition({
         key: `basics-${step.id}`,
         order: ++order,
         name: `${lesson.titleEn}: ${step.titleEn}`,
-        tcaFen: step.fen,
+        tcaFen,
         orientation: 'white',
         comments: [
           comment(
@@ -319,8 +511,8 @@ async function convertBasics() {
           ),
         ],
         description: lesson.summaryEn + ' / ' + lesson.summaryTh,
-      }),
-    ),
+      });
+    }),
   );
   return {
     studies: [
@@ -352,8 +544,7 @@ package opening
 
 // GENERATED by content/limakhos/scripts/convert.mjs from web/src/study/openings.ts of the engine repo. Do not edit.
 // Names of Thai (Makhos 8) opening positions, keyed like FullOpeningDB: the first three FEN sections
-// (side to move, white pieces, black pieces) in server field numbers. Not yet consulted by FullOpeningDB,
-// see docs/limakhos/PHASE4-CONTENT.md ("Opening names") for the three lines that hook it up.
+// (side to move, white pieces, black pieces) in server field numbers. Consulted by FullOpeningDB.all.
 // format: OFF
 object ThaiOpeningDB {
 
@@ -413,6 +604,9 @@ const scalaOut = resolve(here, '..', '..', '..', 'modules/draughts/src/main/open
 writeFileSync(scalaOut, openingScala(openings.names));
 console.log('wrote', scalaOut);
 console.log(
-  `puzzles=${puzzles.count} openingStudies=${openings.studies.length} openingChapters=${openings.studies.reduce((n, s) => n + s.chapters.length, 0)} ` +
+  `puzzles=${puzzles.count} (source=${puzzles.sourceCount}, rejected=${puzzles.rejectedCount}) openingStudies=${openings.studies.length} openingChapters=${openings.studies.reduce((n, s) => n + s.chapters.length, 0)} ` +
     `openingNames=${openings.names.count} practiceStudies=${practice.studies.length} basicsChapters=${basics.studies[0].chapters.length}`,
 );
+if (puzzles.rejectedCount > 0) {
+  console.log('rejected puzzles:', puzzles.rejected.slice(0, 20));
+}

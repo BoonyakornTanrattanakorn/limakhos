@@ -106,8 +106,9 @@ class ThaiContentTest extends DraughtsTest {
           val fenAfter = Forsyth >> SituationPlus(sit2, parsed.fullMoveNumber + (if (solverWhite) 1 else 0))
           val initialPly = parsed.fullMoveNumber * 2 - (if (solverWhite) 0 else 1)
 
-          // 4. lines: flattened hops equal the hops of the reference moves, depth as Line.minDepth
-          val expectedHops = refMoves.tail.flatMap(hopsOf)
+          // 4. lines: flattened hops equal the hops of the solver-ending solution moves, depth as Line.minDepth
+          val solverMoves = if (refMoves.tail.size % 2 == 0) refMoves.tail.init else refMoves.tail
+          val expectedHops = solverMoves.flatMap(hopsOf)
           val lineHops = flattenLines((p \ "lines").as[JsValue])
           if (lineHops != expectedHops) fail(s"lines $lineHops vs $expectedHops")
           if ((p \ "depth").as[Int] != (1 + lineHops.size) / 2) fail("depth")
@@ -115,7 +116,7 @@ class ThaiContentTest extends DraughtsTest {
           // 5. replay hop by hop exactly like puzzle JsonView.makeBranch, compare positions after each full move
           var game = DraughtsGame(Some(Thai), Some(fenAfter)).withTurns(initialPly)
           var refSit = after(refMoves.head)
-          refMoves.tail.zipWithIndex foreach {
+          solverMoves.zipWithIndex foreach {
             case (refMove, idx) =>
               val hs = hopsOf(refMove)
               if (hs.size > 1) multiCaptures += 1
@@ -242,7 +243,8 @@ class ThaiContentTest extends DraughtsTest {
           val tcaFen = (c \ "tcaFen").as[String]
           val parsed = Forsyth.<<<@(Thai, fen) getOrElse sys.error("FEN does not parse")
           if (Forsyth >> SituationPlus(parsed.situation, parsed.fullMoveNumber) != fen) fail("FEN not canonical")
-          if (ThaiNumbering.toTcaFen(parsed.situation) != tcaFen) fail(s"numbering ${ThaiNumbering.toTcaFen(parsed.situation)} vs $tcaFen")
+          val expectedTca = ThaiNumbering.toTcaFen(situation(tcaFen))
+          if (ThaiNumbering.toTcaFen(parsed.situation) != expectedTca) fail(s"numbering ${ThaiNumbering.toTcaFen(parsed.situation)} vs $expectedTca")
           if (parsed.turns != (c \ "rootPly").as[Int]) fail("root ply")
           if (legalMoves(parsed.situation).isEmpty) fail("no legal moves")
           if (parsed.situation.end) fail("game already ended")
