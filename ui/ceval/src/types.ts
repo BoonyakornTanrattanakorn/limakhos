@@ -22,7 +22,16 @@ export interface Work {
   initialFen: string;
   currentFen: string;
   moves: string[];
+  historyFens?: string[];
   emit: (ev: Tree.ClientEval) => void;
+}
+
+export interface CevalPool {
+  start(work: Work): void;
+  stop(): void;
+  destroy(): void;
+  isComputing(): boolean;
+  engineName(): string | undefined;
 }
 
 export interface PoolOpts {

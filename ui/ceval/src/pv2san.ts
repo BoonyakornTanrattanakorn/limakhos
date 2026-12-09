@@ -1,4 +1,6 @@
-export default function (fen: string, threat: boolean, moves: string[], win?: number, ply?: number): string {
+import { san2tca } from 'draughts';
+
+export default function (fen: string, threat: boolean, moves: string[], win?: number, ply?: number, tca?: boolean): string {
   let turn = fen.slice(0, 1) === 'W';
   if (threat) turn = !turn;
 
@@ -8,10 +10,12 @@ export default function (fen: string, threat: boolean, moves: string[], win?: nu
     if (turn) s = mvnr + '. ';
     else if (first) s = mvnr + '... ';
     first = false;
+    let moveStr = sm;
     if (sm.includes('x')) {
       const parts = sm.split('x');
-      s += parts[0] + 'x' + parts[parts.length - 1];
-    } else s += sm;
+      moveStr = parts[0] + 'x' + parts[parts.length - 1];
+    }
+    s += tca ? san2tca(moveStr) : moveStr;
     if (!turn) mvnr++;
     turn = !turn;
     return s;

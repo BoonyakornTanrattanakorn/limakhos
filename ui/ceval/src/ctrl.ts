@@ -1,9 +1,10 @@
-import { CevalCtrl, CevalOpts, Work, Step, Hovering, Started } from './types';
+import { CevalCtrl, CevalOpts, CevalPool, Work, Step, Hovering, Started } from './types';
 import { parseVariant } from './scanProtocol';
 
 import Pool from './pool';
+import MakhosPool from './makhosPool';
 import { prop } from 'common';
-import { storedProp } from 'common/storage';
+import { storedProp, StoredProp } from 'common/storage';
 import throttle from 'common/throttle';
 import { povChances } from './winningChances';
 
@@ -21,41 +22,57 @@ export default function(opts: CevalOpts): CevalCtrl {
     return opts.storageKeyPrefix ? opts.storageKeyPrefix + '.' + k : k;
   };
 
+  const isThai = opts.variant.key === 'thai';
   const pnaclSupported: boolean = false; // Disabled until stability issues are resolved !opts.failsafe && 'application/x-pnacl' in navigator.mimeTypes;
   const wasmSupported = typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.of(0x0, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00));
   const minDepth = 6;
-  const maxDepth = opts.variant.key === 'antidraughts'? storedProp<number>(storageKey('ceval.max-depth-ant'), 5) : storedProp<number>(storageKey('ceval.max-depth'), 16);
-  const multiPv = prop('1'); //storedProp(storageKey('ceval.multipv'), opts.multiPvDefault || 1);
+  const maxDepth = opts.variant.key === 'antidraughts'
+    ? storedProp<number>(storageKey('ceval.max-depth-ant'), 5)
+    : isThai
+      ? storedProp<number>(storageKey('ceval.max-depth-thai'), 18)
+      : storedProp<number>(storageKey('ceval.max-depth'), 16);
+  const multiPv: StoredProp<number> = isThai
+    ? storedProp<number>(storageKey('ceval.multipv'), opts.multiPvDefault || 3)
+    : (prop('1') as any);
   const threads = storedProp(storageKey('ceval.threads'), Math.ceil((navigator.hardwareConcurrency || 1) / 2));
   const hashSize = storedProp(storageKey('ceval.hash-size'), 128);
   const infinite = storedProp('ceval.infinite', false);
   let curEval: Tree.ClientEval | undefined = undefined;
   const enableStorage = li.storage.makeBoolean(storageKey('client-eval-enabled'));
-  const allowed = prop(opts.variant.key !== 'russian' && opts.variant.key !== 'brazilian' && opts.variant.key !== 'thai');
+  const allowed = prop(opts.variant.key !== 'russian' && opts.variant.key !== 'brazilian' && (!isThai || wasmSupported));
   const enabled = prop(opts.possible && allowed() && enableStorage.get() && !document.hidden);
   let started: Started | false = false;
   let lastStarted: Started | false = false; // last started object (for going deeper even if stopped)
   const hovering = prop<Hovering | null>(null);
   const isDeeper = prop(false);
 
-  const scanVariant = parseVariant(opts.variant.key);
-  const scanPath = 'vendor/scan/scan';
-  const pool = new Pool({
-    asmjs: li.assetUrl(scanPath + '_' + scanVariant + '.js', {sameDomain: true}),
-    pnacl: pnaclSupported && li.assetUrl(scanPath + '.nmf'),
-    wasm: wasmSupported && li.assetUrl(scanPath + '_' + scanVariant + '.wasm.js', {sameDomain: true}),
-    onCrash: opts.onCrash
-  }, {
-    minDepth,
-    variant: opts.variant.key,
-    threads: pnaclSupported && threads,
-    hashSize: pnaclSupported && hashSize
-  });
+  const pool: CevalPool = isThai
+    ? new MakhosPool({
+        workerUrl: li.assetUrl('vendor/makhos/makhos-worker.js', { sameDomain: true }),
+        wasmUrl: li.assetUrl('vendor/makhos/makhos_wasm.wasm', { sameDomain: true }),
+        onCrash: opts.onCrash
+      })
+    : (() => {
+        const scanVariant = parseVariant(opts.variant.key);
+        const scanPath = 'vendor/scan/scan';
+        return new Pool({
+          asmjs: li.assetUrl(scanPath + '_' + scanVariant + '.js', {sameDomain: true}),
+          pnacl: pnaclSupported && li.assetUrl(scanPath + '.nmf'),
+          wasm: wasmSupported && li.assetUrl(scanPath + '_' + scanVariant + '.wasm.js', {sameDomain: true}),
+          onCrash: opts.onCrash
+        }, {
+          minDepth,
+          variant: opts.variant.key,
+          threads: pnaclSupported && threads,
+          hashSize: pnaclSupported && hashSize
+        });
+      })();
 
   // adjusts maxDepth based on nodes per second
   const npsRecorder = (function() {
     const valuesNormal: number[] = [];
     const valuesAnti: number[] = [];
+    const valuesThai: number[] = [];
     const applies = function(ev: Tree.ClientEval, minDepth: number) {
       return ev.knps && ev.depth >= minDepth &&
         typeof ev.cp !== 'undefined' && Math.abs(ev.cp) < 500 &&
@@ -63,7 +80,7 @@ export default function(opts: CevalOpts): CevalCtrl {
     }
     return function (ev: Tree.ClientEval, v: VariantKey) {
       if (!applies(ev, v === 'antidraughts' ? 3 : 12)) return;
-      const values = v === 'antidraughts' ? valuesAnti : valuesNormal
+      const values = v === 'antidraughts' ? valuesAnti : (v === 'thai' ? valuesThai : valuesNormal);
       values.push(ev.knps);
       if (values.length > 9) {
         const knps = median(values) || 0
@@ -77,6 +94,12 @@ export default function(opts: CevalOpts): CevalCtrl {
           if (knps > 5000) depth = 10;
           if (knps > 8000) depth = 11;
           if (knps > 11000) depth = 12;
+        } else if (v === 'thai') {
+          depth = 18;
+          if (knps > 1000) depth = 19;
+          if (knps > 2000) depth = 20;
+          if (knps > 4000) depth = 21;
+          if (knps > 8000) depth = 22;
         } else {
           depth = 16
           if (knps > 150) depth = 17;
@@ -108,7 +131,8 @@ export default function(opts: CevalOpts): CevalCtrl {
     }
   });
 
-  const effectiveMaxDepth = (forceMaxDepth = false) => (forceMaxDepth || isDeeper() || infinite()) ? 99 : parseInt(maxDepth());
+  const infiniteMaxDepth = isThai ? 48 : 99;
+  const effectiveMaxDepth = (forceMaxDepth = false) => (forceMaxDepth || isDeeper() || infinite()) ? infiniteMaxDepth : parseInt(maxDepth());
 
   const sortPvsInPlace = (pvs: Tree.PvData[], color: Color) =>
     pvs.sort(function(a, b) {
@@ -133,7 +157,7 @@ export default function(opts: CevalOpts): CevalCtrl {
       path,
       ply: step.ply,
       maxDepth,
-      multiPv: 1, // forceMaxDepth ? 1 : parseInt(multiPv()),
+      multiPv: isThai ? (forceMaxDepth ? 1 : parseInt(multiPv())) : 1,
       threatMode,
       emit(ev: Tree.ClientEval) {
         if (enabled()) onEmit(ev, work);
@@ -147,12 +171,17 @@ export default function(opts: CevalOpts): CevalCtrl {
       work.initialFen = fen;
     } else {
       // send fen after last capture and the following moves
+      let historyStart = 0;
       for (let i = 1; i < steps.length; i++) {
         let s = steps[i];
         if (s.san!.includes('x')) {
           work.moves = [];
           work.initialFen = s.fen;
+          historyStart = i;
         } else work.moves.push(s.uci!);
+      }
+      if (isThai) {
+        work.historyFens = steps.slice(historyStart).map(s => s.fen);
       }
     }
 
@@ -225,7 +254,7 @@ export default function(opts: CevalOpts): CevalCtrl {
     variant: opts.variant,
     isDeeper,
     goDeeper,
-    canGoDeeper: () => curDepth() < 99 && !isDeeper() && !isComputing(),
+    canGoDeeper: () => curDepth() < infiniteMaxDepth && !isDeeper() && !isComputing(),
     isComputing,
     engineName: pool.engineName,
     destroy: pool.destroy,
