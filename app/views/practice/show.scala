@@ -29,7 +29,8 @@ object show {
           "i18n" -> (board.userAnalysisI18n() ++ translations),
           "explorer" -> Json.obj(
             "endpoint" -> explorerEndpoint,
-            "tablebaseEndpoint" -> tablebaseEndpoint
+            "tablebaseEndpoint" -> tablebaseEndpoint,
+            "thaiTablebaseEndpoint" -> thaiTablebaseEndpoint
           )
         ))
       }""")

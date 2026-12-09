@@ -14,7 +14,7 @@
   "license": "AGPL-3.0",
   "scripts": {
     "compile": "node ../../node_modules/typescript/lib/tsc.js",
-    "test": "node test/makhos.test.js"
+    "test": "node test/makhos.test.js && node test/tablebase.test.js"
   },
   "devDependencies": {
     "@types/jquery": "^2.0",

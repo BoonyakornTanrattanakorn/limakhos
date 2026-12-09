@@ -13,6 +13,19 @@ services:
       timeout: 5s
       retries: 20
 
+  # Thai endgame tablebase (makhos-tb-server). Build the image from the engine repo root with
+  #   docker build -f crates/makhos-tb-server/Dockerfile -t lk-tb-server:latest .
+  # The browser calls it directly (CORS), so it is published on the host: http://localhost:${LK_TB_PORT:-8081}.
+  # Slices are generated lazily in memory (2-3 pieces, 4-king endings); mount pre-generated ones at /data/tablebases.
+  tablebase:
+    image: lk-tb-server:latest
+    pull_policy: never
+    ports:
+      - "${LK_TB_PORT:-8081}:8081"
+    environment:
+      LIMAKHOS_TB_CORS_ORIGINS: "*" # dev only: any local origin (default is the production origin)
+    restart: unless-stopped
+
   app:
     build:
       context: ../..
@@ -24,6 +37,8 @@ services:
       - "9663:9663"
     environment:
       JAVA_OPTS: "-Xms512m -Xmx1536m -XX:+ExitOnOutOfMemoryError"
+      # Browser-visible URL of the tablebase service (explorer.tablebase.thai_endpoint, also in the CSP connect-src).
+      LIMAKHOS_TB_ENDPOINT: "http://localhost:${LK_TB_PORT:-8081}"
     restart: unless-stopped
 
   # docker compose -f docker/dev/compose.yml --profile smoke run --rm smoke

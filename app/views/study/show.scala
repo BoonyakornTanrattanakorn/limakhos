@@ -44,7 +44,8 @@ object show {
           },
           "explorer" -> Json.obj(
             "endpoint" -> explorerEndpoint,
-            "tablebaseEndpoint" -> tablebaseEndpoint
+            "tablebaseEndpoint" -> tablebaseEndpoint,
+            "thaiTablebaseEndpoint" -> thaiTablebaseEndpoint
           ),
           "socketUrl" -> routes.Study.websocket(s.id.value, apiVersion.value).url,
           "socketVersion" -> socketVersion.value

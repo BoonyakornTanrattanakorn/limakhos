@@ -96,7 +96,7 @@ export function make(root: AnalyseCtrl, playableDepth: () => number): PracticeCt
   }
 
   function nodeBestSan(node: Tree.Node): San | undefined {
-    if (node.tbhit && node.tbhit.best) return node.tbhit.best;
+    if (node.tbhit && node.tbhit.best) return node.tbhit.san || node.tbhit.best;
     if (!node.ceval) return undefined;
     const san = scan2san(node.ceval.pvs[0].moves[0]);
     return variant === 'thai' ? san2tca(san) : san;

@@ -23,7 +23,8 @@ object puzzleEditor {
           "i18n" -> userAnalysisI18n(),
           "explorer" -> Json.obj(
             "endpoint" -> explorerEndpoint,
-            "tablebaseEndpoint" -> tablebaseEndpoint
+            "tablebaseEndpoint" -> tablebaseEndpoint,
+            "thaiTablebaseEndpoint" -> thaiTablebaseEndpoint
           )
         ))
       }""")

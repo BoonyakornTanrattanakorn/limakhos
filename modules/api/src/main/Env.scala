@@ -59,6 +59,8 @@ final class Env(
   val EditorAnimationDuration = config duration "editor.animation.duration"
   val ExplorerEndpoint = config getString "explorer.endpoint"
   val TablebaseEndpoint = config getString "explorer.tablebase.endpoint"
+  // Thai (Makhos) endgame tablebase (makhos-tb-server); browsers query it directly, empty disables it.
+  val ThaiTablebaseEndpoint = config getString "explorer.tablebase.thai_endpoint"
 
   private val InfluxEventEndpoint = config getString "api.influx_event.endpoint"
   private val InfluxEventEnv = config getString "api.influx_event.env"
