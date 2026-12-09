@@ -1,6 +1,6 @@
 import { build as treeBuild, ops as treeOps, path as treePath } from 'tree';
 import { ctrl as cevalCtrl, scan2uci, CevalCtrl } from 'ceval';
-import { readDests, readCaptureLength, decomposeUci, san2alg } from 'draughts';
+import { readDests, readCaptureLength, decomposeUci, san2coord, coordSystemFor } from 'draughts';
 import { opposite } from 'draughtsground/util';
 import { countGhosts } from 'draughtsground/fen';
 import { animationDuration } from 'draughtsground/anim';
@@ -55,7 +55,7 @@ export default function (opts, redraw: () => void): Controller {
           ply: data.history.ply,
           fen: data.history.fen,
           san: data.history.san,
-          alg: isAlgebraic() ? san2alg(data.history.san) : undefined,
+          alg: coordSystem() ? san2coord(data.history.san, coordSystem()) : undefined,
           uci: data.history.uci,
           tbhit: undefined,
           children: []
@@ -78,7 +78,7 @@ export default function (opts, redraw: () => void): Controller {
     setTimeout(function () {
       jump(initialPath);
       redraw();
-      speech.node(vm.node, false, undefined, isAlgebraic());
+      speech.node(vm.node, false, undefined, coordSystem());
     }, 500);
 
     // just to delay button display
@@ -175,12 +175,9 @@ export default function (opts, redraw: () => void): Controller {
     socket.sendAnaMove(move);
   };
 
-  function isAlgebraic(): boolean {
-    return opts.pref.coordSystem === 1 && data.puzzle.variant.board.key === '64';
-  }
   
   function coordSystem(): number {
-    return isAlgebraic() ? 1 : 0;
+    return coordSystemFor(data.puzzle.variant.key, data.puzzle.variant.board.key, opts.pref.coordSystem);
   }
 
   var getDests = throttle(800, function () {
@@ -213,7 +210,7 @@ export default function (opts, redraw: () => void): Controller {
       if (progress) applyProgress(progress, ghosts);
       redraw();
       if (ghosts === 0 || playedMyself) {
-        speech.node(playedMyself ? node : vm.node, false, undefined, isAlgebraic());
+        speech.node(playedMyself ? node : vm.node, false, undefined, coordSystem());
       }
     }
   };
@@ -447,14 +444,14 @@ export default function (opts, redraw: () => void): Controller {
       prevSan = playedLastMoveMyself() && mergedNodes && mergedNodes.length > 1 && mergedNodes[mergedNodes.length - 2].san,
       captSan = prevSan ? prevSan.indexOf('x') : -1,
       captKey = (prevSan && captSan !== -1) ? prevSan.slice(captSan + 1) as Key : undefined;
-    speech.node(vm.node, true, captKey, isAlgebraic());
+    speech.node(vm.node, true, captKey, coordSystem());
   };
 
   function viewSolution() {
     if (!vm.canViewSolution) return;
     sendResult(false);
     vm.mode = 'view';
-    const merged: Tree.Node | undefined = mergeSolution(vm.initialNode, data.puzzle.branch, data.puzzle.color, isAlgebraic());
+    const merged: Tree.Node | undefined = mergeSolution(vm.initialNode, data.puzzle.branch, data.puzzle.color, coordSystem());
     reorderChildren(vm.initialPath, true);
 
     // try and play the solution next move

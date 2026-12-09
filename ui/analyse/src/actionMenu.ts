@@ -123,7 +123,7 @@ function studyButton(ctrl: AnalyseCtrl) {
 }
 
 function puzzleIcon(ctrl: AnalyseCtrl) {
-  return ctrl.data.game.variant.key === 'frisian' ? '' : (ctrl.data.game.variant.key === 'russian' ? '' : '-');
+  return ctrl.data.game.variant.key === 'frisian' ? '' : (ctrl.data.game.variant.key === 'russian' || ctrl.data.game.variant.key === 'thai' ? '' : '-');
 }
 
 function puzzleEditorButton(ctrl: AnalyseCtrl) {
@@ -157,7 +157,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
   const d = ctrl.data,
     noarg = ctrl.trans.noarg,
     isOngoing = ctrl.ongoing || (ctrl.study && ctrl.study.isInternalRelay()),
-    canContinue = !isOngoing && !ctrl.embed && !d.puzzleEditor && (d.game.variant.key === 'standard' || d.game.variant.key === 'russian' || d.game.variant.key === 'brazilian'),
+    canContinue = !isOngoing && !ctrl.embed && !d.puzzleEditor && (d.game.variant.key === 'standard' || d.game.variant.key === 'russian' || d.game.variant.key === 'brazilian' || d.game.variant.key === 'thai'),
     canPuzzleEditor = !d.puzzleEditor && d.toPuzzleEditor && (d.game.variant.key === 'standard' || d.game.variant.key === 'frisian' || d.game.variant.key === 'russian'),
     ceval = ctrl.getCeval(),
     mandatoryCeval = ctrl.mandatoryCeval();

@@ -134,7 +134,7 @@ export function drawConfirm(ctrl: RoundController): VNode {
 }
 
 export function threefoldClaimDraw(ctrl: RoundController) {
-  return ctrl.data.game.threefold ? h('div.suggestion', [
+  return ctrl.data.game.threefold && ctrl.data.game.variant.key !== 'thai' ? h('div.suggestion', [
     h('p', {
       hook: onSuggestionHook
     }, ctrl.noarg('threefoldRepetition')),

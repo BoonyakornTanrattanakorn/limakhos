@@ -240,6 +240,8 @@ module.exports = function(cfg, element) {
           return 'breakthrough'
         case '11':
           return 'russian'
+        case '13':
+          return 'thai'
         case '12':
           return 'brazilian'
       }

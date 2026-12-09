@@ -30,7 +30,7 @@ function leftPos(time) {
 function laneGrouper(t) {
   if (t.schedule && t.schedule.freq === 'unique') {
     return -1; // unique tournaments always on top
-  } else if (t.variant.key === 'russian' || t.variant.key === 'brazilian') {
+  } else if (t.variant.key === 'russian' || t.variant.key === 'brazilian' || t.variant.key === 'thai') {
     return 2;  // 64 lane below blitz: russian / brazilian
   } else if (t.variant.key !== 'standard') {
     return 3;  // variant lane below 64
@@ -93,7 +93,7 @@ function splitOverlaping(lanes) {
 function tournamentClass(tour) {
   const finished = tour.status === 30,
     userCreated = tour.createdBy !== 'lidraughts',
-    draughts64 = tour.variant.key === 'russian' || tour.variant.key === 'brazilian',
+    draughts64 = tour.variant.key === 'russian' || tour.variant.key === 'brazilian' || tour.variant.key === 'thai',
     hourly = tour.schedule && tour.schedule.freq === 'hourly',
     classes = {
       'tsht-rated': tour.rated,

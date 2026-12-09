@@ -21,6 +21,7 @@
   "scripts": {
     "pretest": "npm run compile",
     "compile": "node ../../node_modules/typescript/lib/tsc.js",
+    "test": "node test/tca.test.js",
     "prepublish": "npm run compile"
   },
   "keywords": [

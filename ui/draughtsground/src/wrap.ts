@@ -1,5 +1,5 @@
 import { State } from './state'
-import { colors, translateAway, translateAbs, posToTranslateAbs, key2pos, createEl, allKeys, san2alg } from './util'
+import { colors, translateAway, translateAbs, posToTranslateAbs, key2pos, createEl, allKeys, san2alg, field2tca, coordSystemTca } from './util'
 import { ranksRev as allRanks, files as allFiles } from './util'
 import { createElement as createSVG } from './svg'
 import { boardFields } from './board'
@@ -42,6 +42,9 @@ export default function wrap(element: HTMLElement, s: State, relative: boolean):
     container.appendChild(svg);
   }
 
+  // Thai: label squares with TCA numbers (33 - field); the board itself is unchanged
+  const tcaMap = (n: number): number => s.coordSystem === coordSystemTca ? field2tca(n) : n;
+
   if (s.coordinates) {
     if (s.coordinates === 2) {
       if (s.coordSystem === 1) {
@@ -53,8 +56,8 @@ export default function wrap(element: HTMLElement, s: State, relative: boolean):
           fileSteps = s.boardSize[1] / 2;
         for (let i = 1; i <= rankBase; i++) filesBlack.push(i);
         for (let i = 0; i < fileSteps; i++) ranksBlack.push(rankBase + s.boardSize[0] * i + 1);
-        container.appendChild(renderCoords(ranksBlack, 'ranks is100 black'));
-        container.appendChild(renderCoords(filesBlack, 'files is100 black'));
+        container.appendChild(renderCoords(ranksBlack.map(tcaMap), 'ranks is100 black'));
+        container.appendChild(renderCoords(filesBlack.map(tcaMap), 'files is100 black'));
       } else {
         const files: number[] = [], ranks: number[] = [],
           rankBase = s.boardSize[0] / 2,
@@ -62,8 +65,8 @@ export default function wrap(element: HTMLElement, s: State, relative: boolean):
           fileSteps = s.boardSize[1] / 2;
         for (let i = fields - rankBase + 1; i <= fields; i++) files.push(i);
         for (let i = 0; i < fileSteps; i++) ranks.push(rankBase + s.boardSize[0] * i);
-        container.appendChild(renderCoords(ranks, 'ranks is100'));
-        container.appendChild(renderCoords(files, 'files is100'));
+        container.appendChild(renderCoords(ranks.map(tcaMap), 'ranks is100'));
+        container.appendChild(renderCoords(files.map(tcaMap), 'files is100'));
       }
     } else if (!relative && s.coordinates === 1) {
       renderFieldnumbers(board, s, board.getBoundingClientRect());
@@ -92,7 +95,7 @@ function renderFieldnumbers(element: HTMLElement, s: State, bounds: ClientRect) 
     const field = createEl('fieldnumber', 'black') as FieldNumber, 
       san = f.toString(),
       k = allKeys[f - 1];
-    field.textContent = s.coordSystem === 1 ? san2alg[san] : san;
+    field.textContent = s.coordSystem === 1 ? san2alg[san] : (s.coordSystem === coordSystemTca ? field2tca(f).toString() : san);
     field.cgKey = k;
     const coords = posToTranslateAbs(bounds, s.boardSize)(key2pos(k, s.boardSize), asWhite, 0);
     translateAbs(field, [coords['0'], coords['1']]);

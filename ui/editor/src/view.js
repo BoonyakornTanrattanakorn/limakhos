@@ -2,6 +2,8 @@ var draughtsground = require('./draughtsground');
 var dragNewPiece = require('draughtsground/drag').dragNewPiece;
 var eventPosition = require('draughtsground/util').eventPosition;
 var toggleCoordinates = require('draughtsground/fen').toggleCoordinates;
+var fenToCoord = require('draughtsground/fen').fenToCoord;
+var fenFromCoord = require('draughtsground/fen').fenFromCoord;
 var resizeHandle = require('common/resize').default;
 var editor = require('./editor');
 var m = require('mithril');
@@ -169,9 +171,9 @@ function inputs(ctrl, fen) {
     m('p', [
       m('strong', 'FEN'),
       m('input.copyable.autoselect[spellCheck=false]', {
-        value: fen,
+        value: fenToCoord(fen, ctrl.coordSystem() === 2 ? 2 : 0),
         onchange: function(e) {
-          if (e.target.value !== fen) ctrl.changeFen(e.target.value);
+          if (e.target.value !== fenToCoord(fen, ctrl.coordSystem() === 2 ? 2 : 0)) ctrl.changeFen(fenFromCoord(e.target.value, ctrl.coordSystem()));
         }
       })
     ]),
@@ -299,6 +301,6 @@ module.exports = function(ctrl) {
       })
     ]),
     controls(ctrl, fen),
-    inputs(ctrl, toggleCoordinates(fen, ctrl.isAlgebraic()))
+    inputs(ctrl, ctrl.isAlgebraic() ? toggleCoordinates(fen, true) : fen)
   ]);
 };

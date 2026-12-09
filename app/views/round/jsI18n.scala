@@ -91,6 +91,8 @@ object jsI18n {
     trans.forceResignation,
     trans.forceDraw,
     trans.threefoldRepetition,
+    trans.thaiDrawRepetition,
+    trans.thaiDraw16Moves,
     trans.claimADraw,
     trans.drawOfferSent,
     trans.cancel,

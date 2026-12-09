@@ -22,6 +22,8 @@ export default function status(ctrl: Ctrl): string {
       }
       return noarg('draw');
     case 'draw':
+      if (d.game.variant.key === 'thai') // automatic draws only (TCA Art. 13/14); the final position tells which one
+        return noarg(d.game.threefold ? 'thaiDrawRepetition' : 'thaiDraw16Moves');
       return noarg('draw');
     case 'outoftime':
       return noarg('timeOut');

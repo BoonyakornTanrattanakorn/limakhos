@@ -441,7 +441,7 @@ export default class AnalyseCtrl {
         prevSan = playedMyself && mergedNodes && mergedNodes.length > 1 && mergedNodes[mergedNodes.length - 2].san,
         captSan = prevSan ? prevSan.indexOf('x') : -1,
         captKey = (prevSan && captSan !== -1) ? prevSan.slice(captSan + 1) as Key : undefined;
-      speech.node(this.node, captKey, this.isAlgebraic());
+      speech.node(this.node, captKey, this.coordSystem());
     }
     this.justPlayed = this.justDropped = this.justCaptured = undefined;
     this.explorer.setNode();
@@ -537,8 +537,9 @@ export default class AnalyseCtrl {
   }
 
   coordSystem(): number {
-    return this.isAlgebraic() ? 1 : 0;
+    return draughtsUtil.coordSystemFor(this.data.game.variant.key, this.data.game.variant.board.key, this.data.pref.coordSystem);
   }
+
 
   changeFen(fen: Fen): void {
     this.redirecting = true;

@@ -9,8 +9,8 @@ function onSpeechChange(enabled: boolean) {
   else if (window.LidraughtsSpeech && !enabled) window.LidraughtsSpeech = undefined;
 }
 
-export function node(n: Tree.Node, cut: boolean, k?: Key, algebraic?: boolean) {
-  withSpeech(s => s.step(n, cut, k, algebraic));
+export function node(n: Tree.Node, cut: boolean, k?: Key, coordSystem?: number) {
+  withSpeech(s => s.step(n, cut, k, coordSystem));
 }
 
 export function success() {

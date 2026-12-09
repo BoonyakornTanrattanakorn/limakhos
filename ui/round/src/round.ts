@@ -1,6 +1,6 @@
 import { RoundData, Step } from './interfaces';
 import { countGhosts } from 'draughtsground/fen'
-import { san2alg } from 'draughts'
+import { san2coord } from 'draughts'
 
 export function mergeSteps(steps: Step[], coordSystem: number): Step[] {
   const mergedSteps: Step[] = new Array<Step>();
@@ -35,7 +35,7 @@ export function mergeSteps(steps: Step[], coordSystem: number): Step[] {
 
 function addNotation(step: Step, coordSystem: number): Step {
   if (coordSystem) {
-    step.alg = san2alg(step.san);
+    step.alg = san2coord(step.san, coordSystem);
   }
   return step;
 }

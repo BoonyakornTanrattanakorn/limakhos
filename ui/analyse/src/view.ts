@@ -31,7 +31,7 @@ import relayIntro from './study/relay/relayIntroView';
 import renderPlayerBars from './study/playerBars';
 import serverSideUnderboard from './serverSideUnderboard';
 import * as gridHacks from './gridHacks';
-import { toggleCoordinates } from 'draughtsground/fen';
+import { fenToCoord, fenFromCoord } from 'draughtsground/fen';
 
 const li = window.lidraughts;
 
@@ -101,11 +101,11 @@ function inputs(ctrl: AnalyseCtrl): VNode | undefined {
       h('input.copyable.autoselect.analyse__underboard__fen', {
         attrs: {
           spellCheck: false,
-          value: ctrl.isAlgebraic() ? toggleCoordinates(ctrl.node.fen, true) : ctrl.node.fen
+          value: fenToCoord(ctrl.node.fen, ctrl.coordSystem())
         },
         hook: bind('change', e => {
           const value = (e.target as HTMLInputElement).value;
-          if (value !== ctrl.node.fen) ctrl.changeFen(value);
+          if (value !== fenToCoord(ctrl.node.fen, ctrl.coordSystem())) ctrl.changeFen(fenFromCoord(value, ctrl.coordSystem()));
         })
       })
     ]),

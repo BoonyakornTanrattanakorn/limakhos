@@ -1,7 +1,7 @@
 import { ops as treeOps } from 'tree';
-import { san2alg } from 'draughts';
+import { san2coord } from 'draughts';
 
-export default function (initialNode: Tree.Node, solution, color: Color, algebraic: boolean): Tree.Node | undefined {
+export default function (initialNode: Tree.Node, solution, color: Color, coordSystem: number): Tree.Node | undefined {
 
   const markNode = function (node) {
     if ((color === 'white') === ((node.displayPly ? node.displayPly : node.ply) % 2 === 1)) node.puzzle = 'good';
@@ -19,9 +19,9 @@ export default function (initialNode: Tree.Node, solution, color: Color, algebra
   }
   else initialNode.children.push(mergedSolution);
   
-  if (algebraic) {
+  if (coordSystem) {
     treeOps.updateAll(initialNode, function(node) {
-      node.alg = san2alg(node.san)
+      node.alg = san2coord(node.san, coordSystem)
     })
   }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="fieldnumbers8x8">เลขช่อง TCA (1–32)</string>
+  <string name="pieceAnimation">ภาพเคลื่อนไหวตัวหมาก</string>
+  <string name="moveConfirmation">ยืนยันตาเดิน</string>
+  <string name="preferences">การตั้งค่า</string>
+</resources>

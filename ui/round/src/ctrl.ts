@@ -10,6 +10,7 @@ import * as speech from './speech';
 import * as cg from 'draughtsground/types';
 import { Config as CgConfig } from 'draughtsground/config';
 import { Api as DgApi } from 'draughtsground/api';
+import { coordSystemFor } from 'draughts';
 import { countGhosts } from 'draughtsground/fen';
 import { ClockController } from './clock/clockCtrl';
 import { CorresClockController, ctrl as makeCorresClock } from './corresClock/corresClockCtrl';
@@ -74,7 +75,7 @@ export default class RoundController {
 
   constructor(readonly opts: RoundOpts, readonly redraw: Redraw) {
 
-    opts.data.steps = round.mergeSteps(opts.data.steps, this.isAlgebraic(opts.data) ? 1 : 0);
+    opts.data.steps = round.mergeSteps(opts.data.steps, this.coordSystemOf(opts.data));
     round.massage(opts.data);
 
     const d = this.data = opts.data;
@@ -225,8 +226,12 @@ export default class RoundController {
     return d.pref.coordSystem === 1 && d.game.variant.board.key === '64';
   };
   
+  coordSystemOf = (d: RoundData): number => {
+    return coordSystemFor(d.game.variant.key, d.game.variant.board.key, d.pref.coordSystem);
+  };
+
   coordSystem = (): number => {
-    return this.isAlgebraic(this.data) ? 1 : 0;
+    return this.coordSystemOf(this.data);
   };
 
   isLate = () => this.replaying() && status.playing(this.data);
@@ -407,7 +412,7 @@ export default class RoundController {
     this.onChange();
     if (this.keyboardMove) this.keyboardMove.update(step, playedColor != d.player.color);
     if (this.music) this.music.jump(o);
-    speech.step(o, this.isAlgebraic(this.data));
+    speech.step(o, this.coordSystem());
   };
 
   private clearJust() {

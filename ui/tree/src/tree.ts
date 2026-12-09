@@ -2,7 +2,7 @@ import * as treePath from './path';
 import * as ops from './ops';
 import { defined } from 'common';
 import { countGhosts } from 'draughtsground/fen'
-import { readCaptureLength, san2alg } from 'draughts';
+import { readCaptureLength, san2coord } from 'draughts';
 
 export type MaybeNode = Tree.Node | undefined;
 
@@ -233,7 +233,7 @@ export function build(root: Tree.Node): TreeWrapper {
     }
 
     if (coordSystem) {
-      newNode.alg = san2alg(newNode.san);
+      newNode.alg = san2coord(newNode.san, coordSystem);
     }
 
     return updateAt(path, function (parent: Tree.Node) {
