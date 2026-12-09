@@ -21,9 +21,11 @@ The server keeps `Pos64` field numbers (field 1 = b8 ... 29 = a1, 32 = g1). The 
 | Speech | `speech/src/main.ts` (accepts the coordSystem number) |
 
 `coordSystem` now has three values: `0` field numbers, `1` algebraic (unchanged), `2` TCA numbers.
-`coordSystemFor(variantKey, boardKey, prefCoordSystem)` (in `ui/draughts/src/main.ts`) picks it:
-algebraic if the user chose it on an 8x8 board, otherwise `2` for `thai` and `0` for everything else. So for Thai the
-existing "Fieldnumbers (1-32)" preference means TCA numbers; no new preference.
+`coordSystemFor(variantKey, boardKey, prefCoordSystem)` (in `ui/draughts/src/main.ts`) returns `2` (TCA)
+unconditionally for `thai` (because `Pref.default.coordSystem` in `Pref.scala` is `1` / Algebraic, so anonymous
+and newly registered users would otherwise see Russian algebraic `f2-e3` instead of TCA `6-10`), `1` if the user
+chose algebraic on another 8x8 board, and `0` otherwise. `isAlgebraic` in `round`, `analyse`, and `editor`
+likewise returns `false` for `thai`.
 
 Verified against the old app (`web/src/board/coords.ts`): Light at the bottom, TCA 1 = g1 (bottom right), 4 = a1
 (bottom left), 29 = h8, 32 = b8, main diagonal 4-29 = a1-h8. That is exactly lidraughts Russian's geometry with the
@@ -69,9 +71,10 @@ Unchanged lidraughts mechanics, which fit Thai as is:
 
 ### No draw offers, automatic draws
 
-`game.drawable()` returns false for `thai` (the "offer draw" button disappears), and the "claim draw" suggestion on
-threefold repetition is not shown (the server ends the game itself). The end-of-game text for a Thai draw is
-`thaiDrawRepetition` (when `game.threefold`) or `thaiDraw16Moves` (Art. 13 / Art. 14).
+`game.drawable()` returns false for `thai` and `ui/round/src/view/table.ts` omits the `draw-yes` action icon
+completely when `variant.key === 'thai'` (no draw-offer button is rendered, not even disabled). The "claim draw"
+suggestion on threefold repetition is also hidden (the server ends the game itself). The end-of-game text for a
+Thai draw is `thaiDrawRepetition` (when `game.threefold`) or `thaiDraw16Moves` (Art. 13 / Art. 14).
 
 ### Move list notation
 
@@ -143,30 +146,24 @@ See the results section at the end of this file.
 
 ## Build and test results
 
-Docker Desktop's engine became unavailable during this phase (`dockerDesktopLinuxEngine` pipe missing, engine returning
-500, for the last stretch of the work), so the Docker UI build, `sbt stage` and the dev-stack HTTP check were **not run**.
-What was run instead, natively on Windows (node 22, `yarn install --ignore-engines --ignore-scripts`, TypeScript 3.8 from
-the repo, `--typeRoots ../../node_modules/@types`):
+Verified in Docker (`docker/dev/Dockerfile`) and against a live compose stack on port `9665` (`-p lk-ui`):
 
-- `tsc` of `draughtsground`, `draughts`, `common`, `ceval`, `game`, `chat`, `tree`, `nvui`: no errors (the same
-  strict flags as the gulp build: `noUnusedLocals`, `noImplicitAny`, ...).
-- `tsc --noEmit` of `round`, `analyse`, `puzzle`, `editor`, `lobby`, `speech`, `tournamentSchedule`: no errors.
-- `node --check` of the changed plain JS (`editor/src/*.js`, `lobby/src/boot.js`): ok.
-- `ui/draughtsground/test/tca.test.js` (`yarn test` in that package, after `compile`): passes. It checks the numbering
-  (a1 = 4, g1 = 1, h8 = 29, b8 = 32), `san2tca`, start FEN both ways, king and ghost prefixes, algebraic FEN, and that the
-  server start position reads as 8 + 8 pieces.
-- `draughts/dist/main.js` smoke: `san2coord('25-21', 2) = '8-12'`, `san2coord('8x15', 2) = '25x18'`,
-  `coordSystemFor('thai', '64', 0) = 2`, `coordSystemFor('russian', '64', 0) = 0`.
+- **Docker full build** (`ui`, `build`, `run` stages via `docker build -t lk-ui:run -f docker/dev/Dockerfile .`): all stages passed (`ui/build prod` CSS/TypeScript/gulp bundles, `MessageCompiler` + `I18nKeys` + `LangList`, `sbt stage`).
+- **Scala `draughts` tests** (`sbt "project draughts" test` in the `build` image): 11 passed, 0 failed, 0 errors, 3 upstream perf specs skipped (`ThaiPerftTest`, `ThaiMovesTest`, `ThaiGamesTest`, `ThaiNumberingTest` all pass).
+- **Unit test** (`node /src/ui/draughtsground/test/tca.test.js` in `lk-ui:ui`): `tca tests passed`.
+- **Headless browser (Playwright Chromium, 38/38 checks passed)** against the running stack:
+  - `/analysis/thai`: white orientation, 8+8 start pieces, TCA outer coordinates (`29,21,13,5` / `4,3,2,1`), TCA FEN (`W:W1,2,3,4,5,6,7,8:B25,26,27,28,29,30,31,32:H0:F1`), move `6-10` enters cleanly and displays `6-10` in the move list and PDN (`[GameType "27"]`), 0 console/page errors.
+  - `/analysis/thai/W:WK9:B14,15,7,6,23`: step-by-step White king 5-piece multi-jump crossing an emptied square (`24 -> 15 -> 22 -> 31 -> 24 -> 6`): captured pieces removed immediately with 0 ghost pieces, move list displays `24x6`, 0 console/page errors.
+  - `/editor/thai`: 8+8 Thai start position, TCA outer coordinates, TCA FEN box (`W:W1,2,3,4,5,6,7,8:B25,26,27,28,29,30,31,32`), 0 console/page errors. (Variant dropdown still omits Thai until `phase2-server` updates `Variant.allVariants`.)
+  - **Two-player Thai game** (created via `POST /api/challenge/external/:user` with `variant=thai`, accepted by both signed-up users, played in two Playwright contexts):
+    - Light (`white` orientation, inside coordinates enabled via `/account/preferences/game-display`) shows all 32 dark squares numbered `32..1` (bottom-left `4`, bottom-right `1`).
+    - Dark (`black` orientation, default outside coordinates) shows `29,30,31,32` / `28,20,12,4`.
+    - No draw-offer button (`.draw-yes, button.draw`) on either player page before or after moves.
+    - Played `1. 6-10 27-23 2. 2-6 23-18 3. 10-14 18x2`: Dark's step-by-step multi-jump (`18 -> 9 -> 2`) removed jumped pieces immediately (0 ghosts mid-capture), promoted Dark to a king on TCA `2`, and updated both move lists with exact TCA notation (`6-10`, `27-23`, `2-6`, `23-18`, `10-14`, `18x2`). 0 console/page errors on both game pages (note: `/account/preferences/game-display` had a pre-existing upstream 404 on `javascripts/vendor/draughtsground.min.js`).
+  - **Thai i18n (`th-TH`)**: `Accept-Language: th-TH` on `/analysis/thai` rendered `<html lang="th-TH">` and Thai title `กระดานวิเคราะห์ • lidraughts.org`.
+- **Screenshots** saved under `docs/limakhos/screenshots/`:
+  - `analysis-thai-start.png`, `analysis-thai-multijump.png`, `analysis-thai-th-TH.png`
+  - `editor-thai.png`
+  - `game-thai-start-light.png`, `game-thai-start-dark.png`, `game-thai-multijump-light.png`, `game-thai-multijump-dark.png`
 
-Still to do once Docker is back (all unchanged commands from PHASE0-BUILD.md):
-
-```sh
-docker build --target ui -t limakhos-ui:ui -f docker/dev/Dockerfile .          # gulp bundles + sass
-docker compose -p limakhos-ui -f docker/dev/compose.yml up --build              # use other host ports if 9663 is taken
-curl -s http://localhost:9663/analysis/thai | grep -o '"variant":{[^}]*}'       # expect key thai, board 64 [8,8]
-curl -s http://localhost:9663/editor/thai                                       # expect initial FEN W:W25..32:B1..8
-```
-
-`/analysis/thai` and `/editor/thai` route through `Variant.byKey`, which already contains Thai (Phase 1), so they should
-work without the server half; the editor's variant dropdown comes from `Variant.allVariants`, which excludes Thai until
-the server half exposes it. The translation compiler (`MessageCompiler`) and `I18nKeys.scala` were not compiled either.
+Still unverified here (awaiting `limakhos/phase2-server` or Phase 3/4): Thai in `/setup/*` UI forms and lobby variant list (`Variant.allVariants`), automatic threefold/16-move game termination flow, and Thai puzzles / study computer analysis.
