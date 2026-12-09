@@ -1,0 +1,47 @@
+# Publishes the static assets (what the app serves under /assets) to Cloudflare Workers Static Assets at
+# assets.limakhos.tanrattanakorn.com. Optional: only needed when the app runs with LIMAKHOS_ASSET_DOMAIN set
+# (see docs/limakhos/PHASE6-DEPLOY.md). Same triggers as the image workflow so both come from the same commit and
+# therefore the same ASSET_VERSION. Publish assets BEFORE rolling the stack to the new image.
+#
+# Secrets (repository settings, referenced by name only):
+#   CLOUDFLARE_API_TOKEN   API token with "Workers Scripts: Edit" and "Zone: DNS: Edit"/"Workers Routes: Edit" on the zone
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare account id
+name: Limakhos assets
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: limakhos-assets
+  cancel-in-progress: false
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Asset version
+        id: ver
+        run: echo "asset_version=${GITHUB_SHA::6}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Collect assets (builds the ui stage, copies public/)
+        run: deploy/assets/collect.sh "${{ steps.ver.outputs.asset_version }}" dist/assets-site
+
+      - name: Publish to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config deploy/assets/wrangler.jsonc

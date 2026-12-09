@@ -1,0 +1,22 @@
+# Local smoke test of deploy/compose.yml, no Cloudflare involved:
+#   docker compose -p lk-prod --env-file deploy/local-test/local.env \
+#     -f deploy/compose.yml -f deploy/local-test/compose.local.yml up -d
+# - the app is published on http://localhost:9674 (the real stack publishes nothing)
+# - cloudflared is moved to a profile that is never enabled
+# - locally built images are used instead of GHCR ones (build them as in deploy/README.md)
+services:
+  app:
+    image: lk-prod:run
+    pull_policy: never
+    ports:
+      - "9674:9663"
+  draughtsnet:
+    image: lk-dnet-worker:latest
+    pull_policy: never
+  tablebase:
+    image: lk-tb-server:latest
+    pull_policy: never
+    ports:
+      - "9675:8081"
+  cloudflared:
+    profiles: ["tunnel"]

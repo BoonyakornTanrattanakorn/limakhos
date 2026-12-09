@@ -105,8 +105,11 @@ trait AssetHelper { self: I18nHelper with SecurityHelper =>
   }
 
   def basicCsp(implicit req: RequestHeader): ContentSecurityPolicy = {
-    val assets = if (req.secure) "https://" + assetDomain else assetDomain
-    val socket = (if (req.secure) "wss://" else "ws://") + socketDomain + (if (socketDomain.contains(":")) "" else ":*")
+    // Limakhos: behind Cloudflare Tunnel the app sees plain http, so req.secure is false even on an https site;
+    // net.protocol says what the browser really uses.
+    val secure = req.secure || lidraughts.api.Env.current.Net.Protocol.startsWith("https")
+    val assets = if (secure) "https://" + assetDomain else assetDomain
+    val socket = (if (secure) "wss://" else "ws://") + socketDomain + (if (socketDomain.contains(":")) "" else ":*")
     ContentSecurityPolicy(
       defaultSrc = List("'self'", assets),
       connectSrc = List("'self'", assets, socket, lidraughts.api.Env.current.ExplorerEndpoint, lidraughts.api.Env.current.TablebaseEndpoint) ++

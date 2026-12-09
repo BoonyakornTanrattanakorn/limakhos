@@ -131,7 +131,6 @@ object layout {
         !robots option raw("""<meta content="noindex, nofollow" name="robots">"""),
         noTranslate,
         openGraph.map(_.frags),
-        link(href := routes.Blog.atom, `type` := "application/atom+xml", rel := "alternate", st.title := trans.blog.txt()),
         ctx.transpBgImg map { img =>
           raw(s"""<style type="text/css" id="bg-data">body.transp::before{background-image:url('$img');}</style>""")
         },

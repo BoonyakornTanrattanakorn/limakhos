@@ -9,9 +9,10 @@
 # Idempotent. Needs only docker; the data files in content/limakhos/data are committed.
 set -eu
 
-here=$(cd "$(dirname "$0")" && pwd)
+# pwd -W gives a C:/... path under Git Bash on Windows (docker.exe cannot read /c/...); plain pwd elsewhere
+here=$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; })
 content=$(dirname "$here")
-repo=$(cd "$content/../.." && pwd)
+repo=$(cd "$content/../.." && { pwd -W 2>/dev/null || pwd; })
 
 # Git Bash on Windows rewrites /tmp/... arguments for docker.exe otherwise
 export MSYS_NO_PATHCONV=1

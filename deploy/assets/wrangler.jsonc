@@ -1,0 +1,14 @@
+{
+  // Static assets host for Limakhos: a Worker without code that only serves the directory built by
+  // deploy/assets/collect.sh. The custom domain is attached to the Cloudflare zone that owns
+  // tanrattanakorn.com (Cloudflare creates the DNS record itself).
+  "name": "limakhos-assets",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../../dist/assets-site"
+  },
+  "routes": [
+    { "pattern": "assets.limakhos.tanrattanakorn.com", "custom_domain": true }
+  ]
+}
