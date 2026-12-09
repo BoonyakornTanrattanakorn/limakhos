@@ -34,7 +34,7 @@ object wfd {
             table(cls := "slist slist-pad")(
               thead(
                 tr(
-                  th("Lidraughts username"),
+                  th("Limakhos username"),
                   th("WFD profile name"),
                   th()
                 )

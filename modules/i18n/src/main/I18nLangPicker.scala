@@ -14,7 +14,7 @@ object I18nLangPicker {
       .flatMap(Lang.get)
       .flatMap(findCloser)
       .orElse(bestFromRequestHeaders(req))
-      .getOrElse(defaultLang)
+      .getOrElse(defaultVisitorLang)
 
   def bestFromRequestHeaders(req: RequestHeader): Option[Lang] =
     req.acceptLanguages.foldLeft(none[Lang]) {

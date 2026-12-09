@@ -37,13 +37,13 @@ object help {
     )(frag(
         div(cls := "box box-pad developers body")(
           h1("HTTP API"),
-          p(raw("""Lidraughts exposes a RESTish HTTP/JSON API that you are welcome to use. Read the <a href="/api" class="blue">HTTP API documentation</a>."""))
+          p(raw("""Limakhos exposes a RESTish HTTP/JSON API that you are welcome to use. Read the <a href="/api" class="blue">HTTP API documentation</a>."""))
         ),
         br,
         div(cls := "box box-pad developers body") {
           val args = """style="width: 400px; height: 444px;" allowtransparency="true" frameborder="0""""
           frag(
-            h1(id := "embed-tv")("Embed Lidraughts TV in your site"),
+            h1(id := "embed-tv")("Embed Limakhos TV in your site"),
             div(cls := "center")(raw(s"""<iframe src="/tv/frame?theme=maple" $args></iframe>""")),
             p("Add the following HTML to your site:"),
             p(cls := "copy-zone")(
@@ -128,7 +128,7 @@ object help {
     def activeCls(c: String) = cls := active.activeO(c)
     main(cls := "page-menu")(
       st.nav(cls := "page-menu__menu subnav")(
-        a(activeCls("about"), href := routes.Page.about)(trans.aboutX("lidraughts.org")),
+        a(activeCls("about"), href := routes.Page.about)(trans.aboutX("Limakhos")),
         a(activeCls("faq"), href := routes.Main.faq)(trans.faqMenu()),
         a(activeCls("contact"), href := routes.Page.contact)(trans.contact()),
         a(activeCls("master"), href := routes.Page.master)("Title verification"),
@@ -139,7 +139,8 @@ object help {
         a(activeCls("webmasters"), href := routes.Main.webmasters)(trans.webmasters()),
         /*a(activeCls("database"), href := "https://database.lichess.org")(trans.database(), external),*/
         a(activeCls("api"), href := routes.Api.index)("API", external),
-        a(activeCls("source"), href := "https://github.com/roepstoep/lidraughts")(trans.sourceCode(), external),
+        a(activeCls("source"), href := limakhosSourceUrl)(trans.sourceCode(), external),
+        a(activeCls("upstream"), href := upstreamSourceUrl)(trans.basedOnLidraughts(), external),
         sep,
         a(activeCls("lag"), href := routes.Main.lag)(trans.lag.isLidraughtsLagging())
       ),

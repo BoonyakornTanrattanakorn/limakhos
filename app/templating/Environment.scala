@@ -42,6 +42,11 @@ object Environment
 
   def thaiTablebaseEndpoint = apiEnv.ThaiTablebaseEndpoint
 
+  /** Limakhos source (AGPL) and the upstream projects it is based on. */
+  val limakhosSourceUrl = "https://github.com/BoonyakornTanrattanakorn/limakhos"
+  val upstreamSourceUrl = "https://github.com/RoepStoep/lidraughts"
+  val lichessSourceUrl = "https://github.com/lichess-org/lila"
+
   def contactEmail = apiEnv.Net.Email
 
   def contactEmailLink = a(href := s"mailto:$contactEmail")(contactEmail)

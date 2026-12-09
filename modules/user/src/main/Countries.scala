@@ -283,7 +283,7 @@ object Countries {
       C("_belarus-wrw", "Belarus White-red-white"),
       C("_earth", "Earth"),
       C("_east-turkestan", "East Turkestan"),
-      C("_lidraughts", "Lidraughts"),
+      C("_lidraughts", "Limakhos"),
       C("_pirate", "Pirate"),
       C("_rainbow", "Rainbow"),
       C("_russia-wbw", "Russia White-blue-white"),

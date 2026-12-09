@@ -23,7 +23,7 @@ object page {
   )(implicit ctx: Context) = views.html.base.layout(
     title = s"${u.username} : ${trans.activity.activity.txt()}",
     openGraph = lidraughts.app.ui.OpenGraph(
-      image = staticUrl("images/lidraughts-tile-wide.png").some,
+      image = staticUrl("images/limakhos-og.png").some,
       title = u.titleUsernameWithBestRating,
       url = s"$netBaseUrl${routes.User.show(u.username).url}",
       description = describeUser(u)

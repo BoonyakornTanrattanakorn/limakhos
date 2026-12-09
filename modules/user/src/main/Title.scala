@@ -43,7 +43,7 @@ object Title {
     Title("cMFF-64") -> "Woman Candidate FMJD Master (64 squares)",
     Title("MNF-64") -> "Woman National Master (64 squares)",
     Title("cMNF-64") -> "Woman Candidate National Master (64 squares)",
-    LM -> "Lidraughts Master",
+    LM -> "Limakhos Master",
     BOT -> "Draughts Robot"
   )
 

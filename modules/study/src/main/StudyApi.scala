@@ -120,7 +120,7 @@ final class StudyApi(
             newChapters.map(chapterRepo.insert).sequenceFu >>- {
               chat ! lidraughts.chat.actorApi.SystemTalk(
                 Chat.Id(study.id.value),
-                s"Cloned from lidraughts.org/study/${prev.id}"
+                s"Cloned from study ${prev.id}"
               )
             } inject study.some
         }

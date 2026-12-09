@@ -38,7 +38,7 @@ export default function(ctrl: LobbyController) {
             title64 ? { attrs: {'data-title64': true } } : (u.title == 'BOT' ? { attrs: { 'data-bot': true } } : {}), 
             (title64 ? u.title.slice(0, u.title.length - 3) : u.title) + ' '
           ),
-          u.ai ? ctrl.trans('aiNameLevelAiLevel', 'Scan', u.ai) : u.username,
+          u.ai ? ctrl.trans('aiNameLevelAiLevel', 'Makhos', u.ai) : u.username,
           h('span.indicator',
             pov.isMyTurn ?
             (pov.secondsLeft ? timer(pov) : [ctrl.trans.noarg('yourTurn')]) :

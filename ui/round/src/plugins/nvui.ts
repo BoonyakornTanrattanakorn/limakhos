@@ -203,7 +203,7 @@ function renderMoves(steps: Step[], style: Style) {
 }
 
 function renderPlayer(ctrl: RoundController, player: game.Player) {
-  return player.ai ? ctrl.trans('aiNameLevelAiLevel', 'Scan', player.ai) : userHtml(ctrl, player);
+  return player.ai ? ctrl.trans('aiNameLevelAiLevel', 'Makhos', player.ai) : userHtml(ctrl, player);
 }
 
 function userHtml(ctrl: RoundController, player: game.Player) {

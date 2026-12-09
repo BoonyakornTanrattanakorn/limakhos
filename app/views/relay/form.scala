@@ -49,7 +49,7 @@ object form {
         ).some
       )(form3.textarea(_)(rows := 10)),
       if (isGranted(_.Admin)) form3.split(
-        form3.checkbox(form("official"), raw("Official lidraughts broadcast"), half = true, help = raw("Feature on /broadcast - for admins only").some),
+        form3.checkbox(form("official"), raw("Official Limakhos broadcast"), half = true, help = raw("Feature on /broadcast - for admins only").some),
         form3.group(form("homepageHours"), raw(s"Hours on homepage (0 to ${lidraughts.relay.RelayForm.maxHomepageHours})"), half = true, help = raw("Ask first!").some)(form3.input(_, typ = "number"))
       )
       else frag(
@@ -66,7 +66,7 @@ object form {
         form3.hidden(form("simulId"))
       ),
       if (isGranted(_.Admin)) form3.split(
-        form3.checkbox(form("withProfileName"), raw("Show profile name"), half = true, help = raw("Also hides lidraughts rating").some),
+        form3.checkbox(form("withProfileName"), raw("Show profile name"), half = true, help = raw("Also hides Limakhos rating").some),
         form3.group(form("gameIds"), raw("Game IDs"), half = true, help = raw("Internal use only - overrides source url").some)(form3.input(_))
       )
       else frag(

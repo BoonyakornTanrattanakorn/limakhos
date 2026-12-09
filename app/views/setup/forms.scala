@@ -84,7 +84,7 @@ object forms {
             ),
             div(cls := "ai_info")(
               ratings.toList.map {
-                case (level, rating) => div(cls := s"${prefix}level_$level")(trans.aiNameLevelAiLevel("A.I.", level))
+                case (level, rating) => div(cls := s"${prefix}level_$level")(trans.aiNameLevelAiLevel("Makhos", level))
               }
             )
           )

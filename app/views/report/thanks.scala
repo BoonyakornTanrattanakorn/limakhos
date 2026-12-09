@@ -46,7 +46,7 @@ $button.find('span').text('Blocked!');
         ),
         br, br,
         p(
-          a(href := routes.Lobby.home)("Return to lidraughts homepage")
+          a(href := routes.Lobby.home)("Return to the Limakhos homepage")
         )
       )
 

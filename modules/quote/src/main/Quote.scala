@@ -33,10 +33,10 @@ object Quote {
     new Quote("Let's play draughts!", "Klaas Leijenaar"),
 
     // lidraughts facts
-    new Quote("All features for free; for everyone; forever.", "lidraughts.org"),
-    new Quote("We will never display ads.", "lidraughts.org"),
-    new Quote("We do not track you. It's a rare feature, nowadays.", "lidraughts.org"),
-    new Quote("Everyone is a premium user.", "lidraughts.org")
+    new Quote("All features for free; for everyone; forever.", "Limakhos"),
+    new Quote("We will never display ads.", "Limakhos"),
+    new Quote("We do not track you. It's a rare feature, nowadays.", "Limakhos"),
+    new Quote("Everyone is a premium user.", "Limakhos")
   )
 
   implicit def quoteWriter: OWrites[Quote] = OWrites { q =>

@@ -20,7 +20,7 @@ object bits {
     )
 
   lazy val stage = a(
-    href := "https://lidraughts.org",
+    href := "/",
     style := """
 background: #7f1010;
 color: #fff;
@@ -32,6 +32,6 @@ border-top-right-radius: 3px;
 z-index: 99;
 """
   )(
-      "This is an empty lidraughts preview website, go to lidraughts.org instead"
+      "This is an empty Limakhos preview website, go to the main site instead"
     )
 }

@@ -24,5 +24,8 @@ package object i18n extends PackageObject {
   )
 
   val enLang = Lang("en", "GB")
+  /** Source/fallback language of all messages. Do not change: missing translations fall back to it. */
   val defaultLang = enLang
+  /** Limakhos: language shown to visitors without a stored preference or a supported Accept-Language. */
+  val defaultVisitorLang = Lang("th", "TH")
 }

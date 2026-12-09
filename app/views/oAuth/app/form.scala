@@ -17,7 +17,7 @@ object form {
         h1(title),
         postForm(cls := "form3", action := routes.OAuthApp.create)(
           div(cls := "form-group")(
-            "Want to build something that integrates with and extends Lidraughts? Register a new OAuth App to get started developing on the Lidraughts API."
+            "Want to build something that integrates with and extends Limakhos? Register a new OAuth App to get started developing on the Limakhos API."
           ),
           inner(form)
         )
@@ -41,7 +41,7 @@ object form {
           div(cls := "form-group")(
             "Here's a ",
             a(href := "https://github.com/roepstoep/lidraughts-api/tree/master/example/oauth-authorization-code")(
-              "lidraughts OAuth app example"
+              "Limakhos OAuth app example"
             ),
             ", and the ", a(href := routes.Api.index)("API documentation"), "."
           ),

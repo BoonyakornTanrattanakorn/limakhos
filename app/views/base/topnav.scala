@@ -15,7 +15,7 @@ object topnav {
     st.section(
       linkTitle("/", frag(
         span(cls := "play")(trans.play()),
-        span(cls := "home")("lidraughts.org")
+        span(cls := "home")("Limakhos")
       )),
       div(role := "group")(
         if (ctx.noBot) a(href := "/?any#hook")(trans.createAGame())
@@ -44,7 +44,7 @@ object topnav {
     st.section(
       linkTitle(routes.Tv.index.toString, trans.watch()),
       div(role := "group")(
-        a(href := routes.Tv.index)("Lidraughts TV"),
+        a(href := routes.Tv.index)("Limakhos TV"),
         a(href := routes.Tv.games)(trans.currentGames()),
         a(href := routes.Streamer.index())(trans.streamersMenu()),
         a(href := routes.Relay.index())(trans.broadcast.broadcasts())
@@ -57,9 +57,7 @@ object topnav {
         a(href := routes.User.list)(trans.players()),
         a(href := routes.Team.home())(trans.team.teams()),
         NotForKids(a(href := routes.ForumCateg.index)(trans.forum())),
-        a(href := routes.Main.faq)(trans.faqMenu()),
-        ctx.me.exists(!_.kid) option
-          a(cls := "community-patron", href := routes.Plan.index)(trans.patron.donate())
+        a(href := routes.Main.faq)(trans.faqMenu())
       )
     ),
     st.section(

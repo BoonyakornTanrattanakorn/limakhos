@@ -23,31 +23,30 @@ object faq {
   ) {
       div(cls := "faq small-page box box-pad")(
         h1("Frequently Asked Questions"),
-        h2("Lidraughts"),
+        h2("Limakhos"),
         question(
           "name",
-          "Why is Lidraughts called Lidraughts?",
-          p("The short answer is: because ", a(href := "https://lichess.org")("Lichess"), " is called Lichess. Lidraughts is created from the ", a(href := "https://github.com/ornicar/lila")("source code"), " of Lichess, and follows the same philosophy of no advertisements, open source, and everything for free. We chose to follow their name as well, because it contains all these principles in it."),
-          p("Lidraughts is a combination of live/light/libre and draughts. It is pronounced ", em("lee-drafts"), ". As taken from on the ", a(href := "https://lichess.org/faq#name")("Lichess FAQ"), ": Live because games are played and watched in real-time, light and libre for the fact that it is open-source and unencumbered by proprietary junk that plagues other websites.")
+          "Why is it called Limakhos?",
+          p("Limakhos combines ", em("li"), " (as in lichess and lidraughts, the projects it is built on) with ", em("makhos"), " (หมากฮอส), the Thai name for draughts."),
+          p("Limakhos is based on ", a(href := upstreamSourceUrl)("lidraughts"), ", which is a fork of ", a(href := "https://lichess.org")("Lichess"), " (", a(href := lichessSourceUrl)("source code"), "). It follows the same philosophy of no advertisements, open source, and everything for free.")
         ),
         question(
           "contributing",
-          "How can I contribute to Lidraughts?",
-          p("Lidraughts is powered by donations from patrons and the efforts of a small team of volunteers. You can find out more about being a patron ", a(href := routes.Plan.index())("here"), "."),
-          p("If you want to help by translating Lidraughts to your native language, visit our translations ", a(href := "https://crowdin.com/project/lidraughts")("project page"), ". If your language is not yet listed, send us an ", a(href := "mailto:contact@lidraughts.org")("email"), " to discuss adding it."),
-          p("If there are other ways you want to volunteer your time and skills (piece sets, board designs, etc), you can contact us by ", a(href := "mailto:contact@lidraughts.org")("email"), ".")
+          "How can I contribute to Limakhos?",
+          p("Limakhos is free and open source. Bug reports, suggestions and code contributions are welcome on ", a(href := limakhosSourceUrl)("GitHub"), "."),
+          p("If you want to help by translating Limakhos to your language, or with piece sets and board designs, please open an issue on ", a(href := s"$limakhosSourceUrl/issues")("GitHub"), ".")
         ),
         question(
           "embed",
           "How can I embed games/studies and images/videos?",
-          p("In most places on Lidraughts (forum posts, personal messages, studies, etc) content is automatically embedded when you include a relevant link. Links to games or studies are automatically converted to a playable window. It works the same for images (from imgur.com or giphy.com) or videos (from YouTube or Twitch)."),
-          p("To embed content from Lidraughts on external websites you can follow the instructions for ", a(href := routes.Main.webmasters)("webmasters"), ".")
+          p("In most places on Limakhos (forum posts, personal messages, studies, etc) content is automatically embedded when you include a relevant link. Links to games or studies are automatically converted to a playable window. It works the same for images (from imgur.com or giphy.com) or videos (from YouTube or Twitch)."),
+          p("To embed content from Limakhos on external websites you can follow the instructions for ", a(href := routes.Main.webmasters)("webmasters"), ".")
         ),
         h2("Fair Play"),
         question(
           "marks",
           "Why am I flagged for artificial rating manipulation (sandbagging and boosting) or computer assistance?",
-          p("Lidraughts has strong detection methods and a very thorough process for reviewing all the evidence and making a decision. The process often involves multiple moderators and can take a long time. Other than the mark itself, we will not go into details about evidence or the decision making process for individual cases. Doing so would make it easier to avoid detection in the future, and be an invitation to unproductive debates. That time and effort is better spent on other important cases. Users can appeal by emailing ", contactEmailLink, ", but decisions are rarely overturned.")
+          p("Limakhos has strong detection methods and a very thorough process for reviewing all the evidence and making a decision. The process often involves multiple moderators and can take a long time. Other than the mark itself, we will not go into details about evidence or the decision making process for individual cases. Doing so would make it easier to avoid detection in the future, and be an invitation to unproductive debates. That time and effort is better spent on other important cases. Users can appeal by emailing ", contactEmailLink, ", but decisions are rarely overturned.")
         ),
         question(
           "rating-refund",
@@ -67,7 +66,7 @@ object faq {
         question(
           "correspondence",
           "Is correspondence different from normal draughts?",
-          p("On Lidraughts, the main difference in rules for correspondence draughts is that an opening book is allowed. The use of engines is still prohibited and will result in being flagged for engine assistance.")
+          p("On Limakhos, the main difference in rules for correspondence draughts is that an opening book is allowed. The use of engines is still prohibited and will result in being flagged for engine assistance.")
         ),
         h2("Gameplay"),
         question(
@@ -76,7 +75,7 @@ object faq {
           p("The centipiece is the unit of measure we use as a representation of the advantage in a draughts position. A centipiece is equal to 1/100th of a man. Therefore 100 centipieces = 1 man. These values play no formal role in the game but are useful to players, and essential in computer draughts, for evaluating positions."),
           p("The top computer move will lose zero centipieces, but lesser moves will result in a deterioration of the position, measured in centipieces."),
           p("This value can be used as an indicator of the quality of play. The fewer centipieces one loses per move, the stronger the play."),
-          p("The computer analysis on Lidraughts is powered by Scan.")
+          p("The computer analysis on Limakhos is powered by the Makhos engine for Thai draughts, and by Scan for the other variants.")
         ),
         question(
           "timeout",
@@ -87,9 +86,9 @@ object faq {
         h2("Accounts & titles"),
         question(
           "titles",
-          "What titles are there on Lidraughts?",
+          "What titles are there on Limakhos?",
           p(
-            "Lidraughts recognises all FMJD titles gained from OTB (over the board) play, as well as many national titles. ",
+            "Limakhos recognises all FMJD titles gained from OTB (over the board) play, as well as many national titles. ",
             "A complete list of the titles:"
           ),
           ul(
@@ -106,7 +105,7 @@ object faq {
             li("Woman Candidate National Master (cMNF")
           ),
           p("If you have an OTB title, you can apply to have this displayed on your account by completing the ", a(href := routes.Page.master())("verification form"), "."),
-          p("Verifying as a titled player on Lidraughts gives access to play in Titled Arena events.")
+          p("Verifying as a titled player on Limakhos gives access to play in Titled Arena events.")
         ),
         question(
           "usernames",
@@ -114,10 +113,10 @@ object faq {
           p("In general, usernames should not be: offensive, impersonating someone else, or advertising."),
           p("You can't change your username because it is linked to all games you've played. You can change the case of the letters in your username, but only once.")
         ),
-        h2("Lidraughts ratings"),
+        h2("Limakhos ratings"),
         question(
           "ratings",
-          "What rating system does Lidraughts use?",
+          "What rating system does Limakhos use?",
           p("Ratings are calculated using the ", a(href := "http://www.glicko.net/glicko/glicko2.pdf")("Glicko-2"), " rating method developed by Mark Glickman."),
           p("""Fundamentally, Glicko ratings use "confidence intervals" (or uncertainty of your rating) when calculating and representing your rating. When you first start using the site, your rating starts at 1500 ± 700. The 1500 represents your rating, and the 700 represents the confidence interval."""),
           p("Basically, the system is 90% sure that your rating is somewhere between 800 and 2200. It is incredibly uncertain. Because of this, when a player is just starting out, their rating will change very dramatically, potentially several hundred points at a time. But after some games against established players the confidence interval will narrow, and the amount of points gained/lost after each game will decrease."),
@@ -150,7 +149,7 @@ object faq {
           "Why are ratings different compared to other sites and organisations such as FMJD and KNDB?",
           p("It is best not to think of ratings as absolute numbers, or compare them against other organisations. Different organisations have different levels of players, different rating systems (Elo, Glicko, Glicko-2, or a modified version of the aforementioned). These factors can drastically affect the absolute numbers (ratings)."),
           p("""It's best to think of ratings as "relative" figures (as opposed to "absolute" figures): Within a pool of players, their relative differences in ratings will help you estimate who will win/draw/lose, and how often. Saying "I have X rating" means nothing unless there are other players to compare that rating to."""),
-          p("You can get a rough estimate of how your rating compares to a rating of a different system by looking at your ", a(href := "https://lidraughts.org/stat/rating/distribution/blitz")("percentile"), ". Ratings that occupy the same percentile, even in different systems, express the same relative strength compared to the rest of the players.")
+          p("You can get a rough estimate of how your rating compares to a rating of a different system by looking at your ", a(href := routes.Stat.ratingDistribution("blitz"))("percentile"), ". Ratings that occupy the same percentile, even in different systems, express the same relative strength compared to the rest of the players.")
         ),
         question(
           "hide-ratings",

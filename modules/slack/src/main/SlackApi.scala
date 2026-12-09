@@ -123,7 +123,7 @@ final class SlackApi(
   ))
 
   def publishRestart =
-    if (isProd) publishInfo("Lidraughts has restarted!")
+    if (isProd) publishInfo("Limakhos has restarted!")
     else client(SlackMessage(
       username = stage.name,
       icon = stage.icon,
@@ -160,7 +160,7 @@ final class SlackApi(
     if (isProd) client(SlackMessage(
       username = "deployment",
       icon = "rocket",
-      text = "Lidraughts will be updated in a minute! Fasten your seatbelts.",
+      text = "Limakhos will be updated in a minute! Fasten your seatbelts.",
       channel = "general"
     ))
     else client(SlackMessage(
@@ -174,7 +174,7 @@ final class SlackApi(
     if (isProd) client(SlackMessage(
       username = "deployment",
       icon = "rocket",
-      text = "Lidraughts is being updated! Brace for impact.",
+      text = "Limakhos is being updated! Brace for impact.",
       channel = "general"
     ))
     else client(SlackMessage(

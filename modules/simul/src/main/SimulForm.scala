@@ -17,7 +17,7 @@ object SimulForm {
   private def nameType(host: User) =
     eventName(2, 40).verifying(
       Constraint[String] { (t: String) =>
-        if (t.toLowerCase contains "lidraughts")
+        if ((t.toLowerCase contains "lidraughts") || (t.toLowerCase contains "limakhos"))
           validation.Invalid(validation.ValidationError("mustNotContainLidraughts"))
         else validation.Valid
       },

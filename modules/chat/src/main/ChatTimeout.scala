@@ -62,7 +62,7 @@ object ChatTimeout {
   sealed abstract class Reason(val key: String, val name: String)
 
   object Reason {
-    case object PublicShaming extends Reason("shaming", "public shaming; please use lidraughts.org/report")
+    case object PublicShaming extends Reason("shaming", "public shaming; please use the report button")
     case object Insult extends Reason("insult", "disrespecting other players")
     case object Spam extends Reason("spam", "spamming the chat")
     case object Other extends Reason("other", "inappropriate behavior")

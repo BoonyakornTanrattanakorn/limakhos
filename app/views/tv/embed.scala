@@ -19,7 +19,7 @@ object embed {
         layout.charset,
         layout.viewport,
         layout.metaCsp(basicCsp(config.req)),
-        st.headTitle("lidraughts.org draughts TV"),
+        st.headTitle("Limakhos draughts TV"),
         layout.pieceSprite(lidraughts.pref.PieceSet.default),
         cssTagWithTheme("tv.embed", config.bg)
       ),
@@ -27,7 +27,7 @@ object embed {
         cls := s"base ${config.board}",
         dataStreamUrl := routes.Tv.feed
       )(
-          div(id := "featured-game", cls := "embedded", title := "lidraughts.org TV")(
+          div(id := "featured-game", cls := "embedded", title := "Limakhos TV")(
             views.html.game.mini.noCtx(pov, tv = true, blank = true)
           ),
           jQueryTag,

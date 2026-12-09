@@ -5,13 +5,19 @@ import views._
 
 object Page extends LidraughtsController {
 
-  val tos = helpBookmark("tos")
+  // Limakhos serves its own static About / Contact / Terms / Privacy pages (lidraughts fetched them from Prismic)
+  val tos = staticPage(views.html.site.limakhos.tos()(_))
   val thanks = helpBookmark("thanks")
   val help = helpBookmark("help")
-  val contact = helpBookmark("contact")
-  val privacy = helpBookmark("privacy")
-  val about = helpBookmark("about")
+  val contact = staticPage(views.html.site.limakhos.contact()(_))
+  val privacy = staticPage(views.html.site.limakhos.privacy()(_))
+  val about = staticPage(views.html.site.limakhos.about()(_))
   val master = helpBookmark("master")
+
+  private def staticPage(render: lidraughts.api.Context => scalatags.Text.Frag) = Open { implicit ctx =>
+    pageHit
+    Ok(render(ctx)).fuccess
+  }
 
   private def helpBookmark(name: String) = Open { implicit ctx =>
     pageHit

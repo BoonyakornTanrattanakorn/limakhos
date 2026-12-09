@@ -21,7 +21,7 @@ object embed {
       head(
         layout.charset,
         layout.metaCsp(basicCsp),
-        st.headTitle("lidraughts.org draughts puzzle"),
+        st.headTitle("Limakhos draughts puzzle"),
         layout.pieceSprite(lidraughts.pref.PieceSet.default),
         cssTagWithTheme("tv.embed", config.bg)
       ),

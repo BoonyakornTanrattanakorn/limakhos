@@ -41,7 +41,7 @@ trait TournamentHelper { self: I18nHelper with DateHelper with UserHelper =>
   object scheduledTournamentNameShortHtml {
     private def icon(c: Char) = s"""<span data-icon="$c"></span>"""
     private val replacements = List(
-      "Lidraughts " -> "",
+      "Limakhos " -> "",
       "Marathon" -> icon('\\'),
       "HyperBullet" -> s"H${icon(lidraughts.rating.PerfType.Bullet.iconChar)}",
       "SuperBlitz" -> s"S${icon(lidraughts.rating.PerfType.Blitz.iconChar)}"

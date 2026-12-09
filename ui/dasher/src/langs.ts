@@ -39,7 +39,10 @@ export function ctrl(data: LangsData, trans: Trans, redraw: Redraw, close: Close
           if (data.accepted.includes(l[0])) accs.push(l);
           else others.push(l);
         });
-        list = accs.concat(others) as Lang[];
+        // Limakhos: Thai first, then English, then the languages accepted by the browser, then the rest
+        const pinned = ['th-TH', 'en-GB'];
+        const rank = (l: Lang) => pinned.includes(l[0]) ? pinned.indexOf(l[0]) : pinned.length;
+        list = (accs.concat(others) as Lang[]).map((l, i) => ({ l, i })).sort((a, b) => rank(a.l) - rank(b.l) || a.i - b.i).map(x => x.l);
         redraw();
       });
     },
@@ -60,10 +63,10 @@ export function view(ctrl: LangsCtrl): VNode {
     }, list.map(langView(ctrl.data.current, ctrl.data.accepted))) : spinner(),
     h('a.help.text', {
       attrs: {
-        href: 'https://crowdin.com/project/lidraughts',
+        href: 'https://github.com/BoonyakornTanrattanakorn/limakhos/issues',
         'data-icon': ''
       }
-    }, 'Help translate Lidraughts')
+    }, 'Help translate Limakhos')
   ]);
 }
 

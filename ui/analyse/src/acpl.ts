@@ -23,7 +23,7 @@ function renderPlayer(ctrl: AnalyseCtrl, color: Color): VNode {
   ]);
   return h('span',
      p.name ||
-     (p.ai && 'Scan level ' + p.ai) ||
+     (p.ai && 'Makhos level ' + p.ai) ||
      (ctrl.study && findTag(ctrl.study.data.chapter.tags, color)) ||
      'Anonymous');
 }

@@ -126,7 +126,7 @@ trait GameHelper { self: I18nHelper with UserHelper with AiHelper with StringHel
           else user._1
         )
       }
-    ) { level => raw(s"A.I. level $level") }
+    ) { level => raw(s"Makhos level $level") }
 
   def playerText(player: Player, withRating: Boolean = false) =
     Namer.playerText(player, withRating)(lightUser)

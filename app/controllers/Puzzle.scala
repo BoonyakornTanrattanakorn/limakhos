@@ -229,7 +229,7 @@ object Puzzle extends LidraughtsController {
     Variant(~get("variant", ctx.req)) match {
       case Some(variant) if puzzleVariants.contains(variant) =>
         env.api.puzzle.importOne(ctx.body.body, variant) map { id =>
-          val url = if (variant.exotic) s"https://lidraughts.org/training/${variant.key}/$id" else s"https://lidraughts.org/training/$id"
+          val url = if (variant.exotic) s"${Env.api.Net.BaseUrl}/training/${variant.key}/$id" else s"${Env.api.Net.BaseUrl}/training/$id"
           lidraughts.log("puzzle import").info(s"${me.username} ${ctx.req.remoteAddress} $url")
           Ok(s"ok $url")
         } recover {
@@ -289,7 +289,7 @@ object Puzzle extends LidraughtsController {
       val bg = get("bg", req) | "light"
       val theme = get("theme", req) | "brown"
       val url = s"""${req.domain + routes.Puzzle.frame}?bg=$bg&theme=$theme"""
-      s"""document.write("<iframe src='https://$url&embed=" + document.domain + "' class='lidraughts-training-iframe' allowtransparency='true' frameborder='0' style='width: 224px; height: 264px;' title='Lidraughts free online draughts'></iframe>");"""
+      s"""document.write("<iframe src='https://$url&embed=" + document.domain + "' class='lidraughts-training-iframe' allowtransparency='true' frameborder='0' style='width: 224px; height: 264px;' title='Limakhos free online draughts'></iframe>");"""
     } as JAVASCRIPT withHeaders (CACHE_CONTROL -> "max-age=86400")
   }
 
