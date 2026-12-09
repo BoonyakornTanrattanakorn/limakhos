@@ -1,0 +1,1067 @@
+{
+ "variant": "thai",
+ "source": "web/src/study/openings.ts",
+ "count": 106,
+ "entries": [
+  {
+   "fen": "B:W24,25,26,28,29,30,31,32:B1,2,3,4,5,6,7,8",
+   "moves": "6-9",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 1,
+   "line": "star-light-open"
+  },
+  {
+   "fen": "W:W21,26,27,28,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "8-12 26-22",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 2,
+   "line": "guer-light-left"
+  },
+  {
+   "fen": "W:W21,26,27,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "8-12 27-23",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 2,
+   "line": "pinch-light-both"
+  },
+  {
+   "fen": "W:W22,25,27,28,29,30,31,32:B1,2,3,4,5,6,7,12",
+   "moves": "7-11 25-21",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 2,
+   "line": "guer-dark-right"
+  },
+  {
+   "fen": "W:W22,25,27,28,29,30,31,32:B1,2,3,4,5,6,8,10",
+   "moves": "7-11 26-23",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 2,
+   "line": "epoom-dark-counter"
+  },
+  {
+   "fen": "W:W22,25,27,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "7-11 27-23",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 2,
+   "line": "tir-dark-right"
+  },
+  {
+   "fen": "W:W22,25,27,28,29,30,31,32:B1,2,3,4,5,7,8,9",
+   "moves": "7-11 27-24",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 2,
+   "line": "star-dark-split"
+  },
+  {
+   "fen": "W:W22,25,27,28,29,30,31,32:B1,2,3,4,6,7,8,9",
+   "moves": "7-11 28-24",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 2,
+   "line": "pinch-dark-both"
+  },
+  {
+   "fen": "W:W23,25,26,28,29,30,31,32:B1,2,3,4,5,6,7,12",
+   "moves": "6-10 25-21",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 2,
+   "line": "pinch-dark-center"
+  },
+  {
+   "fen": "W:W23,25,26,28,29,30,31,32:B1,2,3,4,5,6,8,10",
+   "moves": "6-10 26-23",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 2,
+   "line": "star-dark-wing"
+  },
+  {
+   "fen": "W:W23,25,26,28,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "6-10 26-22",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 2,
+   "line": "epoom-light-classic"
+  },
+  {
+   "fen": "W:W23,25,26,28,29,30,31,32:B1,2,3,4,6,7,8,9",
+   "moves": "6-10 28-24",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 2,
+   "line": "guer-dark-left"
+  },
+  {
+   "fen": "W:W23,25,27,28,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "7-10 26-22",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 2,
+   "line": "epoom-light-left"
+  },
+  {
+   "fen": "W:W23,25,27,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "7-10 27-23",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 2,
+   "line": "star-light-fast"
+  },
+  {
+   "fen": "W:W24,25,26,27,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "5-9 26-22",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 2,
+   "line": "pinch-light-rightfirst"
+  },
+  {
+   "fen": "W:W24,25,26,27,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "5-9 27-23",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 2,
+   "line": "guer-light-right"
+  },
+  {
+   "fen": "W:W24,25,26,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "6-9 27-23",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 2,
+   "line": "star-light-open"
+  },
+  {
+   "fen": "B:W21,22,27,28,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "7-11 26-22 8-12",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 3,
+   "line": "std-dark-mirror"
+  },
+  {
+   "fen": "B:W21,23,26,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "6-10 27-23 8-12",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 3,
+   "line": "tir-dark-left"
+  },
+  {
+   "fen": "B:W21,24,26,27,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "5-9 26-22 8-12",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 3,
+   "line": "pinch-light-rightfirst"
+  },
+  {
+   "fen": "B:W21,24,26,27,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "8-12 27-23 5-9",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 3,
+   "line": "pinch-light-both"
+  },
+  {
+   "fen": "B:W22,23,25,28,29,30,31,32:B1,2,3,4,5,6,7,12",
+   "moves": "7-11 25-21 6-10",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 3,
+   "line": "guer-dark-right"
+  },
+  {
+   "fen": "B:W22,23,25,28,29,30,31,32:B1,2,3,4,5,6,8,10",
+   "moves": "7-11 26-23 6-10",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 3,
+   "line": "epoom-dark-counter"
+  },
+  {
+   "fen": "B:W22,23,25,28,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "6-10 26-22 7-11",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 3,
+   "line": "epoom-light-classic"
+  },
+  {
+   "fen": "B:W22,23,25,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "7-11 27-23 6-10",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 3,
+   "line": "tir-dark-right"
+  },
+  {
+   "fen": "B:W22,23,25,28,29,30,31,32:B1,2,3,4,5,7,8,9",
+   "moves": "7-11 27-24 6-10",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 3,
+   "line": "star-dark-split"
+  },
+  {
+   "fen": "B:W22,23,25,28,29,30,31,32:B1,2,3,4,6,7,8,9",
+   "moves": "6-10 28-24 7-11",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 3,
+   "line": "guer-dark-left"
+  },
+  {
+   "fen": "B:W22,23,27,28,29,30,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "7-10 26-22 8-11",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 3,
+   "line": "epoom-light-left"
+  },
+  {
+   "fen": "B:W22,24,26,28,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "6-9 27-23 8-11",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 3,
+   "line": "star-light-open"
+  },
+  {
+   "fen": "B:W22,25,26,27,28,29,30,32:B1,2,3,4,5,6,8,11",
+   "moves": "7-11 26-22 2-7",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 3,
+   "line": "tir-light-center"
+  },
+  {
+   "fen": "B:W22,25,26,27,28,29,31,32:B1,2,3,4,5,6,8,11",
+   "moves": "7-11 26-22 3-7",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 3,
+   "line": "std-light-main"
+  },
+  {
+   "fen": "B:W23,24,25,26,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "5-9 27-23 6-10",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 3,
+   "line": "guer-light-right"
+  },
+  {
+   "fen": "B:W23,24,25,27,29,30,31,32:B1,2,3,4,5,7,8,10",
+   "moves": "7-10 27-23 5-9",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 3,
+   "line": "star-light-fast"
+  },
+  {
+   "fen": "B:W23,25,26,27,28,29,30,31:B1,2,3,4,5,7,8,10",
+   "moves": "6-10 27-23 1-6",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 3,
+   "line": "tir-light-right"
+  },
+  {
+   "fen": "W:W21,22,27,28,29,30,31,32:B1,2,3,4,5,6,11,12",
+   "moves": "7-11 26-22 8-12 25-21",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 4,
+   "line": "std-dark-mirror"
+  },
+  {
+   "fen": "W:W21,22,27,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "8-12 26-22 7-11 27-23",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 4,
+   "line": "guer-light-left"
+  },
+  {
+   "fen": "W:W21,23,26,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "6-10 27-23 8-12 26-22",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 4,
+   "line": "tir-dark-left"
+  },
+  {
+   "fen": "W:W21,24,26,27,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "8-12 27-23 5-9 26-22",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 4,
+   "line": "pinch-light-both"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,5,6,10,11",
+   "moves": "7-11 26-23 6-10 25-22",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 4,
+   "line": "epoom-dark-counter"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,5,6,11,12",
+   "moves": "7-11 25-21 6-10 26-22",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 4,
+   "line": "guer-dark-right"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,5,7,10,11",
+   "moves": "6-10 27-23 7-11 25-22",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 4,
+   "line": "std-dark-sharp"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,5,7,9,11",
+   "moves": "7-11 27-24 6-10 25-22",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 4,
+   "line": "star-dark-split"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "6-10 26-22 7-11 27-23",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 4,
+   "line": "epoom-light-classic"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,6,7,9,12",
+   "moves": "7-11 28-24 6-10 25-21",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 4,
+   "line": "pinch-dark-both"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,6,8,9,10",
+   "moves": "6-10 26-23 7-11 28-24",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 4,
+   "line": "star-dark-wing"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B1,2,3,4,7,8,9,10",
+   "moves": "6-10 28-24 7-11 27-23",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 4,
+   "line": "guer-dark-left"
+  },
+  {
+   "fen": "W:W22,23,25,28,29,30,31,32:B2,3,4,5,6,7,8,10",
+   "moves": "7-11 27-23 6-10 32-27",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 4,
+   "line": "tir-dark-right"
+  },
+  {
+   "fen": "W:W22,23,27,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "7-10 26-22 8-11 27-23",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 4,
+   "line": "epoom-light-left"
+  },
+  {
+   "fen": "W:W22,24,26,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "6-9 27-23 8-11 26-22",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 4,
+   "line": "star-light-open"
+  },
+  {
+   "fen": "W:W22,25,26,27,28,29,30,32:B1,2,4,5,6,7,8,11",
+   "moves": "7-11 26-22 2-7 30-26",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 4,
+   "line": "tir-light-center"
+  },
+  {
+   "fen": "W:W22,25,26,27,28,29,31,32:B1,2,4,5,6,7,8,11",
+   "moves": "7-11 26-22 3-7 30-26",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 4,
+   "line": "std-light-main"
+  },
+  {
+   "fen": "W:W23,24,25,26,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "5-9 27-23 6-10 26-22",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 4,
+   "line": "guer-light-right"
+  },
+  {
+   "fen": "W:W23,24,25,27,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "7-10 27-23 5-9 26-22",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 4,
+   "line": "star-light-fast"
+  },
+  {
+   "fen": "W:W23,25,26,27,28,29,30,31:B1,3,4,5,6,7,8,10",
+   "moves": "6-10 27-23 1-6 31-27",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 4,
+   "line": "tir-light-right"
+  },
+  {
+   "fen": "B:W17,22,27,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "8-12 26-22 7-11 27-23 12-16",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 5,
+   "line": "guer-light-left"
+  },
+  {
+   "fen": "B:W18,23,25,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "7-11 26-22 6-10 27-23 11-15",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 5,
+   "line": "std-light-exchange"
+  },
+  {
+   "fen": "B:W20,23,25,26,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "5-9 27-23 6-10 26-22 9-13",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 5,
+   "line": "guer-light-right"
+  },
+  {
+   "fen": "B:W21,22,23,28,29,30,31,32:B1,2,3,4,5,6,10,11",
+   "moves": "7-11 26-23 6-10 25-22 8-12",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 5,
+   "line": "epoom-dark-counter"
+  },
+  {
+   "fen": "B:W21,22,23,28,29,30,31,32:B1,2,3,4,5,6,11,12",
+   "moves": "7-11 26-22 8-12 25-21 6-10",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 5,
+   "line": "std-dark-mirror"
+  },
+  {
+   "fen": "B:W21,22,23,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "6-10 27-23 8-12 26-22 7-11",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "tir-dark-left"
+  },
+  {
+   "fen": "B:W21,22,23,28,29,30,31,32:B1,2,3,4,6,7,9,12",
+   "moves": "7-11 28-24 6-10 25-21 8-12",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "pinch-dark-both"
+  },
+  {
+   "fen": "B:W21,22,23,28,29,30,31,32:B1,2,3,4,6,8,9,10",
+   "moves": "6-10 26-23 7-11 28-24 8-12",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 5,
+   "line": "star-dark-wing"
+  },
+  {
+   "fen": "B:W21,22,24,27,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "5-9 26-22 8-12 27-23 7-11",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "pinch-light-rightfirst"
+  },
+  {
+   "fen": "B:W21,23,24,26,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "8-12 27-23 5-9 26-22 6-10",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "pinch-light-both"
+  },
+  {
+   "fen": "B:W21,23,24,27,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "7-10 27-23 5-9 26-22 8-12",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 5,
+   "line": "star-light-fast"
+  },
+  {
+   "fen": "B:W22,23,24,25,29,30,31,32:B1,2,3,4,5,6,11,12",
+   "moves": "7-11 25-21 6-10 26-22 5-9",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 5,
+   "line": "guer-dark-right"
+  },
+  {
+   "fen": "B:W22,23,24,25,29,30,31,32:B1,2,3,4,5,7,9,11",
+   "moves": "7-11 27-24 6-10 25-22 5-9",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 5,
+   "line": "star-dark-split"
+  },
+  {
+   "fen": "B:W22,23,24,25,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "6-10 26-22 7-11 27-23 5-9",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 5,
+   "line": "epoom-light-classic"
+  },
+  {
+   "fen": "B:W22,23,24,25,29,30,31,32:B1,2,3,4,6,7,9,12",
+   "moves": "6-10 25-21 7-11 28-24 5-9",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "pinch-dark-center"
+  },
+  {
+   "fen": "B:W22,23,24,25,29,30,31,32:B1,2,3,4,7,8,9,10",
+   "moves": "6-10 28-24 7-11 27-23 5-9",
+   "code": "guerrilla",
+   "name": "Guerrilla",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23",
+   "specificity": 1,
+   "ply": 5,
+   "line": "guer-dark-left"
+  },
+  {
+   "fen": "B:W22,23,24,28,29,30,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "6-9 27-23 8-11 26-22 7-10",
+   "code": "starburst",
+   "name": "Starburst",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22",
+   "specificity": 1,
+   "ply": 5,
+   "line": "star-light-open"
+  },
+  {
+   "fen": "B:W22,23,25,26,28,29,30,32:B1,2,4,5,6,7,8,11",
+   "moves": "7-11 26-22 2-7 30-26 6-10",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "tir-light-center"
+  },
+  {
+   "fen": "B:W22,23,25,26,28,29,31,32:B1,2,3,4,5,7,10,11",
+   "moves": "6-10 27-23 7-11 25-22 3-7",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 5,
+   "line": "std-dark-sharp"
+  },
+  {
+   "fen": "B:W22,23,25,26,28,29,31,32:B1,2,4,5,6,7,8,11",
+   "moves": "7-11 26-22 3-7 30-26 6-10",
+   "code": "standard",
+   "name": "Standard",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19",
+   "specificity": 1,
+   "ply": 5,
+   "line": "std-light-main"
+  },
+  {
+   "fen": "B:W22,23,25,27,28,29,30,31:B1,3,4,5,6,7,8,10",
+   "moves": "6-10 27-23 1-6 31-27 7-11",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "tir-light-right"
+  },
+  {
+   "fen": "B:W22,23,25,27,28,29,30,32:B2,3,4,5,6,7,8,10",
+   "moves": "7-11 27-23 6-10 32-27 2-6",
+   "code": "three_in_a_row",
+   "name": "Three-in-a-Row",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07",
+   "specificity": 1,
+   "ply": 5,
+   "line": "tir-dark-right"
+  },
+  {
+   "fen": "B:W22,23,26,27,28,29,31,32:B1,2,3,4,5,8,10,11",
+   "moves": "7-10 26-22 8-11 27-23 3-7",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 5,
+   "line": "epoom-light-left"
+  },
+  {
+   "fen": "W:W17,22,27,28,29,30,31,32:B1,3,4,5,6,8,10,11",
+   "moves": "8-12 26-22 7-11 27-23 12-16 31-27",
+   "code": "guer-light-left",
+   "name": "Guerrilla (Left Wing 8-12)",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23 (\u0e1b\u0e35\u0e01\u0e0b\u0e49\u0e32\u0e22 8-12)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "guer-light-left"
+  },
+  {
+   "fen": "W:W18,23,25,28,29,30,31,32:B1,2,3,4,5,8,10,15",
+   "moves": "7-11 26-22 6-10 27-23 11-15 22-18",
+   "code": "std-light-exchange",
+   "name": "Standard (Central Clash 11-15)",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19 (\u0e41\u0e25\u0e01\u0e01\u0e25\u0e32\u0e07 11-15)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "std-light-exchange"
+  },
+  {
+   "fen": "W:W20,23,25,26,29,30,31,32:B1,2,4,5,7,8,10,11",
+   "moves": "5-9 27-23 6-10 26-22 9-13 30-26",
+   "code": "guer-light-right",
+   "name": "Guerrilla (Right Wing 5-9)",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23 (\u0e1b\u0e35\u0e01\u0e02\u0e27\u0e32 5-9)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "guer-light-right"
+  },
+  {
+   "fen": "W:W21,22,23,28,29,30,31,32:B1,2,3,4,6,9,10,11",
+   "moves": "6-10 26-23 7-11 28-24 8-12 25-22",
+   "code": "star-dark-wing",
+   "name": "Starburst (Dark 26-23 / 28-24)",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 26-23 / 28-24)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "star-dark-wing"
+  },
+  {
+   "fen": "W:W21,22,23,28,29,30,31,32:B1,2,3,4,7,9,10,12",
+   "moves": "7-11 28-24 6-10 25-21 8-12 27-23",
+   "code": "pinch-dark-both",
+   "name": "Flank Pinch (Dark 28-24 & 25-21)",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 28-24 & 25-21)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "pinch-dark-both"
+  },
+  {
+   "fen": "W:W21,22,23,28,29,30,31,32:B1,2,4,5,6,7,10,11",
+   "moves": "7-11 26-23 6-10 25-22 8-12 30-26",
+   "code": "epoom-dark-counter",
+   "name": "E-Poom (Dark 25-22 Variant)",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07\u0e2a\u0e32\u0e22\u0e2b\u0e19\u0e35\u0e1a 25-22)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "epoom-dark-counter"
+  },
+  {
+   "fen": "W:W21,22,23,28,29,30,31,32:B1,2,4,5,7,8,10,11",
+   "moves": "6-10 27-23 8-12 26-22 7-11 30-26",
+   "code": "tir-dark-left",
+   "name": "Three-in-a-Row (Dark 30-26-23)",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 30-26-23)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "tir-dark-left"
+  },
+  {
+   "fen": "W:W21,22,23,28,29,30,31,32:B1,3,4,5,6,7,11,12",
+   "moves": "7-11 26-22 8-12 25-21 6-10 31-26",
+   "code": "std-dark-mirror",
+   "name": "Standard (Dark 26-22 Symmetry)",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 26-22)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "std-dark-mirror"
+  },
+  {
+   "fen": "W:W21,22,24,27,29,30,31,32:B1,2,4,5,7,8,10,11",
+   "moves": "5-9 26-22 8-12 27-23 7-11 30-26",
+   "code": "pinch-light-rightfirst",
+   "name": "Flank Pinch (5-9 then 8-12)",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07 (\u0e40\u0e23\u0e34\u0e48\u0e21\u0e02\u0e27\u0e32 5-9 \u0e41\u0e25\u0e49\u0e27 8-12)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "pinch-light-rightfirst"
+  },
+  {
+   "fen": "W:W21,23,24,26,29,30,31,32:B1,3,4,5,6,8,10,11",
+   "moves": "8-12 27-23 5-9 26-22 6-10 31-27",
+   "code": "flank_pinch",
+   "name": "Flank Pinch",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07",
+   "specificity": 1,
+   "ply": 6,
+   "line": "pinch-light-both"
+  },
+  {
+   "fen": "W:W21,23,24,27,29,30,31,32:B1,3,4,5,6,8,10,11",
+   "moves": "7-10 27-23 5-9 26-22 8-12 31-27",
+   "code": "star-light-fast",
+   "name": "Starburst (Rapid 7-10 / 5-9)",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22 (\u0e40\u0e23\u0e48\u0e07\u0e1a\u0e38\u0e01 7-10 / 5-9)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "star-light-fast"
+  },
+  {
+   "fen": "W:W22,23,24,25,29,30,31,32:B1,2,3,4,5,6,11,16",
+   "moves": "7-11 25-21 6-10 26-22 5-9 21-17",
+   "code": "guer-dark-right",
+   "name": "Guerrilla (Dark 25-21 Wing)",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 25-21)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "guer-dark-right"
+  },
+  {
+   "fen": "W:W22,23,24,25,29,30,31,32:B1,2,3,4,5,9,10,11",
+   "moves": "7-11 27-24 6-10 25-22 5-9 26-23",
+   "code": "star-dark-split",
+   "name": "Starburst (Dark 27-24 / 25-22)",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 27-24 / 25-22)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "star-dark-split"
+  },
+  {
+   "fen": "W:W22,23,24,25,29,30,31,32:B1,2,3,4,7,8,10,13",
+   "moves": "6-10 28-24 7-11 27-23 5-9 24-20",
+   "code": "guer-dark-left",
+   "name": "Guerrilla (Dark 28-24 Wing)",
+   "nameTh": "\u0e01\u0e2d\u0e07\u0e42\u0e08\u0e23 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 28-24)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "guer-dark-left"
+  },
+  {
+   "fen": "W:W22,23,24,25,29,30,31,32:B1,2,3,4,7,9,10,12",
+   "moves": "6-10 25-21 7-11 28-24 5-9 27-23",
+   "code": "pinch-dark-center",
+   "name": "Flank Pinch (Dark 25-21 then 28-24)",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 25-21 \u0e41\u0e25\u0e49\u0e27 28-24)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "pinch-dark-center"
+  },
+  {
+   "fen": "W:W22,23,24,25,29,30,31,32:B1,2,3,4,8,9,10,11",
+   "moves": "6-10 27-23 7-11 26-22 5-9 28-24",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 6,
+   "line": "epoom-dark-classic"
+  },
+  {
+   "fen": "W:W22,23,24,25,29,30,31,32:B1,3,4,5,6,8,10,11",
+   "moves": "6-10 26-22 7-11 27-23 5-9 31-27",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 6,
+   "line": "epoom-light-classic"
+  },
+  {
+   "fen": "W:W22,23,24,28,29,30,31,32:B1,2,3,4,5,10,11,12",
+   "moves": "6-9 27-23 8-11 26-22 7-10 25-21",
+   "code": "star-light-open",
+   "name": "Starburst (Wide Spread 6-9 / 8-11)",
+   "nameTh": "\u0e14\u0e32\u0e27\u0e01\u0e23\u0e30\u0e08\u0e32\u0e22 (\u0e40\u0e1b\u0e34\u0e14\u0e01\u0e27\u0e49\u0e32\u0e07 6-9 / 8-11)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "star-light-open"
+  },
+  {
+   "fen": "W:W22,23,25,26,28,29,30,32:B1,2,4,5,6,7,11,12",
+   "moves": "7-11 26-22 2-7 30-26 6-10 25-21",
+   "code": "tir-light-center",
+   "name": "Three-in-a-Row (Center 2-7-11)",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07 (\u0e2a\u0e32\u0e22\u0e01\u0e25\u0e32\u0e07 2-7-11)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "tir-light-center"
+  },
+  {
+   "fen": "W:W22,23,25,26,28,29,31,32:B1,2,4,5,7,8,10,11",
+   "moves": "7-11 26-22 3-7 30-26 6-10 27-23",
+   "code": "std-light-main",
+   "name": "Standard (7-11 Main Line)",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19 (\u0e2a\u0e32\u0e22\u0e2b\u0e25\u0e31\u0e01 7-11)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "std-light-main"
+  },
+  {
+   "fen": "W:W22,23,25,26,28,29,31,32:B2,3,4,5,6,7,10,11",
+   "moves": "6-10 27-23 7-11 25-22 3-7 32-27",
+   "code": "std-dark-sharp",
+   "name": "Standard (Dark 27-23 Active)",
+   "nameTh": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07\u0e2a\u0e32\u0e22\u0e23\u0e38\u0e01 27-23)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "std-dark-sharp"
+  },
+  {
+   "fen": "W:W22,23,25,27,28,29,30,31:B1,3,4,5,6,8,10,11",
+   "moves": "6-10 27-23 1-6 31-27 7-11 26-22",
+   "code": "tir-light-right",
+   "name": "Three-in-a-Row (Right 1-6-10)",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07 (\u0e2a\u0e32\u0e22\u0e02\u0e27\u0e32 1-6-10)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "tir-light-right"
+  },
+  {
+   "fen": "W:W22,23,25,27,28,29,30,32:B2,3,4,5,6,8,10,11",
+   "moves": "7-11 27-23 6-10 32-27 2-6 26-22",
+   "code": "tir-dark-right",
+   "name": "Three-in-a-Row (Dark 32-27-23)",
+   "nameTh": "\u0e2a\u0e32\u0e21\u0e15\u0e31\u0e27\u0e40\u0e23\u0e35\u0e22\u0e07 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07 32-27-23)",
+   "specificity": 3,
+   "ply": 6,
+   "line": "tir-dark-right"
+  },
+  {
+   "fen": "W:W22,23,26,27,28,29,31,32:B1,2,4,5,7,8,10,11",
+   "moves": "7-10 26-22 8-11 27-23 3-7 30-26",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 6,
+   "line": "epoom-light-left"
+  },
+  {
+   "fen": "B:W21,22,23,24,29,30,31,32:B1,3,4,5,6,8,10,11",
+   "moves": "8-12 27-23 5-9 26-22 6-10 31-27 7-11",
+   "code": "pinch-light-both",
+   "name": "Flank Pinch (Light 8-12 & 5-9)",
+   "nameTh": "\u0e2b\u0e19\u0e35\u0e1a\u0e02\u0e49\u0e32\u0e07 (\u0e1b\u0e35\u0e01\u0e04\u0e39\u0e48 8-12 & 5-9)",
+   "specificity": 3,
+   "ply": 7,
+   "line": "pinch-light-both"
+  },
+  {
+   "fen": "B:W22,23,24,25,26,29,31,32:B1,2,3,4,8,9,10,11",
+   "moves": "6-10 27-23 7-11 26-22 5-9 28-24 3-7",
+   "code": "e_poom",
+   "name": "E-Poom",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21",
+   "specificity": 1,
+   "ply": 7,
+   "line": "epoom-dark-classic"
+  },
+  {
+   "fen": "B:W22,23,24,25,27,29,30,32:B1,3,4,5,6,8,10,11",
+   "moves": "6-10 26-22 7-11 27-23 5-9 31-27 2-6",
+   "code": "epoom-light-classic",
+   "name": "E-Poom (Light Main Wedge)",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21 (\u0e23\u0e39\u0e1b\u0e2b\u0e25\u0e31\u0e01\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e01\u0e48\u0e2d\u0e19)",
+   "specificity": 3,
+   "ply": 7,
+   "line": "epoom-light-classic"
+  },
+  {
+   "fen": "B:W22,23,24,26,28,29,31,32:B1,2,4,5,7,8,10,11",
+   "moves": "7-10 26-22 8-11 27-23 3-7 30-26 6-9",
+   "code": "epoom-light-left",
+   "name": "E-Poom (Left Support 8-11)",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21 (\u0e2a\u0e32\u0e22\u0e0b\u0e49\u0e32\u0e22 8-11)",
+   "specificity": 3,
+   "ply": 7,
+   "line": "epoom-light-left"
+  },
+  {
+   "fen": "W:W22,23,24,25,26,29,31,32:B1,3,4,6,8,9,10,11",
+   "moves": "6-10 27-23 7-11 26-22 5-9 28-24 3-7 31-27",
+   "code": "epoom-dark-classic",
+   "name": "E-Poom (Dark Classic Defense)",
+   "nameTh": "\u0e2d\u0e35\u0e1b\u0e38\u0e49\u0e21 (\u0e1d\u0e48\u0e32\u0e22\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e25\u0e31\u0e07\u0e2a\u0e32\u0e22\u0e15\u0e23\u0e07)",
+   "specificity": 3,
+   "ply": 8,
+   "line": "epoom-dark-classic"
+  }
+ ]
+}

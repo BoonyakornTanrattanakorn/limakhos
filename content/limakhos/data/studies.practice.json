@@ -1,0 +1,321 @@
+{
+ "variant": "thai",
+ "studies": [
+  {
+   "key": "practice-2kings",
+   "id": "lYt8wefJ",
+   "name": "2 Kings vs. 1 King",
+   "nameTh": "2 \u0e2e\u0e2d\u0e2a \u0e44\u0e25\u0e48 1 \u0e2e\u0e2d\u0e2a",
+   "description": "Coordinate two flying Kings to trap or capture a lone King before the 16-move draw limit.\n\n\u0e1d\u0e36\u0e01\u0e1b\u0e23\u0e30\u0e2a\u0e32\u0e19\u0e2e\u0e2d\u0e2a 2 \u0e15\u0e31\u0e27\u0e15\u0e49\u0e2d\u0e19\u0e2e\u0e2d\u0e2a\u0e40\u0e14\u0e35\u0e48\u0e22\u0e27\u0e40\u0e02\u0e49\u0e32\u0e21\u0e38\u0e21\u0e2b\u0e23\u0e37\u0e2d\u0e02\u0e2d\u0e1a\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19\u0e43\u0e2b\u0e49\u0e44\u0e14\u0e49\u0e20\u0e32\u0e22\u0e43\u0e19\u0e01\u0e0e 16 \u0e15\u0e32\u0e40\u0e14\u0e34\u0e19 (32 Ply)",
+   "practiceDesc": "Coordinate two flying Kings to trap or capture a lone King before the 16-move draw limit.",
+   "chapters": [
+    {
+     "key": "practice-2kings-2k-diag",
+     "id": "rGzH52bs",
+     "order": 1,
+     "name": "Drill 1: Main Diagonal Cut-Off",
+     "orientation": "white",
+     "rootFen": "W:WK22,K25:BK11:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "0Zuu",
+       "text": "Win before the 16-move clock expires by cutting off escape diagonals.\n\n\u0e0a\u0e19\u0e30\u0e20\u0e32\u0e22\u0e43\u0e19 16 \u0e15\u0e32\u0e40\u0e14\u0e34\u0e19 (\u0e43\u0e0a\u0e49 2 \u0e2e\u0e2d\u0e2a\u0e15\u0e31\u0e14\u0e17\u0e32\u0e07\u0e2b\u0e19\u0e35\u0e08\u0e32\u0e01\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e41\u0e22\u0e07\u0e2b\u0e25\u0e31\u0e01)",
+       "by": "l"
+      }
+     ],
+     "description": "Win before the 16-move clock expires by cutting off escape diagonals. / \u0e0a\u0e19\u0e30\u0e20\u0e32\u0e22\u0e43\u0e19 16 \u0e15\u0e32\u0e40\u0e14\u0e34\u0e19 (\u0e43\u0e0a\u0e49 2 \u0e2e\u0e2d\u0e2a\u0e15\u0e31\u0e14\u0e17\u0e32\u0e07\u0e2b\u0e19\u0e35\u0e08\u0e32\u0e01\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e41\u0e22\u0e07\u0e2b\u0e25\u0e31\u0e01)",
+     "tags": [
+      "Termination:Win in 16"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK8,K11:BK22"
+    },
+    {
+     "key": "practice-2kings-2k-corner",
+     "id": "YosiGbve",
+     "order": 2,
+     "name": "Drill 2: Cross-Board Corner Chase",
+     "orientation": "white",
+     "rootFen": "W:WK31,K32:BK1:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "pSWE",
+       "text": "Drive the cornered King on 32 into a decisive capture net.\n\n\u0e1b\u0e23\u0e30\u0e2a\u0e32\u0e19\u0e2e\u0e2d\u0e2a 1 \u0e41\u0e25\u0e30 2 \u0e44\u0e25\u0e48\u0e2e\u0e2d\u0e2a 32 \u0e40\u0e02\u0e49\u0e32\u0e21\u0e38\u0e21\u0e2d\u0e31\u0e1a\u0e2b\u0e23\u0e37\u0e2d\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e01\u0e34\u0e19",
+       "by": "l"
+      }
+     ],
+     "description": "Drive the cornered King on 32 into a decisive capture net. / \u0e1b\u0e23\u0e30\u0e2a\u0e32\u0e19\u0e2e\u0e2d\u0e2a 1 \u0e41\u0e25\u0e30 2 \u0e44\u0e25\u0e48\u0e2e\u0e2d\u0e2a 32 \u0e40\u0e02\u0e49\u0e32\u0e21\u0e38\u0e21\u0e2d\u0e31\u0e1a\u0e2b\u0e23\u0e37\u0e2d\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e01\u0e34\u0e19",
+     "tags": [
+      "Termination:Win in 16"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK1,K2:BK32"
+    },
+    {
+     "key": "practice-2kings-2k-edge",
+     "id": "VaT5LMKi",
+     "order": 3,
+     "name": "Drill 3: Edge Containment",
+     "orientation": "white",
+     "rootFen": "W:WK18,K29:BK9:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "3tXK",
+       "text": "Contain Dark's King near the edge and force a winning tactic.\n\n\u0e08\u0e33\u0e01\u0e31\u0e14\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e2e\u0e2d\u0e2a\u0e2a\u0e35\u0e40\u0e02\u0e49\u0e21\u0e1a\u0e19\u0e15\u0e32 24 \u0e41\u0e25\u0e30\u0e1b\u0e34\u0e14\u0e40\u0e01\u0e21\u0e43\u0e2b\u0e49\u0e40\u0e09\u0e35\u0e22\u0e1a\u0e04\u0e21",
+       "by": "l"
+      }
+     ],
+     "description": "Contain Dark's King near the edge and force a winning tactic. / \u0e08\u0e33\u0e01\u0e31\u0e14\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e2e\u0e2d\u0e2a\u0e2a\u0e35\u0e40\u0e02\u0e49\u0e21\u0e1a\u0e19\u0e15\u0e32 24 \u0e41\u0e25\u0e30\u0e1b\u0e34\u0e14\u0e40\u0e01\u0e21\u0e43\u0e2b\u0e49\u0e40\u0e09\u0e35\u0e22\u0e1a\u0e04\u0e21",
+     "tags": [
+      "Termination:Win in 16"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK4,K15:BK24"
+    }
+   ]
+  },
+  {
+   "key": "practice-3kings",
+   "id": "cU0c8Ib8",
+   "name": "3 Kings vs. 1 King",
+   "nameTh": "3 \u0e2e\u0e2d\u0e2a \u0e44\u0e25\u0e48 1 \u0e2e\u0e2d\u0e2a",
+   "description": "Build a three-King net to seal every diagonal and finish cleanly within 16 moves.\n\n\u0e1d\u0e36\u0e01\u0e27\u0e32\u0e07\u0e15\u0e32\u0e02\u0e48\u0e32\u0e22\u0e2e\u0e2d\u0e2a 3 \u0e15\u0e31\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1b\u0e34\u0e14\u0e17\u0e32\u0e07\u0e1a\u0e34\u0e19\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e02\u0e2d\u0e07\u0e2e\u0e2d\u0e2a\u0e40\u0e14\u0e35\u0e48\u0e22\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e23\u0e27\u0e14\u0e40\u0e23\u0e47\u0e27\u0e41\u0e25\u0e30\u0e44\u0e21\u0e48\u0e15\u0e34\u0e14\u0e40\u0e2a\u0e21\u0e2d 16 \u0e15\u0e32",
+   "practiceDesc": "Build a three-King net to seal every diagonal and finish cleanly within 16 moves.",
+   "chapters": [
+    {
+     "key": "practice-3kings-3k-net",
+     "id": "pbO1UAZ1",
+     "order": 1,
+     "name": "Drill 1: Triangular Net",
+     "orientation": "white",
+     "rootFen": "W:WK30,K31,K32:BK4:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "IM9d",
+       "text": "Advance the three Kings in formation to trap the King on 29.\n\n\u0e19\u0e33\u0e2e\u0e2d\u0e2a 3 \u0e15\u0e31\u0e27\u0e23\u0e38\u0e01\u0e04\u0e37\u0e1a\u0e04\u0e38\u0e21\u0e40\u0e2a\u0e49\u0e19 4\u201329 \u0e41\u0e25\u0e49\u0e27\u0e15\u0e49\u0e2d\u0e19\u0e01\u0e34\u0e19\u0e2e\u0e2d\u0e2a 29",
+       "by": "l"
+      }
+     ],
+     "description": "Advance the three Kings in formation to trap the King on 29. / \u0e19\u0e33\u0e2e\u0e2d\u0e2a 3 \u0e15\u0e31\u0e27\u0e23\u0e38\u0e01\u0e04\u0e37\u0e1a\u0e04\u0e38\u0e21\u0e40\u0e2a\u0e49\u0e19 4\u201329 \u0e41\u0e25\u0e49\u0e27\u0e15\u0e49\u0e2d\u0e19\u0e01\u0e34\u0e19\u0e2e\u0e2d\u0e2a 29",
+     "tags": [
+      "Termination:Win in 16"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK1,K2,K3:BK29"
+    },
+    {
+     "key": "practice-3kings-3k-flank",
+     "id": "kXqntKk4",
+     "order": 2,
+     "name": "Drill 2: Flank Encirclement",
+     "orientation": "white",
+     "rootFen": "W:WK13,K21,K29:BK8:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "HYWr",
+       "text": "Sweep inward from the left flank to trap the King on 25.\n\n\u0e1a\u0e35\u0e1a\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e08\u0e32\u0e01\u0e14\u0e49\u0e32\u0e19\u0e0b\u0e49\u0e32\u0e22\u0e41\u0e25\u0e30\u0e0a\u0e19\u0e30\u0e2e\u0e2d\u0e2a\u0e1a\u0e19\u0e15\u0e32 25",
+       "by": "l"
+      }
+     ],
+     "description": "Sweep inward from the left flank to trap the King on 25. / \u0e1a\u0e35\u0e1a\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e08\u0e32\u0e01\u0e14\u0e49\u0e32\u0e19\u0e0b\u0e49\u0e32\u0e22\u0e41\u0e25\u0e30\u0e0a\u0e19\u0e30\u0e2e\u0e2d\u0e2a\u0e1a\u0e19\u0e15\u0e32 25",
+     "tags": [
+      "Termination:Win in 16"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK4,K12,K20:BK25"
+    },
+    {
+     "key": "practice-3kings-3k-center",
+     "id": "WukOADev",
+     "order": 3,
+     "name": "Drill 3: Central King Capture",
+     "orientation": "white",
+     "rootFen": "W:WK26,K27,K28:BK15:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "9QiB",
+       "text": "Surround the central King on 18 and force capture or stalemate.\n\n\u0e1b\u0e34\u0e14\u0e2a\u0e35\u0e48\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e23\u0e2d\u0e1a\u0e15\u0e32 18 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e01\u0e34\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e2d\u0e31\u0e1a\u0e15\u0e32\u0e40\u0e14\u0e34\u0e19",
+       "by": "l"
+      }
+     ],
+     "description": "Surround the central King on 18 and force capture or stalemate. / \u0e1b\u0e34\u0e14\u0e2a\u0e35\u0e48\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e23\u0e2d\u0e1a\u0e15\u0e32 18 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e01\u0e34\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e2d\u0e31\u0e1a\u0e15\u0e32\u0e40\u0e14\u0e34\u0e19",
+     "tags": [
+      "Termination:Win in 16"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK5,K6,K7:BK18"
+    }
+   ]
+  },
+  {
+   "key": "practice-breakthrough",
+   "id": "iEB9Mic8",
+   "name": "Sacrificial Breakthroughs",
+   "nameTh": "\u0e15\u0e48\u0e2d\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a (Sacrificial Breakthroughs)",
+   "description": "Sacrifice a man to shatter defensive pawn walls and break through to promotion.\n\n\u0e1d\u0e36\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e2a\u0e25\u0e30\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e08\u0e32\u0e30\u0e41\u0e19\u0e27\u0e23\u0e31\u0e1a\u0e02\u0e2d\u0e07\u0e04\u0e39\u0e48\u0e41\u0e02\u0e48\u0e07\u0e41\u0e25\u0e30\u0e1d\u0e48\u0e32\u0e40\u0e02\u0e49\u0e32\u0e44\u0e1b\u0e02\u0e36\u0e49\u0e19\u0e2e\u0e2d\u0e2a\u0e43\u0e19\u0e41\u0e14\u0e19\u0e2b\u0e25\u0e31\u0e07",
+   "practiceDesc": "Sacrifice a man to shatter defensive pawn walls and break through to promotion.",
+   "chapters": [
+    {
+     "key": "practice-breakthrough-brk-1",
+     "id": "QrG4pTOP",
+     "order": 1,
+     "name": "Drill 1: 17-22 Breakthrough to 29",
+     "orientation": "white",
+     "rootFen": "W:W15,16,20:B7,8:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "ZuAX",
+       "text": "Play 17-22 to force a promotion sweep to square 29 and convert the win.\n\n\u0e15\u0e48\u0e2d\u0e40\u0e1a\u0e35\u0e49\u0e22 17-22 \u0e41\u0e25\u0e49\u0e27\u0e01\u0e27\u0e32\u0e14\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a\u0e15\u0e32 29 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e0a\u0e19\u0e30\u0e40\u0e01\u0e21",
+       "by": "l"
+      }
+     ],
+     "description": "Play 17-22 to force a promotion sweep to square 29 and convert the win. / \u0e15\u0e48\u0e2d\u0e40\u0e1a\u0e35\u0e49\u0e22 17-22 \u0e41\u0e25\u0e49\u0e27\u0e01\u0e27\u0e32\u0e14\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a\u0e15\u0e32 29 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e0a\u0e19\u0e30\u0e40\u0e01\u0e21",
+     "tags": [
+      "Termination:Win"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:W13,17,18:B25,26"
+    },
+    {
+     "key": "practice-breakthrough-brk-2",
+     "id": "Ger6tY7z",
+     "order": 2,
+     "name": "Drill 2: 10-15 Triple Sweep to 31",
+     "orientation": "white",
+     "rootFen": "W:W22,23,27:B7,14,15:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "4pwV",
+       "text": "Set up the decoy sacrifice and sweep all three defenders.\n\n\u0e2b\u0e32\u0e08\u0e31\u0e07\u0e2b\u0e27\u0e30\u0e15\u0e48\u0e2d\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e25\u0e48\u0e2d\u0e01\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27\u0e01\u0e27\u0e32\u0e14\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a\u0e15\u0e32 31",
+       "by": "l"
+      }
+     ],
+     "description": "Set up the decoy sacrifice and sweep all three defenders. / \u0e2b\u0e32\u0e08\u0e31\u0e07\u0e2b\u0e27\u0e30\u0e15\u0e48\u0e2d\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e25\u0e48\u0e2d\u0e01\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27\u0e01\u0e27\u0e32\u0e14\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a\u0e15\u0e32 31",
+     "tags": [
+      "Termination:Win"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:W6,10,11:B18,19,26"
+    },
+    {
+     "key": "practice-breakthrough-brk-3",
+     "id": "PlJDosaq",
+     "order": 3,
+     "name": "Drill 3: 3-vs-2 Promotion Race",
+     "orientation": "white",
+     "rootFen": "W:W14,18,19:B7,11:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "BqE1",
+       "text": "Break through the two-man blockade to crown a King and win.\n\n\u0e43\u0e0a\u0e49\u0e04\u0e27\u0e32\u0e21\u0e44\u0e14\u0e49\u0e40\u0e1b\u0e23\u0e35\u0e22\u0e1a\u0e15\u0e31\u0e27\u0e2b\u0e21\u0e32\u0e01\u0e1d\u0e48\u0e32\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a\u0e41\u0e25\u0e30\u0e1b\u0e23\u0e32\u0e1a\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e1d\u0e48\u0e32\u0e22\u0e2a\u0e35\u0e40\u0e02\u0e49\u0e21",
+       "by": "l"
+      }
+     ],
+     "description": "Break through the two-man blockade to crown a King and win. / \u0e43\u0e0a\u0e49\u0e04\u0e27\u0e32\u0e21\u0e44\u0e14\u0e49\u0e40\u0e1b\u0e23\u0e35\u0e22\u0e1a\u0e15\u0e31\u0e27\u0e2b\u0e21\u0e32\u0e01\u0e1d\u0e48\u0e32\u0e40\u0e02\u0e49\u0e32\u0e2e\u0e2d\u0e2a\u0e41\u0e25\u0e30\u0e1b\u0e23\u0e32\u0e1a\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e1d\u0e48\u0e32\u0e22\u0e2a\u0e35\u0e40\u0e02\u0e49\u0e21",
+     "tags": [
+      "Termination:Win"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:W14,15,19:B22,26"
+    }
+   ]
+  },
+  {
+   "key": "practice-diagonal",
+   "id": "KdoIjAVQ",
+   "name": "Main Diagonal Control (4\u201329)",
+   "nameTh": "\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e41\u0e22\u0e07\u0e2b\u0e25\u0e31\u0e01 4\u201329",
+   "description": "Master seizing, contesting, and converting control of the 4\u201329 main diagonal.\n\n\u0e1d\u0e36\u0e01\u0e22\u0e36\u0e14\u0e04\u0e23\u0e2d\u0e07\u0e41\u0e25\u0e30\u0e43\u0e0a\u0e49\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e0a\u0e19\u0e4c\u0e08\u0e32\u0e01\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e41\u0e22\u0e07\u0e2b\u0e25\u0e31\u0e01 4\u20138\u201311\u201315\u201318\u201322\u201325\u201329 \u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e17\u0e49\u0e32\u0e22\u0e01\u0e23\u0e30\u0e14\u0e32\u0e19",
+   "practiceDesc": "Master seizing, contesting, and converting control of the 4\u201329 main diagonal.",
+   "chapters": [
+    {
+     "key": "practice-diagonal-diag-1",
+     "id": "KtcF7aQg",
+     "order": 1,
+     "name": "Drill 1: Seize the 4\u201329 Spine",
+     "orientation": "white",
+     "rootFen": "W:W23,K32:BK11,12:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "QuH8",
+       "text": "Claim the 4\u201329 main diagonal to restrict Dark's King and push your Man.\n\n\u0e40\u0e02\u0e49\u0e32\u0e22\u0e36\u0e14\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e41\u0e22\u0e07\u0e2b\u0e25\u0e31\u0e01 4\u201329 \u0e41\u0e25\u0e30\u0e41\u0e1b\u0e23\u0e23\u0e39\u0e1b\u0e40\u0e1b\u0e47\u0e19\u0e0a\u0e31\u0e22\u0e0a\u0e19\u0e30",
+       "by": "l"
+      }
+     ],
+     "description": "Claim the 4\u201329 main diagonal to restrict Dark's King and push your Man. / \u0e40\u0e02\u0e49\u0e32\u0e22\u0e36\u0e14\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e41\u0e22\u0e07\u0e2b\u0e25\u0e31\u0e01 4\u201329 \u0e41\u0e25\u0e30\u0e41\u0e1b\u0e23\u0e23\u0e39\u0e1b\u0e40\u0e1b\u0e47\u0e19\u0e0a\u0e31\u0e22\u0e0a\u0e19\u0e30",
+     "tags": [
+      "Termination:Win"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:W10,K1:BK22,21"
+    },
+    {
+     "key": "practice-diagonal-diag-2",
+     "id": "pvA4tQWn",
+     "order": 2,
+     "name": "Drill 2: King + Man Diagonal Pin",
+     "orientation": "white",
+     "rootFen": "W:W14,K29:B5,K8:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "moVE",
+       "text": "Use the main diagonal to escort your advancing Man to promotion.\n\n\u0e43\u0e0a\u0e49\u0e2e\u0e2d\u0e2a\u0e1a\u0e19\u0e40\u0e2a\u0e49\u0e19 4\u201329 \u0e04\u0e38\u0e49\u0e21\u0e01\u0e31\u0e19\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e02\u0e36\u0e49\u0e19\u0e2e\u0e2d\u0e2a",
+       "by": "l"
+      }
+     ],
+     "description": "Use the main diagonal to escort your advancing Man to promotion. / \u0e43\u0e0a\u0e49\u0e2e\u0e2d\u0e2a\u0e1a\u0e19\u0e40\u0e2a\u0e49\u0e19 4\u201329 \u0e04\u0e38\u0e49\u0e21\u0e01\u0e31\u0e19\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e02\u0e36\u0e49\u0e19\u0e2e\u0e2d\u0e2a",
+     "tags": [
+      "Termination:Win"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:W19,K4:BK25,28"
+    },
+    {
+     "key": "practice-diagonal-diag-3",
+     "id": "LzHn9FMG",
+     "order": 3,
+     "name": "Drill 3: Corner & Diagonal Squeeze",
+     "orientation": "white",
+     "rootFen": "W:W19,K32:BK4,12:H0:F1",
+     "rootPly": 0,
+     "comments": [
+      {
+       "id": "VfDJ",
+       "text": "Anchor on 11\u201315 to dominate the board and win the endgame.\n\n\u0e1b\u0e23\u0e30\u0e2a\u0e32\u0e19\u0e2e\u0e2d\u0e2a\u0e04\u0e38\u0e21\u0e15\u0e32 11\u201315 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e25\u0e47\u0e2d\u0e01\u0e2e\u0e2d\u0e2a\u0e2a\u0e35\u0e40\u0e02\u0e49\u0e21",
+       "by": "l"
+      }
+     ],
+     "description": "Anchor on 11\u201315 to dominate the board and win the endgame. / \u0e1b\u0e23\u0e30\u0e2a\u0e32\u0e19\u0e2e\u0e2d\u0e2a\u0e04\u0e38\u0e21\u0e15\u0e32 11\u201315 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e25\u0e47\u0e2d\u0e01\u0e2e\u0e2d\u0e2a\u0e2a\u0e35\u0e40\u0e02\u0e49\u0e21",
+     "tags": [
+      "Termination:Win"
+     ],
+     "practice": true,
+     "children": [],
+     "tcaFen": "W:WK1,14:BK29,21"
+    }
+   ]
+  }
+ ]
+}
