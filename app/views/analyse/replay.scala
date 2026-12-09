@@ -69,7 +69,8 @@ object replay {
             "chat" -> chatJson,
             "explorer" -> Json.obj(
               "endpoint" -> explorerEndpoint,
-              "tablebaseEndpoint" -> tablebaseEndpoint
+              "tablebaseEndpoint" -> tablebaseEndpoint,
+              "thaiTablebaseEndpoint" -> thaiTablebaseEndpoint
             ),
             "hunter" -> isGranted(_.Hunter)
           ))

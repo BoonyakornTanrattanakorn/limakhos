@@ -28,7 +28,8 @@ object userAnalysis {
           "i18n" -> userAnalysisI18n(withForecast = withForecast),
           "explorer" -> Json.obj(
             "endpoint" -> explorerEndpoint,
-            "tablebaseEndpoint" -> tablebaseEndpoint
+            "tablebaseEndpoint" -> tablebaseEndpoint,
+            "thaiTablebaseEndpoint" -> thaiTablebaseEndpoint
           )
         ))
       }""")

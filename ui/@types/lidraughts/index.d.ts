@@ -242,6 +242,7 @@ declare namespace Tree {
   export interface TablebaseHit {
     winner: Color | undefined;
     best?: Uci;
+    san?: string; // best move as displayed (Thai: TCA notation)
   }
 
   export interface Node {

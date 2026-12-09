@@ -6,13 +6,16 @@ import { winnerOf, colorOf } from './explorerUtil';
 import * as gameUtil from 'game';
 import { pieceCount } from '../util'
 import AnalyseCtrl from '../ctrl';
-import { Hovering, ExplorerCtrl, ExplorerData, OpeningData, TablebaseData, SimpleTablebaseHit } from './interfaces';
+import { Hovering, ExplorerCtrl, ExplorerData, OpeningData, TablebaseData, TablebaseMoveStats, SimpleTablebaseHit } from './interfaces';
+import { thaiTablebaseClient, thaiTablebaseSupported, ThaiTbData } from 'ceval';
 
 export function tablebaseGuaranteed(variant: VariantKey, fen: Fen) {
   switch (variant) {
     case 'standard':
     case 'fromPosition':
       return pieceCount(fen) <= 0;
+    case 'thai':
+      return thaiTablebaseSupported(fen);
     default:
       return false;
   }
@@ -23,9 +26,47 @@ function tablebaseRelevant(variant: VariantKey, fen: Fen) {
     case 'standard':
     case 'fromPosition':
       return pieceCount(fen) <= 0;
+    case 'thai':
+      return thaiTablebaseSupported(fen);
     default:
       return false;
   }
+}
+
+function toJQueryPromise<T>(p: Promise<T>): JQueryPromise<T> {
+  const d = $.Deferred<T>();
+  p.then(v => d.resolve(v), e => d.reject(e));
+  return d.promise();
+}
+
+function thaiToTablebaseData(r: ThaiTbData): TablebaseData {
+  return {
+    fen: r.fen,
+    tablebase: true,
+    thai: true,
+    unavailable: !r.available,
+    wdl: r.wdl,
+    dtz: r.dtz,
+    dtm: null,
+    checkmate: false,
+    stalemate: false,
+    variant_win: false,
+    variant_loss: false,
+    insufficient_material: false,
+    moves: r.moves.map(m => ({
+      uci: m.uci,
+      san: m.san,
+      wdl: m.wdl,
+      dtz: m.dtz,
+      dtm: null,
+      checkmate: false,
+      stalemate: false,
+      variant_win: false,
+      variant_loss: false,
+      insufficient_material: false,
+      zeroing: false
+    } as TablebaseMoveStats))
+  };
 }
 
 export default function(root: AnalyseCtrl, opts, allow: boolean): ExplorerCtrl {
@@ -48,13 +89,22 @@ export default function(root: AnalyseCtrl, opts, allow: boolean): ExplorerCtrl {
   const data = root.data,
   withGames = root.synthetic || gameUtil.replayable(data) || !!data.opponent.ai,
   effectiveVariant = data.game.variant.key === 'fromPosition' ? 'standard' : data.game.variant.key,
-  config = configCtrl(data.game, onConfigClose, root.trans, root.redraw);
+  config = configCtrl(data.game, onConfigClose, root.trans, root.redraw),
+  isThai = effectiveVariant === 'thai',
+  // Thai has no opening explorer; the panel is the Makhos tablebase (browser -> makhos-tb-server, CORS).
+  thaiTb = isThai ? thaiTablebaseClient({
+    endpoint: opts.thaiTablebaseEndpoint || '',
+    workerUrl: window.lidraughts.assetUrl('vendor/makhos/makhos-worker.js', { sameDomain: true }),
+    wasmUrl: window.lidraughts.assetUrl('vendor/makhos/makhos_wasm.wasm', { sameDomain: true })
+  }) : undefined;
 
   const fetch = window.lidraughts.debounce(function() {
     const fen = root.node.fen;
-    const request: JQueryPromise<ExplorerData> = (withGames && tablebaseRelevant(effectiveVariant, fen)) ?
-      xhr.tablebase(opts.tablebaseEndpoint, effectiveVariant, fen) :
-      xhr.opening(opts.endpoint, effectiveVariant, fen, config.data, withGames);
+    const request: JQueryPromise<ExplorerData> = thaiTb ?
+      toJQueryPromise(thaiTb.fetch(fen).then(thaiToTablebaseData)) :
+      (withGames && tablebaseRelevant(effectiveVariant, fen)) ?
+        xhr.tablebase(opts.tablebaseEndpoint, effectiveVariant, fen) :
+        xhr.opening(opts.endpoint, effectiveVariant, fen, config.data, withGames);
 
     request.then((res: ExplorerData) => {
       cache[fen] = res;
@@ -78,7 +128,7 @@ export default function(root: AnalyseCtrl, opts, allow: boolean): ExplorerCtrl {
     if (!enabled()) return;
     gameMenu(null);
     const node = root.node;
-    if (node.ply > 50 && !tablebaseRelevant(effectiveVariant, node.fen)) {
+    if (!isThai && node.ply > 50 && !tablebaseRelevant(effectiveVariant, node.fen)) {
       cache[node.fen] = empty;
     }
     const cached = cache[root.node.fen];
@@ -139,6 +189,16 @@ export default function(root: AnalyseCtrl, opts, allow: boolean): ExplorerCtrl {
       }
     })(),
     fetchTablebaseHit(fen: Fen): JQueryPromise<SimpleTablebaseHit> {
+      if (thaiTb) return toJQueryPromise(thaiTb.fetch(fen).then(r => {
+        if (!r.available) throw 'unknown tablebase position';
+        const mover = colorOf(fen), best = r.moves[0];
+        return {
+          fen: fen,
+          best: best && best.uci,
+          san: best && best.san,
+          winner: r.wdl === 2 ? mover : (r.wdl === -2 ? opposite(mover) : undefined)
+        } as SimpleTablebaseHit;
+      }));
       return xhr.tablebase(opts.tablebaseEndpoint, effectiveVariant, fen).then((res: TablebaseData) => {
         const move = res.moves[0];
         if (move && move.dtz == null) throw 'unknown tablebase position';

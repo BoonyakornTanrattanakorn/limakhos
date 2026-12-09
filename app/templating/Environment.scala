@@ -40,6 +40,8 @@ object Environment
 
   def tablebaseEndpoint = apiEnv.TablebaseEndpoint
 
+  def thaiTablebaseEndpoint = apiEnv.ThaiTablebaseEndpoint
+
   def contactEmail = apiEnv.Net.Email
 
   def contactEmailLink = a(href := s"mailto:$contactEmail")(contactEmail)

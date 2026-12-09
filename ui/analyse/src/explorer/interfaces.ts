@@ -73,6 +73,9 @@ export interface TablebaseData extends ExplorerData {
   variant_win: boolean;
   variant_loss: boolean;
   insufficient_material: boolean;
+  // Thai (Makhos) tablebase: served by makhos-tb-server, moves in TCA notation
+  thai?: true;
+  unavailable?: boolean; // position outside the tablebase (too many pieces) or capture in progress
 }
 
 export interface MoveStats {
@@ -108,6 +111,7 @@ export function isTablebase(m: ExplorerData): m is TablebaseData {
 export interface SimpleTablebaseHit {
   fen: Fen;
   best?: Uci; // no move if checkmate/stalemate
+  san?: string; // best move as displayed (Thai: TCA notation)
   winner: Color | undefined;
 }
 

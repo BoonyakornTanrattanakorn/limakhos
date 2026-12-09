@@ -2,9 +2,9 @@ import { h } from 'snabbdom'
 import { VNode } from 'snabbdom/vnode'
 import { view as renderConfig } from './explorerConfig';
 import { bind, dataIcon } from '../util';
-import { winnerOf } from './explorerUtil';
+import { winnerOf, colorOf } from './explorerUtil';
 import AnalyseCtrl from '../ctrl';
-import { isOpening, isTablebase, TablebaseMoveStats, OpeningMoveStats, OpeningGame } from './interfaces';
+import { isOpening, isTablebase, TablebaseData, TablebaseMoveStats, OpeningMoveStats, OpeningGame } from './interfaces';
 
 function resultBar(move: OpeningMoveStats): VNode {
   const sum = move.white + move.draws + move.black;
@@ -185,6 +185,13 @@ function showDtm(ctrl: AnalyseCtrl, fen: Fen, move: TablebaseMoveStats) {
 
 function showDtz(ctrl: AnalyseCtrl, fen: Fen, move: TablebaseMoveStats): VNode | null {
   const trans = ctrl.trans.noarg;
+  if (isThai(ctrl)) {
+    if (move.dtz === null) return null;
+    if (move.dtz === 0) return h('result.draws', trans('draw'));
+    return h('result.' + winnerOf(fen, move), {
+      attrs: { title: 'Distance to zeroing: plies until the next capture or man move' }
+    }, 'DTZ ' + Math.abs(move.dtz));
+  }
   if (move.checkmate) return h('result.' + winnerOf(fen, move), '');
   else if (move.stalemate) return h('result.draws', trans('stalemate'));
   else if (move.variant_win) return h('result.' + winnerOf(fen, move), trans('variantLoss'));
@@ -222,6 +229,30 @@ function showEmpty(ctrl: AnalyseCtrl): VNode {
   ]);
 }
 
+function isThai(ctrl: AnalyseCtrl): boolean {
+  return ctrl.data.game.variant.key === 'thai';
+}
+
+function showThaiSummary(ctrl: AnalyseCtrl, data: TablebaseData): VNode {
+  const stm = colorOf(data.fen),
+  plies = data.dtz ? ' (DTZ ' + data.dtz + ')' : '';
+  let result: VNode;
+  if (data.wdl === 2) result = h('result.' + stm, (stm === 'white' ? 'White' : 'Black') + ' wins' + plies);
+  else if (data.wdl === -2) result = h('result.' + (stm === 'white' ? 'black' : 'white'), (stm === 'white' ? 'Black' : 'White') + ' wins' + plies);
+  else result = h('result.draws', ctrl.trans.noarg('draw'));
+  return h('div.title', [showTitle(ctrl, ctrl.data.game.variant), ' ', result]);
+}
+
+function showThaiUnavailable(ctrl: AnalyseCtrl): VNode {
+  return h('div.data.empty', [
+    h('div.title', showTitle(ctrl, ctrl.data.game.variant)),
+    h('div.message', [
+      h('p.explanation', 'No tablebase result for this position. Makhos tablebases cover positions with up to 3 pieces, or 4 kings, with no capture in progress.'),
+      closeButton(ctrl)
+    ])
+  ]);
+}
+
 function showGameEnd(ctrl: AnalyseCtrl, title: string): VNode {
   return h('div.data.empty', [
     h('div.title', ctrl.trans.noarg('gameOver')),
@@ -244,7 +275,9 @@ function show(ctrl: AnalyseCtrl) {
     else lastShow = showEmpty(ctrl);
   } else if (data && isTablebase(data)) {
     const moves = data.moves;
-    if (moves.length) lastShow = h('div.data', ([
+    if (data.thai && data.unavailable) lastShow = showThaiUnavailable(ctrl);
+    else if (data.thai && !moves.length) lastShow = showGameEnd(ctrl, data.wdl === -2 ? 'No legal moves' : trans('draw'));
+    else if (moves.length) lastShow = h('div.data', (data.thai ? [showThaiSummary(ctrl, data)] : [] as VNode[]).concat(([
       [trans('winning'), m => m.wdl === -2],
       [trans('unknown'), m => m.wdl === null],
       [trans('winPreventedBy50MoveRule'), m => m.wdl === -1],
@@ -253,7 +286,7 @@ function show(ctrl: AnalyseCtrl) {
       [trans('losing'), m => m.wdl === 2],
     ] as [string, (move: TablebaseMoveStats) => boolean][])
       .map(a => showTablebase(ctrl, a[0] as string, moves.filter(a[1]), data.fen))
-      .reduce(function(a, b) { return a.concat(b); }, []));
+      .reduce(function(a, b) { return a.concat(b); }, [])));
     else if (data.checkmate) lastShow = showGameEnd(ctrl, '')
       else if (data.stalemate) lastShow = showGameEnd(ctrl, trans('stalemate'))
         else if (data.variant_win || data.variant_loss) lastShow = showGameEnd(ctrl, trans('variantEnding'));
@@ -263,6 +296,7 @@ function show(ctrl: AnalyseCtrl) {
 }
 
 function showTitle(ctrl: AnalyseCtrl, variant: Variant) {
+  if (variant.key === 'thai') return 'Makhos tablebase';
   if (variant.key === 'standard' || variant.key === 'fromPosition') return ctrl.trans.noarg('openingExplorer');
   return ctrl.trans('xOpeningExplorer', variant.name);
 }
@@ -278,7 +312,7 @@ function showFailing(ctrl: AnalyseCtrl) {
     h('div.title', showTitle(ctrl, ctrl.data.game.variant)),
     h('div.failing.message', [
       h('h3', "Oops, sorry!"),
-      h('p.explanation', "The explorer is temporarily out of service. Try again soon!"),
+      h('p.explanation', isThai(ctrl) ? "The tablebase is temporarily out of service. Try again soon!" : "The explorer is temporarily out of service. Try again soon!"),
       closeButton(ctrl)
     ])
   ]);
@@ -310,7 +344,7 @@ export default function(ctrl: AnalyseCtrl): VNode | undefined {
     }
   }, [
     h('div.overlay'),
-    content, (!content || explorer.failing()) ? null : h('span.toconf', {
+    content, (!content || explorer.failing() || isThai(ctrl)) ? null : h('span.toconf', {
       attrs: dataIcon(configOpened ? 'L' : '%'),
       hook: bind('click', () => ctrl.explorer.config.toggleOpen(), ctrl.redraw)
     })

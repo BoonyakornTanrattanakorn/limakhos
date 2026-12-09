@@ -37,3 +37,6 @@ window.lidraughts.storage.make('ceval.pool.start').listen(() => {
   const toggle = document.getElementById('analyse-toggle-ceval');
   if (toggle && (toggle as HTMLInputElement).checked) toggle.click();
 });
+
+export * from './makhosTablebase';
+export { thaiTablebaseClient, ThaiTablebaseClient, ThaiTablebaseClientOpts } from './makhosTablebaseClient';
