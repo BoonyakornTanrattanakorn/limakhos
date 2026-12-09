@@ -9,6 +9,7 @@ export default function premove(pieces: cg.Pieces, boardSize: cg.BoardSize, key:
   if (piece === undefined || isNaN(field)) return new Array<cg.Key>();
 
   const frisianVariant = variant && (variant === "frisian" || variant === "frysk"),
+    thai = variant === "thai", // Thai men capture forward only
     is100 = boardSize[0] === 10,
     movesUp = is100 ? movesUp100 : movesUp64,
     movesDown = is100 ? movesDown100 : movesDown64,
@@ -33,7 +34,7 @@ export default function premove(pieces: cg.Pieces, boardSize: cg.BoardSize, key:
             dests.push(key);
 
           const pc = pieces[key];
-          if (pc === undefined || pc.color !== piece.color) {
+          if ((pc === undefined || pc.color !== piece.color) && !(thai && piece.color === "black")) {
             f = movesUp[f][i];
             if (f !== -1)
               dests.push(field2key(f));
@@ -51,7 +52,7 @@ export default function premove(pieces: cg.Pieces, boardSize: cg.BoardSize, key:
             dests.push(key);
 
           const pc = pieces[key];
-          if (pc === undefined || pc.color !== piece.color) {
+          if ((pc === undefined || pc.color !== piece.color) && !(thai && piece.color === "white")) {
             f = movesDown[f][i];
             if (f !== -1)
               dests.push(field2key(f));

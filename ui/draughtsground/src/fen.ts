@@ -1,5 +1,5 @@
 import * as cg from './types'
-import { allKeys, algebraicKeys } from './util'
+import { allKeys, algebraicKeys, tcaFields } from './util'
 
 export const initial: cg.FEN = 'W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20';
 
@@ -211,4 +211,49 @@ export function readKingMoves(fen: cg.FEN): cg.KingMoves | undefined {
     result.black.key = playerMoves[0].slice(1) as cg.Key;
 
   return result;
+}
+/**
+ * Convert the field numbers of a (numeric) FEN with the given mapping, keeping everything else (side to move,
+ * king/ghost prefixes, extra parts like H0 / F1 / +kingmoves) as is. Pieces are sorted ascending after mapping.
+ * Algebraic FENs are returned unchanged.
+ */
+function mapFenFields(fen: cg.FEN, map: (field: number) => number): string {
+  if (!fen) return fen;
+  if (fen === 'start') fen = initial;
+  return fen.split(":").map(fenPart => {
+    const first = fenPart.slice(0, 1);
+    if ((first !== 'W' && first !== 'B') || fenPart.length <= 1) return fenPart;
+    const pieces = fenPart.slice(1).split(',').filter(p => !!p).map(fenPiece => {
+      const role = /^[KGP]/.test(fenPiece) ? fenPiece.slice(0, 1) : '',
+        field = parseInt(role ? fenPiece.slice(1) : fenPiece, 10);
+      return { role, field: isNaN(field) ? undefined : field, raw: fenPiece };
+    });
+    if (pieces.some(p => p.field === undefined)) return fenPart; // not numeric: leave alone
+    return first + pieces
+      .map(p => ({ role: p.role, field: map(p.field as number) }))
+      .sort((a, b) => a.field - b.field)
+      .map(p => p.role + p.field.toString())
+      .join(',');
+  }).join(':');
+}
+
+/** FEN in server field numbers -> FEN in TCA numbers (Thai): `W:W25,..,32:B1,..,8` -> `W:W1,..,8:B25,..,32` */
+export function toTcaFen(fen: cg.FEN, fields: number = tcaFields): string {
+  return mapFenFields(fen, f => f >= 1 && f <= fields ? fields + 1 - f : f);
+}
+
+/** FEN in TCA numbers -> FEN in server field numbers. The mapping is an involution. */
+export const fromTcaFen = toTcaFen;
+
+/** FEN as shown to the user: server field numbers -> the user's coordSystem (0 = as is, 1 = algebraic, 2 = TCA numbers) */
+export function fenToCoord(fen: cg.FEN, coordSystem?: number): string {
+  if (coordSystem === 1) return toggleCoordinates(fen, true);
+  if (coordSystem === 2) return toTcaFen(fen);
+  return fen;
+}
+
+/** FEN typed by the user in their coordSystem -> FEN with server field numbers (algebraic is understood by the server as is) */
+export function fenFromCoord(fen: cg.FEN, coordSystem?: number): string {
+  if (coordSystem === 2) return fromTcaFen(fen);
+  return fen;
 }

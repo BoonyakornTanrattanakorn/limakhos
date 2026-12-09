@@ -3,6 +3,9 @@ var m = require('mithril');
 var keyboard = require('./keyboard');
 var fenRead = require('draughtsground/fen').read;
 var fenCompare = require('draughts').fenCompare;
+var coordSystemFor = require('draughts').coordSystemFor;
+var isThai = require('draughts').isThai;
+var fenFromCoord = require('draughtsground/fen').fenFromCoord;
 
 module.exports = function(cfg) {
 
@@ -27,11 +30,11 @@ module.exports = function(cfg) {
   }];
 
   this.canContinueWithVariant = function() {
-    return ['standard', 'russian', 'brazilian'].includes(this.data.variant.key);
+    return ['standard', 'russian', 'brazilian', 'thai'].includes(this.data.variant.key);
   }.bind(this);
 
   this.positionsKey = function() {
-    return (this.data.variant.key === 'russian' || this.data.variant.key === 'brazilian') ? 'draughts64' : this.data.variant.key;
+    return (this.data.variant.key === 'russian' || this.data.variant.key === 'brazilian') ? 'draughts64' : this.data.variant.key; // Thai has its own (empty for now) list
   }.bind(this);
   
   this.makePositionMap = function() {
@@ -88,7 +91,7 @@ module.exports = function(cfg) {
 
   this.loadNewFen = function(fen) {
     if (fen === 'prompt') {
-      fen = prompt('Paste FEN position').trim();
+      fen = fenFromCoord(prompt('Paste FEN position').trim(), this.coordSystem());
     } else if (fen === 'start') {
       fen = this.data.variant.initialFen;
     }
@@ -98,11 +101,11 @@ module.exports = function(cfg) {
   }.bind(this);
 
   this.isAlgebraic = function() {
-    return this.cfg.coordSystem === 1 && this.data.variant.board.key === '64';
+    return !isThai(this.data.variant.key) && this.cfg.coordSystem === 1 && this.data.variant.board.key === '64';
   }.bind(this);
 
   this.coordSystem = function() {
-    return this.isAlgebraic() ? 1 : 0;
+    return coordSystemFor(this.data.variant.key, this.data.variant.board.key, this.cfg.coordSystem);
   }.bind(this);
 
 

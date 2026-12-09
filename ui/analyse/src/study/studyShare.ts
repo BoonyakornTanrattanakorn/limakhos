@@ -4,7 +4,7 @@ import { bind, baseUrl } from '../util';
 import { prop } from 'common';
 import { renderIndexAndMove } from '../moveView';
 import { StudyData, StudyChapterMeta } from './interfaces';
-import { toggleCoordinates } from 'draughtsground/fen';
+import { fenToCoord } from 'draughtsground/fen';
 
 function fromPly(ctrl): VNode {
   const renderedMove = renderIndexAndMove({
@@ -26,7 +26,7 @@ function fromPly(ctrl): VNode {
   ]));
 }
 
-export function ctrl(data: StudyData, currentChapter: () => StudyChapterMeta, currentNode: () => Tree.Node, redraw: () => void, trans: Trans, isAlgebraic: () => boolean) {
+export function ctrl(data: StudyData, currentChapter: () => StudyChapterMeta, currentNode: () => Tree.Node, redraw: () => void, trans: Trans, coordSystem: () => number) {
   const withPly = prop(false);
   return {
     studyId: data.id,
@@ -39,7 +39,7 @@ export function ctrl(data: StudyData, currentChapter: () => StudyChapterMeta, cu
     cloneable: data.features.cloneable,
     redraw,
     trans,
-    isAlgebraic
+    coordSystem
   }
 }
 
@@ -124,7 +124,7 @@ export function view(ctrl): VNode {
         h('input.form-control.autoselect', {
           attrs: {
             readonly: true,
-            value: ctrl.isAlgebraic() ? toggleCoordinates(ctrl.currentNode().fen, true) : ctrl.currentNode().fen
+            value: fenToCoord(ctrl.currentNode().fen, ctrl.coordSystem())
           },
         })
       ])

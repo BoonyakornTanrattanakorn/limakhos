@@ -161,7 +161,7 @@ export interface Pref {
   clockTenths: 0 | 1 | 2;
   confirmResign: boolean;
   coords: 0 | 1 | 2;
-  coordSystem: 0 | 1;
+  coordSystem: 0 | 1; // user preference; Thai shows TCA numbers (see coordSystemFor in the draughts module)
   destination: boolean;
   enablePremove: boolean;
   highlight: boolean;

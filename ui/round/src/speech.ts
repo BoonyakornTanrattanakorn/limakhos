@@ -28,11 +28,11 @@ export function status(ctrl: RoundController) {
 
 
 export function userJump(ctrl: RoundController, ply: Ply) {
-  withSpeech(s => s.step(ctrl.stepAt(ply), true, undefined, ctrl.isAlgebraic(ctrl.data)));
+  withSpeech(s => s.step(ctrl.stepAt(ply), true, undefined, ctrl.coordSystem()));
 }
 
-export function step(step: { san?: San }, algebraic: boolean) {
-  withSpeech(s => s.step(step, false, undefined, algebraic));
+export function step(step: { san?: San }, coordSystem: number) {
+  withSpeech(s => s.step(step, false, undefined, coordSystem));
 }
 
 function withSpeech(f: (speech: LidraughtsSpeech) => void) {

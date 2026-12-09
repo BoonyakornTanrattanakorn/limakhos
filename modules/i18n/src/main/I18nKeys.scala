@@ -917,6 +917,9 @@ val `nbSeconds` = new Translated("nbSeconds", Site)
 val `nbMinutes` = new Translated("nbMinutes", Site)
 val `nbTurns` = new Translated("nbTurns", Site)
 val `andSaveNbPremoveLines` = new Translated("andSaveNbPremoveLines", Site)
+val `variantTitleThai` = new Translated("variantTitleThai", Site)
+val `thaiDrawRepetition` = new Translated("thaiDrawRepetition", Site)
+val `thaiDraw16Moves` = new Translated("thaiDraw16Moves", Site)
 
 object arena {
 val `arenaTournaments` = new Translated("arenaTournaments", Arena)

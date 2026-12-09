@@ -55,7 +55,8 @@ export function drawable(data: GameData): boolean {
   return playable(data) &&
     data.game.turns >= 2 &&
     !data.player.offeringDraw &&
-    !hasAi(data) && (
+    !hasAi(data) &&
+    data.game.variant.key !== 'thai' && ( // Thai (TCA Art. 15): no draw offers; draws are automatic
       data.drawLimit === undefined ||
       (data.drawLimit > 0 && data.game.turns >= data.drawLimit * 2)
     );

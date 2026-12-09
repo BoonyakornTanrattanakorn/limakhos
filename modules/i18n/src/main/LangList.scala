@@ -36,6 +36,7 @@ object LangList {
     Lang("pt", "BR") -> "Português (BR)",
     Lang("ro", "RO") -> "Română",
     Lang("ru", "RU") -> "русский язык",
+    Lang("th", "TH") -> "ไทย",
     Lang("tr", "TR") -> "Türkçe",
     Lang("uk", "UA") -> "українська",
     Lang("vi", "VN") -> "Tiếng Việt",

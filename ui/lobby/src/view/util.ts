@@ -32,6 +32,7 @@ export const perfIcons = {
   'Blitz':')',
   'Breakthrough':'',
   'Russian':'',
+  'Thai':'',
   'Brazilian':'(',
   'UltraBullet':'{',
   'Bullet':'T',

@@ -11,6 +11,7 @@ export const perf = {
     antidraughts: "@",
     breakthrough: "",
     russian: "",
+    thai: "",
     brazilian: "("
   }
 };

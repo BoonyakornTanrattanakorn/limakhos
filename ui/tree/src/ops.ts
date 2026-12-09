@@ -1,5 +1,5 @@
 import { countGhosts } from 'draughtsground/fen'
-import { fenCompare, san2alg } from 'draughts'
+import { fenCompare, san2coord } from 'draughts'
 
 export function withMainlineChild<T>(node: Tree.Node, f: (node: Tree.Node) => T): T | undefined {
   const next = node.children[0];
@@ -114,7 +114,7 @@ export function copyNode(node: Tree.Node, copyChildren: boolean = false, coordSy
     shapes: node.shapes,
     comp: node.comp,
     san: node.san,
-    alg: coordSystem === 1 ? san2alg(node.san) : undefined,
+    alg: coordSystem ? san2coord(node.san, coordSystem) : undefined,
     threefold: node.threefold,
     draw: node.draw,
     fail: node.fail,
@@ -178,7 +178,7 @@ export function mergeNodes(curNode: Tree.Node, newNode: Tree.Node, mergeChildren
       curNode.san = curNode.san.slice(0, curX) + newNode.san.slice(newX);
   }
   if (coordSystem) {
-    curNode.alg = san2alg(curNode.san);
+    curNode.alg = san2coord(curNode.san, coordSystem);
   }
 
   if (curNode.uci && newNode.uci) {
@@ -231,7 +231,7 @@ function updateChildren(node: Tree.Node, coordSystem?: number) {
       child.displayPly = child.ply + 1;
     }
     if (coordSystem) {
-      child.alg = san2alg(child.san);
+      child.alg = san2coord(child.san, coordSystem);
     }
     if (child.children) {
       updateChildren(child, coordSystem);

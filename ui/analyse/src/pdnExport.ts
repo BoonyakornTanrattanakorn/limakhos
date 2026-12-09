@@ -3,8 +3,8 @@ import { h } from 'snabbdom'
 import { initialFen } from 'draughts';
 import { MaybeVNodes } from './interfaces';
 import { ops as treeOps } from 'tree';
-import { toggleCoordinates } from 'draughtsground/fen';
-import { san2alg } from 'draughts';
+import { fenToCoord } from 'draughtsground/fen';
+import { san2coord } from 'draughts';
 
 interface PdnNode {
   ply: Ply;
@@ -18,7 +18,7 @@ type Move = {
   black: San | null;
 }
 
-function renderNodesTxt(nodes: PdnNode[], algebraic: boolean): string {
+function renderNodesTxt(nodes: PdnNode[], coordSystem: number): string {
   if (!nodes[0]) return '';
   if (!nodes[0].san) nodes = nodes.slice(1);
   if (!nodes[0]) return '';
@@ -26,23 +26,23 @@ function renderNodesTxt(nodes: PdnNode[], algebraic: boolean): string {
   nodes.forEach(function (node, i) {
     if (node.ply === 0) return;
     if (node.ply % 2 === 1) s += ((node.ply + 1) / 2) + '. '
-    s += (algebraic ? san2alg(node.san) : node.san) + ((i + 9) % 8 === 0 ? '\n' : ' ');
+    s += san2coord(node.san, coordSystem) + ((i + 9) % 8 === 0 ? '\n' : ' ');
   });
   return s.trim();
 }
 
 export function renderFullTxt(ctrl: AnalyseCtrl, fromNode?: boolean): string {
   var g = ctrl.data.game;
-  var txt = renderNodesTxt(fromNode ? treeOps.mainlineNodeList(ctrl.node) : ctrl.tree.getNodeList(ctrl.path), ctrl.isAlgebraic());
+  var txt = renderNodesTxt(fromNode ? treeOps.mainlineNodeList(ctrl.node) : ctrl.tree.getNodeList(ctrl.path), ctrl.coordSystem());
   var tags: Array<[string, string]> = [];
   if (g.variant.key !== 'standard' && g.variant.key !== 'fromPosition') {
     tags.push(g.variant.gameType ? ['GameType', g.variant.gameType] : ['Variant', g.variant.name]);
   }
   if (fromNode) {
     const fen = ctrl.tree.nodeAtPath(ctrl.path.slice(0, -2)).fen;
-    tags.push(['FEN', toggleCoordinates(fen, ctrl.isAlgebraic())]);
+    tags.push(['FEN', fenToCoord(fen, ctrl.coordSystem())]);
   } else if (g.initialFen && g.initialFen !== initialFen)
-    tags.push(['FEN', toggleCoordinates(g.initialFen, ctrl.isAlgebraic())]);
+    tags.push(['FEN', fenToCoord(g.initialFen, ctrl.coordSystem())]);
   if (tags.length)
     txt = tags.map(function (t) {
       return '[' + t[0] + ' "' + t[1] + '"]';
@@ -101,7 +101,7 @@ function groupMoves(nodes: PdnNode[]): Move[] {
   return moves
 }
 
-export function renderNodesHtml(nodes: PdnNode[], algebraic: boolean): MaybeVNodes {
+export function renderNodesHtml(nodes: PdnNode[], coordSystem: number): MaybeVNodes {
   if (!nodes[0]) return []
   if (!nodes[0].san) nodes = nodes.slice(1)
   if (!nodes[0]) return []
@@ -109,8 +109,8 @@ export function renderNodesHtml(nodes: PdnNode[], algebraic: boolean): MaybeVNod
   const tags: MaybeVNodes = []
   groupMoves(nodes).forEach(({ black, white, index }) => {
     tags.push(h('index', index + (white ? '.' : '...')))
-    if (white) tags.push(h('san', algebraic ? san2alg(white) : white))
-    if (black) tags.push(h('san', algebraic ? san2alg(black) : black))
+    if (white) tags.push(h('san', san2coord(white, coordSystem)))
+    if (black) tags.push(h('san', san2coord(black, coordSystem)))
   })
   return tags
 }

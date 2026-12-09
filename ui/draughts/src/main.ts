@@ -1,5 +1,5 @@
 import piotr from './piotr';
-import { san2alg as san2algMap } from 'draughtsground/util';
+import { san2alg as san2algMap, san2tca, isThai, coordSystemTca } from 'draughtsground/util';
 
 export const initialFen: Fen = 'W:W31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50:B1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20:H0:F1';
 
@@ -31,6 +31,29 @@ export function san2alg(san?: string): string {
     algs = fields.map(f => san2algMap[f])
   return algs.join(capture ? ':' : '-')
 }
+
+
+/**
+ * Notation shown to the user for a san from the server (server sans use the numbering of the board: Pos64 field numbers).
+ * coordSystem: 0 = field numbers (as sent), 1 = algebraic, 2 = TCA numbers (Thai).
+ */
+export function san2coord(san: string | undefined, coordSystem?: number): string {
+  if (coordSystem === 1) return san2alg(san);
+  if (coordSystem === coordSystemTca) return san2tca(san);
+  return san || '';
+}
+
+/**
+ * Which coordSystem to use for a game/puzzle/editor. `prefCoordSystem` is the user preference (0 = numbers, 1 = algebraic).
+ * Thai always uses TCA numbers (2); other 8x8 variants respect algebraic if selected.
+ */
+export function coordSystemFor(variantKey: string, boardKey: string, prefCoordSystem?: number): number {
+  if (isThai(variantKey)) return coordSystemTca;
+  if (prefCoordSystem === 1 && boardKey === '64') return 1;
+  return 0;
+}
+
+export { san2tca, isThai };
 
 export function renderEval(e: number): string {
   e = Math.max(Math.min(Math.round(e / 10) / 10, 99), -99);

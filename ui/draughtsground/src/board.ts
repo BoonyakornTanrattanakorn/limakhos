@@ -1,5 +1,5 @@
 import { State } from './state'
-import { pos2key, key2pos, opposite, containsX, allKeys, decomposeUci } from './util'
+import { pos2key, key2pos, opposite, containsX, allKeys, decomposeUci, isThai } from './util'
 import premove from './premove'
 import * as cg from './types'
 
@@ -158,7 +158,7 @@ export function baseMove(state: State, orig: cg.Key, dest: cg.Key, finishCapture
       delete state.pieces[captKey]
 
       //Show a ghostpiece when we capture more than once
-      if (!finishCapture && state.movable.captLen !== undefined && state.movable.captLen > 1) {
+      if (!finishCapture && state.movable.captLen !== undefined && state.movable.captLen > 1 && !isThai(variant)) {
         if (captRole === 'man') {
           state.pieces[captKey] = {
             role: 'ghostman',
@@ -171,7 +171,7 @@ export function baseMove(state: State, orig: cg.Key, dest: cg.Key, finishCapture
           };
         }
       } else {
-        //Remove any remaing ghost pieces if capture sequence is done
+        //Remove any remaing ghost pieces if capture sequence is done (Thai: captured pieces never stay on the board)
         for (let i = 0; i < allKeys.length; i++) {
           const k = allKeys[i], pc = state.pieces[k];
           if (pc && (pc.role === 'ghostking' || pc.role === 'ghostman'))

@@ -79,6 +79,8 @@ private object jsI18n {
     trans.mistake,
     trans.blunder,
     trans.threefoldRepetition,
+    trans.thaiDrawRepetition,
+    trans.thaiDraw16Moves,
     trans.anotherWasX,
     trans.bestWasX,
     trans.youBrowsedAway,

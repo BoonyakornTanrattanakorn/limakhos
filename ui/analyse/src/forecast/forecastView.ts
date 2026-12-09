@@ -120,7 +120,7 @@ export default function (ctrl: AnalyseCtrl, fctrl: ForecastCtrl): VNode {
                   e.stopPropagation();
                 }, ctrl.redraw)
               }, 'x'),
-              h('sans', renderNodesHtml(nodes, ctrl.isAlgebraic()))
+              h('sans', renderNodesHtml(nodes, ctrl.coordSystem()))
             ])
         })),
         h('button.add.text', {
@@ -130,7 +130,7 @@ export default function (ctrl: AnalyseCtrl, fctrl: ForecastCtrl): VNode {
         }, [
           isCandidate ? h('span', [
             h('span', ctrl.trans.noarg('addCurrentVariation')),
-            h('sans', renderNodesHtml(cNodes, ctrl.isAlgebraic()))
+            h('sans', renderNodesHtml(cNodes, ctrl.coordSystem()))
           ]) :
           h('span', ctrl.trans.noarg('playVariationToCreateConditionalPremoves'))
         ])

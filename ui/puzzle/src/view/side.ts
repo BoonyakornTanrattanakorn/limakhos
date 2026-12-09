@@ -23,7 +23,7 @@ export function variantSelect(ctrl: Controller) {
 function puzzleInfos(ctrl: Controller, puzzle): VNode {
   const data = ctrl.getData();
   return h('div.infos.puzzle', {
-    attrs: puzzle.variant.key === 'frisian' ? dataIcon('') : (puzzle.variant.key === 'russian' ? dataIcon('') : dataIcon('-'))
+    attrs: puzzle.variant.key === 'frisian' ? dataIcon('') : (puzzle.variant.key === 'russian' || puzzle.variant.key === 'thai' ? dataIcon('') : dataIcon('-'))
   }, [h('div', [
     h('a.title', {
       attrs: { href: puzzleUrl(data.puzzle.variant.key) + puzzle.id }

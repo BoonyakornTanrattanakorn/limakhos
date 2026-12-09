@@ -75,7 +75,7 @@ interface Lidraughts {
 
 interface LidraughtsSpeech {
   say(t: string, cut: boolean): void;
-  step(s: { san?: San, uci?: Uci }, cut: boolean, captureFrom?: Key, algebraic?: boolean): void;
+  step(s: { san?: San, uci?: Uci }, cut: boolean, captureFrom?: Key, coordSystem?: boolean | number): void;
 }
 
 interface PalantirOpts {
@@ -171,11 +171,11 @@ interface WebAssemblyStatic {
 
 //declare var WebAssembly: WebAssemblyStatic | undefined;
 
-declare type VariantKey = 'standard' | 'antidraughts' | 'breakthrough' | 'russian' | 'brazilian' | 'fromPosition' | 'frisian' | 'frysk' | 'atomic'
+declare type VariantKey = 'standard' | 'antidraughts' | 'breakthrough' | 'russian' | 'brazilian' | 'thai' | 'fromPosition' | 'frisian' | 'frysk' | 'atomic'
 
 declare type Speed = 'bullet' | 'blitz' | 'classical' | 'correspondence' | 'unlimited'
 
-declare type Perf = 'bullet' | 'blitz' | 'classical' | 'correspondence' | 'antidraughts' | 'breakthrough' | 'russian' | 'brazilian' | 'fromPosition' | 'frisian' | 'frysk'
+declare type Perf = 'bullet' | 'blitz' | 'classical' | 'correspondence' | 'antidraughts' | 'breakthrough' | 'russian' | 'brazilian' | 'thai' | 'fromPosition' | 'frisian' | 'frysk'
 
 declare type Color = 'white' | 'black';
 

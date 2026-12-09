@@ -106,6 +106,7 @@ function computePlan(prevPieces: cg.Pieces, current: State, fadeOnly: boolean = 
     samePieces: SamePieces = {},
     bs = current.boardSize,
     variant = (current.movable && current.movable.variant) || (current.premovable && current.premovable.variant);
+  const thai = util.isThai(variant); // Thai: captured pieces vanish immediately, no ghosts while animating a multi-capture
   let curP: cg.Piece, preP: AnimPiece, i: any, prevGhosts: number = 0;
   for (i in prevPieces) {
     prePieces[i] = makePiece(i as cg.Key, bs, prevPieces[i]);
@@ -215,9 +216,9 @@ function computePlan(prevPieces: cg.Pieces, current: State, fadeOnly: boolean = 
           plan.captures = {};
           missings.forEach(p => {
             if (p.piece.color !== newP.piece.color) {
-              if (captKeys.indexOf(p.key) !== -1)
-                plan.captures[p.key] = ghostPiece(p.piece);
-              else
+              if (captKeys.indexOf(p.key) !== -1) {
+                if (!thai) plan.captures[p.key] = ghostPiece(p.piece);
+              } else
                 plan.captures[p.key] = p.piece;
             }
           });
@@ -247,9 +248,9 @@ function computePlan(prevPieces: cg.Pieces, current: State, fadeOnly: boolean = 
             nextPlan.captures = {};
             missings.forEach(p => {
               if (p.piece.color !== newP.piece.color) {
-                if (captKeys.indexOf(p.key) !== -1)
-                  nextPlan.captures[p.key] = ghostPiece(p.piece);
-                else
+                if (captKeys.indexOf(p.key) !== -1) {
+                  if (!thai) nextPlan.captures[p.key] = ghostPiece(p.piece);
+                } else
                   nextPlan.captures[p.key] = p.piece;
               }
             });

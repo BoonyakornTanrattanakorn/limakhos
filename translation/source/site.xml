@@ -1034,4 +1034,7 @@ One URL per line</string>
   <string name="noChat">No chat</string>
   <string name="onlyTeamLeaders">Only team leaders</string>
   <string name="onlyTeamMembers">Only team members</string>
+  <string name="variantTitleThai">Makhos 8 (TCA 2025): men capture forward only, flying kings land directly behind the captured piece, a capture ends on promotion, draws are automatic.</string>
+  <string name="thaiDrawRepetition">Draw by threefold repetition (Art. 13)</string>
+  <string name="thaiDraw16Moves">Automatic draw by the 16-move rule (Art. 14)</string>
 </resources>

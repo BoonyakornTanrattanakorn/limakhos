@@ -1,6 +1,7 @@
 import { State } from './state'
 import { setSelected, boardFields } from './board'
 import { readKingMoves, read as fenRead } from './fen'
+import { isThai } from './util'
 import { DrawShape, DrawBrush } from './draw'
 import * as cg from './types'
 
@@ -106,6 +107,8 @@ export function configure(state: State, config: Config) {
 
     // if a fen was provided, replace the pieces
     state.pieces = fenRead(config.fen, boardFields(state));
+    // Thai removes captured pieces immediately: never show the ghosts of a capture in progress
+    if (isThai(state.movable.variant)) removeGhosts(state);
     state.drawable.shapes = [];
     
     // show kingmoves for frisian variants
@@ -174,4 +177,12 @@ function merge(base: any, extend: any) {
 
 function isObject(o: any): boolean {
   return typeof o === 'object';
+}
+
+function removeGhosts(state: State) {
+  for (const key in state.pieces) {
+    const piece = state.pieces[key as cg.Key];
+    if (piece && (piece.role === 'ghostman' || piece.role === 'ghostking'))
+      delete state.pieces[key as cg.Key];
+  }
 }
