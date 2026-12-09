@@ -67,10 +67,11 @@ function threatButton(ctrl: ParentCtrl): VNode | null {
 
 function engineName(ctrl: CevalCtrl): VNode[] {
   const version = ctrl.engineName();
+  const displayName = ctrl.variant.key === 'thai' ? 'Makhos' : window.lidraughts.engineName;
   return [
     h('span', version ? {
       attrs: { title: version }
-    } : {}, window.lidraughts.engineName),
+    } : {}, displayName),
     ctrl.pnaclSupported ? h('span.native', 'pnacl') : (ctrl.wasmSupported ? h('span.native', 'wasm') : h('span.asmjs', 'asmjs'))
   ];
 }
@@ -245,7 +246,7 @@ export function renderPvs(ctrl: ParentCtrl) {
     }
   }, [...Array(multiPv).keys()].map(function(i) {
     if (!pvs[i]) return h('div.pv');
-    const san = pv2san(node.fen, threat, pvs[i].moves.slice(0, 12), pvs[i].win, node.ply);
+    const san = pv2san(node.fen, threat, pvs[i].moves.slice(0, 12), pvs[i].win, node.ply, instance.variant.key === 'thai');
     return h('div.pv', threat ? {} : {
       attrs: { 'data-uci': scan2uci(pvs[i].moves[0]) }
     }, [
