@@ -189,4 +189,14 @@ class ThaiGameFlowTest extends Specification {
       pdn.tags(_.FEN) must beSome("W:W9,12:B14,16,23")
     }
   }
+
+  "Analysis eligibility" should {
+
+    "allow computer analysis for finished Thai games with more than 4 plies" in {
+      Game.analysableVariants must contain(Thai)
+      val sixPlies = opening ::: List(9 -> 13, 24 -> 20, 13 -> 17)
+      val game = playAll(newGame(Thai), sixPlies).game.finish(Status.Resign, Some(White)).game
+      game.analysable must beTrue
+    }
+  }
 }
