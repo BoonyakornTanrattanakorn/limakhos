@@ -414,7 +414,8 @@ object Variant {
     draughts.variant.Frisian,
     draughts.variant.Breakthrough,
     draughts.variant.Russian,
-    draughts.variant.Brazilian
+    draughts.variant.Brazilian,
+    draughts.variant.Thai
   )
 
   val divisionSensibleVariants: Set[Variant] = Set(

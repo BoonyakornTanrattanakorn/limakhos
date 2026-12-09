@@ -31,19 +31,21 @@ object ThaiNumbering {
   def tcaToPos(tca: Int): Pos = Thai.boardSize.pos.posAt(tcaToField(tca)).get
   def posToTca(pos: Pos): Int = fieldToTca(pos.fieldNumber)
 
-  /** Convert a makhos-core FEN (TCA numbers) to a server FEN (field numbers) that Forsyth can read. */
+  /** Convert a makhos-core FEN (TCA numbers) to a canonical server FEN (field numbers, ascending) that Forsyth can read. */
   def tcaFenToServer(tcaFen: String): String =
     tcaFen.trim.split(':').map { section =>
       if (section.isEmpty) section
       else section.charAt(0) match {
-        case 'W' | 'B' => section.charAt(0) + section.drop(1).split(',').filter(_.nonEmpty).map(mapPiece).mkString(",")
+        case 'W' | 'B' =>
+          val pieces = section.drop(1).split(',').filter(_.nonEmpty).map { tok =>
+            val king = tok.charAt(0) == 'K' || tok.charAt(0) == 'k'
+            val sq = tcaToField((if (king) tok.drop(1) else tok).toInt)
+            (sq, (if (king) "K" else "") + sq)
+          }.sortBy(_._1).map(_._2)
+          section.charAt(0) + pieces.mkString(",")
         case _ => section
       }
     }.mkString(":")
-
-  private def mapPiece(token: String): String =
-    if (token.charAt(0) == 'K') "K" + tcaToField(token.drop(1).toInt)
-    else tcaToField(token.toInt).toString
 
   /** The TCA FEN of a situation (makhos-core format: pieces by ascending TCA number, `:H<n>` only when n > 0). */
   def toTcaFen(situation: Situation): String = {

@@ -41,8 +41,8 @@ final class RatingChartApi(
       lidraughts.common.String.html.safeJsonValue {
         Json.toJson {
           import lidraughts.rating.PerfType._
-          // Limakhos: Thai rating only (the profile chart script picks series by perf name)
-          List(Thai) map { pt =>
+          // Limakhos: Thai game and puzzle ratings only (the profile chart script picks series by perf name)
+          List(Thai, PuzzleThai) map { pt =>
             Json.obj(
               "name" -> pt.name,
               "points" -> ratingsMapToJson(user, history(pt))

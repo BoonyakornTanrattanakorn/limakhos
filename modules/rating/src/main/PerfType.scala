@@ -156,7 +156,15 @@ object PerfType {
     iconChar = ''
   )
 
-  val all: List[PerfType] = List(UltraBullet, Bullet, Blitz, Rapid, Classical, Correspondence, Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian, Thai, Puzzle, PuzzleFrisian, PuzzleRussian)
+  case object PuzzleThai extends PerfType(
+    25,
+    key = "puzzlethai",
+    name = "Thai training",
+    title = "Thai training puzzles",
+    iconChar = 'C'
+  )
+
+  val all: List[PerfType] = List(UltraBullet, Bullet, Blitz, Rapid, Classical, Correspondence, Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian, Thai, Puzzle, PuzzleFrisian, PuzzleRussian, PuzzleThai)
   val byKey = all map { p => (p.key, p) } toMap
   val byId = all map { p => (p.id, p) } toMap
 
@@ -174,7 +182,7 @@ object PerfType {
   // Limakhos only offers Thai draughts. The other perfs stay in `all` (so stored data keeps decoding), but are hidden
   // from every list that drives a UI, leaderboard or rating computation.
   val nonPuzzle: List[PerfType] = List(Thai)
-  val nonGame: List[PerfType] = List(Puzzle, PuzzleFrisian, PuzzleRussian)
+  val nonGame: List[PerfType] = List(Puzzle, PuzzleFrisian, PuzzleRussian, PuzzleThai)
   val leaderboardable: List[PerfType] = List(Thai)
   val variants: List[PerfType] = List(Thai)
   val variantsPlus: List[PerfType] = List(Thai)
@@ -217,6 +225,7 @@ object PerfType {
     case draughts.variant.Standard => Puzzle.some
     case draughts.variant.Frisian => PuzzleFrisian.some
     case draughts.variant.Russian => PuzzleRussian.some
+    case draughts.variant.Thai => PuzzleThai.some
     case _ => none
   }
 

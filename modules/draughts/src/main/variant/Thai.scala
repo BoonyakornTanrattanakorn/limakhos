@@ -173,13 +173,15 @@ case object Thai extends Variant(
 
   /**
    * In step by step mode each Move is a whole capture route whose destination is the first landing square, and only
-   * that first jump is made on the board (the captured piece stays behind as a ghost). The capture goes on while the
-   * jumping piece can still capture from where it stands, except that a man crowned by a capture ends its move.
+   * that first jump is made on the board (the captured piece stays behind as a ghost). Remaining jumps are encoded in
+   * `uci.capture` (rather than `situationBefore.captureLengthFrom`, which would pick the longest route under a
+   * no-majority rule and leave ghost pieces after a shorter capture). A man crowned by a capture always has `size == 1`.
    */
-  override def finalizeBoard(board: Board, uci: format.Uci.Move, captured: Option[List[Piece]], situationBefore: Situation, finalSquare: Boolean): Board =
-    if (finalSquare || uci.promotion.isDefined || !uci.capture.exists(_.nonEmpty)) board.withoutGhosts
-    else if (board.actorAt(uci.dest).exists(_.captures.nonEmpty)) board
+  override def finalizeBoard(board: Board, uci: format.Uci.Move, captured: Option[List[Piece]], situationBefore: Situation, finalSquare: Boolean): Board = {
+    val remainingCaptures = if (finalSquare || uci.promotion.isDefined) 0 else uci.capture.fold(0)(_.size - 1)
+    if (remainingCaptures > 0) board
     else board.withoutGhosts
+  }
 
   def maxDrawingMoves(board: Board): Option[Int] = Some(maxPliesWithoutProgress)
 

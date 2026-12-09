@@ -4,7 +4,7 @@ import scala.util.Random
 
 import lidraughts.db.dsl._
 import lidraughts.user.User
-import draughts.variant.{ Variant, Standard, Frisian, Russian }
+import draughts.variant.{ Variant, Standard, Frisian, Russian, Thai }
 import Puzzle.{ BSONFields => F }
 
 private[puzzle] final class Selector(
@@ -110,7 +110,7 @@ private final object Selector {
 
   val toleranceMax = 1500
 
-  val anonSkipMax: Map[Variant, Int] = Map(Standard -> 500, Frisian -> 250, Russian -> 250)
+  val anonSkipMax: Map[Variant, Int] = Map(Standard -> 500, Frisian -> 250, Russian -> 250, Thai -> 250)
 
   def toleranceStepFor(rating: Int, nbPuzzles: Int) = {
     math.abs(1500 - rating) match {

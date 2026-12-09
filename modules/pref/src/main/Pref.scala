@@ -350,14 +350,14 @@ object Pref {
   object Zen extends BooleanPref {
   }
 
-  val defaultPuzzleVariant: Variant = Standard
-  val puzzleVariants: List[Variant] = List(Standard, Frisian, Russian)
+  val defaultPuzzleVariant: Variant = draughts.variant.Thai
+  val puzzleVariants: List[Variant] = List(Standard, Frisian, Russian, draughts.variant.Thai)
 
   def validPuzzleVariant(variant: Option[Variant]): Variant =
     variant flatMap { v => puzzleVariants.contains(v) ?? v.some } getOrElse defaultPuzzleVariant
 
-  val defaultPracticeVariant: Variant = Frisian
-  val practiceVariants: List[Variant] = List(Frisian)
+  val defaultPracticeVariant: Variant = draughts.variant.Thai
+  val practiceVariants: List[Variant] = List(Frisian, draughts.variant.Thai)
 
   def validPracticeVariant(variant: Option[Variant]): Variant =
     variant flatMap { v => practiceVariants.contains(v) ?? v.some } getOrElse defaultPracticeVariant

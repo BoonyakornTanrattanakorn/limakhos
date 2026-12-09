@@ -1,0 +1,31 @@
+{
+ "sections": [
+  {
+   "id": "thai-endgames",
+   "variant": "thai",
+   "name": "Thai endgame technique",
+   "studies": [
+    {
+     "id": "lYt8wefJ",
+     "name": "2 Kings vs. 1 King",
+     "desc": "Coordinate two flying Kings to trap or capture a lone King before the 16-move draw limit."
+    },
+    {
+     "id": "cU0c8Ib8",
+     "name": "3 Kings vs. 1 King",
+     "desc": "Build a three-King net to seal every diagonal and finish cleanly within 16 moves."
+    },
+    {
+     "id": "iEB9Mic8",
+     "name": "Sacrificial Breakthroughs",
+     "desc": "Sacrifice a man to shatter defensive pawn walls and break through to promotion."
+    },
+    {
+     "id": "KdoIjAVQ",
+     "name": "Main Diagonal Control (4\u201329)",
+     "desc": "Master seizing, contesting, and converting control of the 4\u201329 main diagonal."
+    }
+   ]
+  }
+ ]
+}
