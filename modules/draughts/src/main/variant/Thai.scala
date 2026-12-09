@@ -170,6 +170,12 @@ case object Thai extends Variant(
   /** Threefold repetition is an automatic draw in Thai (TCA article 13). */
   override def specialDraw(situation: Situation) = situation.board.history.threefoldRepetition
 
+  override def finalizeBoard(board: Board, uci: format.Uci.Move, captured: Option[List[Piece]], situationBefore: Situation, finalSquare: Boolean): Board = {
+    val remainingCaptures = if (finalSquare) 0 else uci.capture.fold(0)(_.size - 1)
+    if (remainingCaptures > 0) board
+    else board.withoutGhosts
+  }
+
   override def validSide(board: Board, strict: Boolean)(color: Color) = {
     val roles = board rolesOf color
     (roles.count(_ == Man) > 0 || roles.count(_ == King) > 0) &&

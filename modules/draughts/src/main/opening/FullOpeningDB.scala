@@ -5,15 +5,7 @@ import format.FEN
 
 object FullOpeningDB {
 
-  private def all: Vector[FullOpening] = Vector()
-  /*private def all: Vector[FullOpening] = OpeningTable.tableFmjd.positions.map { p =>
-    new FullOpening(
-      code = p.code,
-      name = p.name.getOrElse("?"),
-      fen = p.fen.split(':').take(3).mkString(":"),
-      source = OpeningTable.tableFmjd.name.some
-    )
-  } toVector*/
+  private def all: Vector[FullOpening] = ThaiOpeningDB.all
 
   lazy val byFen: collection.Map[String, FullOpening] =
     all.map { o =>
@@ -24,9 +16,8 @@ object FullOpeningDB {
 
   val SEARCH_MAX_PLIES = 40
 
-  // assumes standard initial FEN and variant
-  def search(moveStrs: Traversable[String]): Option[FullOpening.AtPly] =
-    draughts.Replay.boards(moveStrs take SEARCH_MAX_PLIES, None, variant.Standard).toOption.flatMap {
+  def search(moveStrs: Traversable[String], v: draughts.variant.Variant = draughts.variant.Standard): Option[FullOpening.AtPly] =
+    draughts.Replay.boards(moveStrs take SEARCH_MAX_PLIES, None, v).toOption.flatMap {
       _.zipWithIndex.drop(1).foldRight(none[FullOpening.AtPly]) {
         case ((board, ply), None) =>
           val fen = format.Forsyth.exportStandardPositionTurn(board, ply)

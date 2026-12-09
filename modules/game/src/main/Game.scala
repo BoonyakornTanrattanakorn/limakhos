@@ -655,7 +655,7 @@ case class Game(
 
   lazy val opening: Option[FullOpening.AtPly] =
     if (fromPosition || !Variant.openingSensibleVariants(variant)) none
-    else FullOpeningDB search pdnMoves
+    else FullOpeningDB.search(pdnMoves, variant)
 
   def synthetic = id == Game.syntheticId
 
