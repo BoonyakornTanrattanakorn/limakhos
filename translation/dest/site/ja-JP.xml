@@ -401,8 +401,8 @@
   <string name="country">国</string>
   <string name="socialMediaLinks">ソーシャルメディアへのリンク</string>
   <string name="inlineNotation">棋譜を行書き</string>
-  <string name="watchLidraughtsTV">Lidraughts TV を観戦</string>
-  <string name="previouslyOnLidraughtsTV">過去の Lidraughts TV 対局</string>
+  <string name="watchLidraughtsTV">Limakhos TV を観戦</string>
+  <string name="previouslyOnLidraughtsTV">過去の Limakhos TV 対局</string>
   <string name="onlinePlayers">接続中のプレイヤー</string>
   <string name="activeToday">今日の対局数上位</string>
   <string name="activePlayers">総対局数上位</string>
@@ -412,7 +412,7 @@
   <string name="findTheBestMoveForWhite">白の最善手を見つけてください。</string>
   <string name="findTheBestMoveForBlack">黒の最善手を見つけてください。</string>
   <string name="toTrackYourProgress">履歴を保存するには:</string>
-  <string name="trainingSignupExplanation">Lidraughts に登録するとレベルに応じた問題が出題され、効率的にトレーニングできます。</string>
+  <string name="trainingSignupExplanation">Limakhos に登録するとレベルに応じた問題が出題され、効率的にトレーニングできます。</string>
   <string name="puzzleId">問題番号 %s</string>
   <string name="puzzleOfTheDay">今日の問題</string>
   <string name="clickToSolve">問題を解く</string>
@@ -538,7 +538,7 @@
   <string name="itsYourTurn">あなたの手番です！</string>
   <string name="unauthorizedError">アクセス権限がありません。</string>
   <string name="noInternetConnection">インターネット接続なし。メニューからオフラインでプレイできます。</string>
-  <string name="connectedToLidraughts">lidraughts.org に接続しています。</string>
+  <string name="connectedToLidraughts">Limakhos に接続しています。</string>
   <string name="signedOut">サインアウトしました。</string>
   <string name="loginSuccessful">ログインしました</string>
   <string name="opponent">対戦相手</string>
@@ -570,7 +570,7 @@
   <string name="streamersMenu" comment="This appears in the top menu, so try to keep it as short as possible.">配信者</string>
   <string name="mobileApp">モバイルアプリ</string>
   <string name="webmasters">ウェブ管理者</string>
-  <string name="about">Lidraughts概要</string>
+  <string name="about">Limakhos概要</string>
   <string name="aboutX">%s について</string>
   <string name="really">本当に</string>
   <string name="contribute">力を貸す</string>
@@ -598,7 +598,7 @@
   <string name="simulAddExtraTime">同時対局の手間を考え、自分に持時間をさらに追加できます。</string>
   <string name="simulHostExtraTime">ホスト延長時間</string>
   <string name="everyone">全員</string>
-  <string name="lidraughtsTournaments">Lidraughts トーナメント</string>
+  <string name="lidraughtsTournaments">Limakhos トーナメント</string>
   <string name="tournamentFAQ">アリーナ・トーナメントFAQ</string>
   <string name="tournamentOfficial">公式</string>
   <string name="timeBeforeTournamentStarts">開始までの時間</string>
@@ -640,8 +640,8 @@
   <string name="accountClosed">アカウント %s は停止されました。</string>
   <string name="accountRegisteredWithoutEmail">アカウント %s はメールアドレスなしで登録されています。</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">登録するとあなたは %s に従うと同意したことになります。</string>
-  <string name="networkLagBetweenYouAndLidraughts">あなたと Lidraughts の間のネットワークラグ</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Lidraughts サーバが手を処理する時間</string>
+  <string name="networkLagBetweenYouAndLidraughts">あなたと Limakhos の間のネットワークラグ</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Limakhos サーバが手を処理する時間</string>
   <string name="downloadAnnotated">解説つきダウンロード</string>
   <string name="downloadRaw">棋譜のみダウンロード</string>
   <string name="downloadImported">インポート分のダウンロード</string>
@@ -657,14 +657,14 @@
   <string name="youHaveAlreadyRegisteredTheEmail">あなたは既にメールアドレスを登録しています: %s</string>
   <string name="kidMode">キッズモード</string>
   <string name="kidModeExplanation">これは安全対策です。「キッズモード」ではサイト上の会話がすべて無効になります。子供や生徒のアカウントでこのモードを有効にしておけば、彼らを他のユーザーから守ることができます。</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">キッズモードでは Lidraughts のロゴに %s のアイコンが付き、安全であることを示します。</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">キッズモードでは Limakhos のロゴに %s のアイコンが付き、安全であることを示します。</string>
   <string name="enableKidMode">キッズモードを有効化</string>
   <string name="disableKidMode">キッズモードを無効化</string>
   <string name="security">セキュリティ</string>
   <string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">これはあなたのアカウントにログインしたデバイスの一覧です。覚えのないセッションは削除してください。</string>
   <string name="alternativelyYouCanX">あるいは %s こともできます。</string>
   <string name="revokeAllSessions">すべてのセッションを取り消す</string>
-  <string name="asFreeAsLidraughts">Lidraughts は常に無料</string>
+  <string name="asFreeAsLidraughts">Limakhos は常に無料</string>
   <string name="everybodyGetsAllFeaturesForFree">誰でもすべての機能が無料です</string>
   <string name="zeroAdvertisement">広告いっさいなし</string>
   <string name="fullFeatured">完全機能</string>
@@ -701,7 +701,7 @@
   <string name="usernameSuffixInvalid">ユーザー名の最後は英字か数字でなくてはなりません。</string>
   <string name="usernameCharsInvalid">ユーザー名に使えるのは英字、数字、アンダースコア、ハイフンだけです。</string>
   <string name="usernameUnacceptable">このユーザー名は認められません。</string>
-  <string name="directlySupportLidraughts">Lidraughts を支援（寄付）</string>
+  <string name="directlySupportLidraughts">Limakhos を支援（寄付）</string>
   <string name="playDraughtsInStyle">グッズ購入</string>
   <string name="coaches">コーチ</string>
   <string name="invalidPdn">無効な PDN</string>
@@ -783,7 +783,7 @@
   <string name="tryToWin">すべてのゲームで勝ち（またはドロー）を目指す</string>
   <string name="resignLostGames">敗勢なら投了する（時間切れまで放置しない）</string>
   <string name="temporaryInconvenience">しばらくご不便をおかけしますが</string>
-  <string name="wishYouGreatGames">今後も lidraughts.org ですばらしいゲームを楽しまれるよう願っています。</string>
+  <string name="wishYouGreatGames">今後も Limakhos ですばらしいゲームを楽しまれるよう願っています。</string>
   <string name="thankYouForReading">熟読ありがとう！</string>
   <string name="lifetimeScore">通算成績</string>
   <string name="currentMatchScore">現在のスコア</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Поддержать проект</string>
-  <string name="lidraughtsPatron">Lidraughts-спонсор</string>
+  <string name="lidraughtsPatron">Limakhos-спонсор</string>
   <string name="freeAccount">Бесплатный аккаунт</string>
-  <string name="becomePatron">Стать спонсором Lidraughts</string>
-  <string name="xBecamePatron">%s стал спонсором Lidraughts</string>
+  <string name="becomePatron">Стать спонсором Limakhos</string>
+  <string name="xBecamePatron">%s стал спонсором Limakhos</string>
   <string name="newPatrons">Новые спонсоры</string>
   <string name="freeDraughts">Бесплатные шашки для всех, навсегда!</string>
   <string name="noAdsNoSubs">Без рекламы, без подписок, но с открытым исходным кодом и преданностью делу.</string>
@@ -13,10 +13,10 @@
   <string name="patronUntil">Ваш аккаунт покровителя действует до %s.</string>
   <string name="ifNotRenewed">Если не будет продлено, то вы будете переведены на бесплатный план.</string>
   <string name="weAreVolunteers">Мы – небольшая команда добровольцев, которые считают, что каждый должен иметь доступ к бесплатной платформе шашек мирового класса.</string>
-  <string name="weRelyOnSupport">Мы полагаемся на поддержку таких людей как вы. Если вам нравится Lidraughts, пожалуйста, поддержите нас, сделав пожертвование и став его спонсором!</string>
+  <string name="weRelyOnSupport">Мы полагаемся на поддержку таких людей как вы. Если вам нравится Limakhos, пожалуйста, поддержите нас, сделав пожертвование и став его спонсором!</string>
   <string name="lifetime">Пожизненная</string>
   <string name="payLifetimeOnce">Заплатите %s один раз. Станьте спонсором навсегда!</string>
-  <string name="lifetimePatron">Пожизненный покровитель Lidraughts</string>
+  <string name="lifetimePatron">Пожизненный покровитель Limakhos</string>
   <string name="makeExtraDonation">Сделать дополнительное пожертвование?</string>
   <string name="monthly">Ежемесячно</string>
   <string name="recurringBilling">Регулярные платежи продлевают ваше \"крыло спонсора\" каждый месяц.</string>
@@ -28,28 +28,28 @@
   <string name="withPaypal">Пожертвовать через PayPal</string>
   <string name="donatingPubliclyAs">Пожертвовать публично как %s</string>
   <string name="weAreSmallTeam">Мы небольшая команда, поэтому ваша поддержка имеет огромное значение!</string>
-  <string name="celebratedPatrons">Выдающиеся спонсоры, благодаря которым существует Lidraughts</string>
+  <string name="celebratedPatrons">Выдающиеся спонсоры, благодаря которым существует Limakhos</string>
   <string name="whereMoneyGoes">Куда пойдут деньги от поддержки?</string>
-  <string name="serversAndExpenses">Серверы, на которых работают lidraughts и анализ движка сканирования.
+  <string name="serversAndExpenses">Серверы, на которых работают Limakhos и анализ движка сканирования.
 Другие операционные расходы, такие как мэйлган и хостинг.</string>
   <string name="changeMonthlySupport">Могу ли я изменить или отменить мою ежемесячную поддержку?</string>
   <string name="changeOrContact">Да, в любое время. Войдите в свой аккаунт PayPal и перейдите к автоплатежам.
 Или вы можете %s.</string>
-  <string name="contactSupport">связаться со службой поддержки Lidraughts</string>
+  <string name="contactSupport">связаться со службой поддержки Limakhos</string>
   <string name="otherMethods">Есть ли другие способы сделать пожертвование?</string>
   <string name="bankTransfers">Мы также принимаем банковские переводы. Пожалуйста, отправьте письмо на %s для дополнительных сведений.</string>
   <string name="bitcoin">И вот наш биткойн-кошелёк: %s</string>
   <string name="patronFeatures">Есть ли возможности только для спонсоров?</string>
-  <string name="noPatronFeatures">Нет, потому что Lidraughts абсолютно бесплатен, навсегда и для всех. Обещаем.
+  <string name="noPatronFeatures">Нет, потому что Limakhos абсолютно бесплатен, навсегда и для всех. Обещаем.
 Однако, спонсор получает новую классную иконку профиля.</string>
   <string name="featuresComparison">Смотрите подробное сравнение возможностей</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Спонсор Lidraughts на месяц</item>
-    <item quantity="few">Покровитель Lidraughts на %s месяца</item>
-    <item quantity="many">Покровитель Lidraughts на %s месяцев</item>
-    <item quantity="other">Покровитель Lidraughts на %s месяцев</item>
+    <item quantity="one">Спонсор Limakhos на месяц</item>
+    <item quantity="few">Покровитель Limakhos на %s месяца</item>
+    <item quantity="many">Покровитель Limakhos на %s месяцев</item>
+    <item quantity="other">Покровитель Limakhos на %s месяцев</item>
   </plurals>
-  <string name="youSupportWith">Вы поддерживаете lidraughts.org суммой %s в месяц.</string>
+  <string name="youSupportWith">Вы поддерживаете Limakhos суммой %s в месяц.</string>
   <string name="tyvm">Большое спасибо за вашу помощь. Это круто!</string>
   <string name="currentStatus">Текущее состояние</string>
   <string name="nextPayment">Следующий платёж</string>
@@ -59,12 +59,12 @@
   <string name="changeMonthlyAmount">Изменить ежемесячную сумму (%s)</string>
   <string name="cancelSupport">Отменить поддержку</string>
   <string name="xOrY">%1$s или %2$s</string>
-  <string name="decideHowMuch">Решите, что для вас значит Lidraughts:</string>
+  <string name="decideHowMuch">Решите, что для вас значит Limakhos:</string>
   <string name="stopPayments">Отзовите кредитную карту и прекратите платежи:</string>
-  <string name="noLongerSupport">Больше не поддерживать Lidraughts</string>
+  <string name="noLongerSupport">Больше не поддерживать Limakhos</string>
   <string name="paymentHistory">История платежей</string>
   <string name="paid">Оплачено</string>
-  <string name="viewOthers">Посмотреть других покровителей Lidraughts</string>
+  <string name="viewOthers">Посмотреть других покровителей Limakhos</string>
   <string name="date">Дата</string>
   <string name="amount">Сумма</string>
   <string name="transactionCompleted">Ваша транзакция завершена, и вам на почту отправлена квитанция о пожертвовании.</string>
@@ -72,7 +72,7 @@
   <string name="paypalRenew">В течение одного месяца PayPal автоматически возобновит ваш платеж.
 Чтобы отменить вашу ежемесячную поддержку, войдите в свой аккаунт PayPal и перейдите к автоплатежам.</string>
   <string name="checkOutProfile">Посмотрите свою страницу профиля!</string>
-  <string name="nowLifetime">Теперь вы пожизненный покровитель Lidraughts!</string>
-  <string name="nowOneMonth">Теперь вы покровитель Lidraughts на один месяц!</string>
-  <string name="downgradeNextMonth">В следующем месяце сумма НЕ будет списана с вашего счёта и ваш аккаунт Lidraughts будет изменён на бесплатный.</string>
+  <string name="nowLifetime">Теперь вы пожизненный покровитель Limakhos!</string>
+  <string name="nowOneMonth">Теперь вы покровитель Limakhos на один месяц!</string>
+  <string name="downgradeNextMonth">В следующем месяце сумма НЕ будет списана с вашего счёта и ваш аккаунт Limakhos будет изменён на бесплатный.</string>
 </resources>

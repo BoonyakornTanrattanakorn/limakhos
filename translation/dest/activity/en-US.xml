@@ -3,8 +3,8 @@
   <string name="activity">Activity</string>
   <string name="hostedALiveStream">Hosted a live stream</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Supported lidraughts.org for %1$s month as a %2$s</item>
-    <item quantity="other">Supported lidraughts.org for %1$s months as a %2$s</item>
+    <item quantity="one">Supported Limakhos for %1$s month as a %2$s</item>
+    <item quantity="other">Supported Limakhos for %1$s months as a %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Practiced %1$s position on %2$s</item>
@@ -66,7 +66,7 @@
     <item quantity="one">Ranked #%1$s (top %2$s%%) with %3$s game in %4$s</item>
     <item quantity="other">Ranked #%1$s (top %2$s%%) with %3$s games in %4$s</item>
   </plurals>
-  <string name="signedUp">Signed up to lidraughts.org</string>
+  <string name="signedUp">Signed up to Limakhos</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Joined %s team</item>
     <item quantity="other">Joined %s teams</item>

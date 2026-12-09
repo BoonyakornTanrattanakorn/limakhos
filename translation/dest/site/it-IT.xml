@@ -162,7 +162,7 @@
   <string name="logOut">Esci</string>
   <string name="signIn">Entra</string>
   <string name="youMustSignInToJoinIt">Devi %s per unirti/accedere</string>
-  <string name="newToLidraughts">Nuovo su Lidraughts?</string>
+  <string name="newToLidraughts">Nuovo su Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Devi avere un account per farlo</string>
   <string name="signUp">Registrati</string>
   <string name="signupEmailHint">Lo useremo solamente per reimpostare la tua password.</string>
@@ -504,8 +504,8 @@ analizzarla con il computer, commentarla in chat, e condividerla tramire indiriz
   <string name="linkSuggestions">Come Twitter, Facebook, GitHub, Lichess, ...
 Un URL per riga</string>
   <string name="inlineNotation">Notazione in linea</string>
-  <string name="watchLidraughtsTV">Guarda la TV di Lidraughts</string>
-  <string name="previouslyOnLidraughtsTV">Già visti sulla TV di Lidraughts</string>
+  <string name="watchLidraughtsTV">Guarda la TV di Limakhos</string>
+  <string name="previouslyOnLidraughtsTV">Già visti sulla TV di Limakhos</string>
   <string name="collection">Collezione</string>
   <string name="customGamesCollection">Collezione personale di partite</string>
   <string name="editCollection">Modificare collezione</string>
@@ -520,15 +520,15 @@ Un URL per riga</string>
   <string name="activeToday">Attivi oggi</string>
   <string name="activePlayers">Giocatori attivi</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Attenzione, la partita è classificata ma senza limite di tempo!</string>
-  <string name="standardFmjdRegulationsWithDrawingRules">Le partite standard su lidraughts vengono giocate secondo le regole di dama internazionale come stabilite dalla FMJD, comprese le regole di patta che vengono applicate quando solo pochi pezzi sono rimasti sulla scacchiera.</string>
-  <string name="exploreDraughtsVariants">Le altre varianti di dama utilizzano versioni modificate di queste regole e in alcuni casi introducono meccaniche di gioco completamente diverse. Pensa al di fuori degli schemi ed esplora le varianti che lidraughts offre!</string>
+  <string name="standardFmjdRegulationsWithDrawingRules">Le partite standard su Limakhos vengono giocate secondo le regole di dama internazionale come stabilite dalla FMJD, comprese le regole di patta che vengono applicate quando solo pochi pezzi sono rimasti sulla scacchiera.</string>
+  <string name="exploreDraughtsVariants">Le altre varianti di dama utilizzano versioni modificate di queste regole e in alcuni casi introducono meccaniche di gioco completamente diverse. Pensa al di fuori degli schemi ed esplora le varianti che Limakhos offre!</string>
   <string name="rulesAndVariants">Regole &amp; Varianti</string>
   <string name="training">Allenamento</string>
   <string name="yourPuzzleRatingX">Il tuo punteggio in allenamento: %s</string>
   <string name="findTheBestMoveForWhite">Trova la mossa migliore per il Bianco.</string>
   <string name="findTheBestMoveForBlack">Trova la mossa migliore per il Nero.</string>
   <string name="toTrackYourProgress">Tieni traccia dei tuoi progressi:</string>
-  <string name="trainingSignupExplanation">Lidraughts ti assegnerà esercizi in base alle tue abilità, in modo da poterti allenare sempre meglio.</string>
+  <string name="trainingSignupExplanation">Limakhos ti assegnerà esercizi in base alle tue abilità, in modo da poterti allenare sempre meglio.</string>
   <string name="puzzleId">Esercizio %s</string>
   <string name="puzzleOfTheDay">Problema del giorno</string>
   <string name="clickToSolve">Clicca per risolvere</string>
@@ -540,7 +540,7 @@ Un URL per riga</string>
   <string name="butYouCanKeepTrying">Ma puoi continuare a provarci.</string>
   <string name="success">Completato</string>
   <string name="wasThisPuzzleAnyGood">Questo puzzle era interessante?</string>
-  <string name="pleaseVotePuzzle">Aiuta Lidraughts a migliorare, utilizza la freccia su o giù per dare un giudizio:</string>
+  <string name="pleaseVotePuzzle">Aiuta Limakhos a migliorare, utilizza la freccia su o giù per dare un giudizio:</string>
   <string name="thankYou">Grazie!</string>
   <string name="ratingX">Punteggio: %s</string>
   <string name="hidden">nascosto</string>
@@ -664,7 +664,7 @@ Un URL per riga</string>
   <string name="itsYourTurn">Tocca a te!</string>
   <string name="unauthorizedError">Accesso non autorizzato.</string>
   <string name="noInternetConnection">Nessuna connessione internet. Ma puoi sempre giocare offline dal menù.</string>
-  <string name="connectedToLidraughts">Sei ora connesso a lidraughts.org</string>
+  <string name="connectedToLidraughts">Sei ora connesso a Limakhos</string>
   <string name="signedOut">Disconnessione riuscita</string>
   <string name="loginSuccessful">Accesso riuscito</string>
   <string name="opponent">Avversario</string>
@@ -763,7 +763,7 @@ Un URL per riga</string>
   <string name="participantsOnly">Solo partecipanti</string>
   <string name="atLeastOneVariant">Seleziona almeno una variante!</string>
   <string name="invalidTargetPercentage">Inserire un valore fra 50 e 100 o lasciare vuoto</string>
-  <string name="lidraughtsTournaments">Tornei Lidraughts</string>
+  <string name="lidraughtsTournaments">Tornei Limakhos</string>
   <string name="tournamentFAQ">FAQ tornei Arena</string>
   <string name="tournamentOfficial">Ufficiale</string>
   <string name="timeBeforeTournamentStarts">Tempo prima dell\'inizio del torneo</string>
@@ -829,8 +829,8 @@ Un URL per riga</string>
   <string name="accountClosed">L\'account %s è chiuso.</string>
   <string name="accountRegisteredWithoutEmail">L\'account %s è stato registrato senza un indirizzo e-mail.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Registrandoti, accetti i nostri %s</string>
-  <string name="networkLagBetweenYouAndLidraughts">Ping tra te e Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Tempo per elaborare una mossa sul server di Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Ping tra te e Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Tempo per elaborare una mossa sul server di Limakhos</string>
   <string name="downloadAnnotated">Scarica PDN annotato</string>
   <string name="downloadRaw">Scarica PDN senza annotazioni</string>
   <string name="downloadImported">Download importato</string>
@@ -847,7 +847,7 @@ Un URL per riga</string>
   <string name="kidMode">Modalità bambino</string>
   <string name="kidModeIsEnabled">La modalità per bambini è attiva.</string>
   <string name="kidModeExplanation">Questa modalità riguarda la sicurezza: in modalità bambino tutte le comunicazioni sono disabilitate. Si consiglia di attivare questa modalità per bambini e studenti, in modo da proteggerli dagli altri utenti.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">In \"modalità bambino\", al logo di lidraughts viene aggiunto %s, in questo modo sai che il bambino è sicuro.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">In \"modalità bambino\", al logo di Limakhos viene aggiunto %s, in questo modo sai che il bambino è sicuro.</string>
   <string name="enableKidMode">Attiva \"modalità bambino\"</string>
   <string name="disableKidMode">Disattiva \"modalità bambino\"</string>
   <string name="security">Sicurezza</string>
@@ -858,7 +858,7 @@ Un URL per riga</string>
   <string name="speedUpYourAnalysis">Accelera la tua analisi!</string>
   <string name="enableFullCaptureAtXPreferences">Esegui sequenze di cattura in un colpo sulle scacchiere di analisi. La modalità di cattura può essere configurata sotto %s nelle preferenze.</string>
   <string name="playDraughtsEverywhere">Gioca a dama ovunque</string>
-  <string name="asFreeAsLidraughts">Libero come Lidraughts</string>
+  <string name="asFreeAsLidraughts">Libero come Limakhos</string>
   <string name="builtForTheLoveOfDraughtsNotMoney">Sviluppato per l\'amore per la dama, non soldi</string>
   <string name="everybodyGetsAllFeaturesForFree">Tutti hanno le stesse funzionalità gratis</string>
   <string name="zeroAdvertisement">Nessuna pubblicità</string>
@@ -897,7 +897,7 @@ Un URL per riga</string>
   <string name="usernameSuffixInvalid">Il nome utente deve terminare con una lettera o un numero.</string>
   <string name="usernameCharsInvalid">Il nome utente deve contenere solo lettere, numeri, underscore e trattini.</string>
   <string name="usernameUnacceptable">Questo nome utente non è permesso.</string>
-  <string name="directlySupportLidraughts">Supporta direttamente Lidraughts</string>
+  <string name="directlySupportLidraughts">Supporta direttamente Limakhos</string>
   <string name="playDraughtsInStyle">Gioca a dama con stile</string>
   <string name="draughtsBasics">Le basi della dama</string>
   <string name="coaches">Allenatori</string>
@@ -912,7 +912,7 @@ Un URL per riga</string>
   <string name="error.unknown">Valore non valido</string>
   <string name="error.pattern">Contiene caratteri non validi</string>
   <string name="error.eventName">Contiene caratteri non validi. Sono ammesse solo lettere, numeri e segni di punteggiatura comuni.</string>
-  <string name="mustNotContainLidraughts">Non può contenere \"lidraughts\"</string>
+  <string name="mustNotContainLidraughts">Non può contenere \"Limakhos\"</string>
   <string name="mustNotContainATitleThatIsNotVerified">Non può contenere un titolo che non è verificato per il tuo account</string>
   <string name="custom">Altro/Personalizza</string>
   <string name="notifications">Notifiche</string>
@@ -1011,11 +1011,11 @@ Un URL per riga</string>
   <string name="tryToWin">Impegnati a vincere (o almeno a pareggiare) ogni partita che giochi.</string>
   <string name="resignLostGames">Abbandona le partite perse (non far scorrere il tempo a vuoto).</string>
   <string name="temporaryInconvenience">Ci scusiamo per l\'inconveniente temporaneo,</string>
-  <string name="wishYouGreatGames">e ti auguriamo partite memorabili su lidraughts.org.</string>
+  <string name="wishYouGreatGames">e ti auguriamo partite memorabili su Limakhos.</string>
   <string name="thankYouForReading">Grazie per l\'attenzione!</string>
   <string name="lifetimeScore">Scontri diretti</string>
   <string name="currentMatchScore">Punteggio della partita attuale</string>
-  <string name="welcomeToLidraughts">Benvenuto su lidraughts.org!</string>
+  <string name="welcomeToLidraughts">Benvenuto su Limakhos!</string>
   <string name="thisIsYourProfilePage">Questa è la tua pagina profilo.</string>
   <string name="wouldYouLikeToX">Vuoi %s?</string>
   <string name="improveIt" comment="Is included in wouldYouLikeToX as a link. Both together make the question: &#34;Would you like to improve it?&#34;">miglioralo</string>
@@ -1024,9 +1024,9 @@ Un URL per riga</string>
   <string name="improveWithDraughtsTacticsPuzzles">Migliora con esercizi di tattica</string>
   <string name="playTheAI">Gioca contro computer (intelligenza artificiale)</string>
   <string name="playOpponentsWorldwide">Gioca contro avversari da tutto il mondo</string>
-  <string name="followFriends">Segui i tuoi amici su lidraughts</string>
+  <string name="followFriends">Segui i tuoi amici su Limakhos</string>
   <string name="playInTournaments">Gioca un torneo</string>
   <string name="learnFromStudies">Impara dagli studi</string>
-  <string name="configureLidraughts">Configura lidraughts a tuo piacimento</string>
+  <string name="configureLidraughts">Configura Limakhos a tuo piacimento</string>
   <string name="exploreTheSiteAndHaveFun">Esplora il sito e divertiti :)</string>
 </resources>

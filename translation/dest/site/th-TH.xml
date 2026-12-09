@@ -174,4 +174,20 @@
   <string name="variantTitleThai">หมากฮอส 8 ตัว (กติกา TCA 2568): หมากธรรมดากินไปข้างหน้าเท่านั้น ฮอสกินแล้วลงช่องที่อยู่ถัดจากหมากที่ถูกกินทันที เมื่อหมากธรรมดากินไปถึงแถวสุดท้ายจะเป็นฮอสและจบตา เสมออัตโนมัติ</string>
   <string name="thaiDrawRepetition">เสมอ — เดินซ้ำรูปเดิม 3 ครั้ง (ข้อ 13)</string>
   <string name="thaiDraw16Moves">เสมออัตโนมัติ — ครบ 16 ตาเดินโดยไม่มีการกินหรือเดินหมากธรรมดา (ข้อ 14)</string>
+  <string name="freeOnlineDraughts">หมากฮอสออนไลน์ฟรี</string>
+  <string name="siteDescription">เล่นหมากฮอส 8 ตัว (หมากฮอสไทย) ออนไลน์ฟรี หน้าจอสะอาดตา ไม่ต้องสมัครสมาชิก ไม่มีโฆษณา เล่นกับเพื่อน กับคอมพิวเตอร์ หรือสุ่มคู่ต่อสู้</string>
+  <string name="aboutX">เกี่ยวกับ %s</string>
+  <string name="sourceCode">ซอร์สโค้ด</string>
+  <string name="basedOnLidraughts">สร้างบน lidraughts</string>
+  <string name="contact">ติดต่อเรา</string>
+  <string name="termsOfService">ข้อกำหนดการใช้งาน</string>
+  <string name="privacy">ความเป็นส่วนตัว</string>
+  <string name="faqMenu">คำถามที่พบบ่อย</string>
+  <string name="xIsAFreeYLibreOpenSourceDraughtsServer">%1$s เป็นเว็บหมากฮอสโอเพนซอร์ส ใช้ฟรี (%2$s) ไม่มีโฆษณา</string>
+  <string name="really">จริง ๆ</string>
+  <string name="newToLidraughts">เพิ่งมาที่ Limakhos ใช่ไหม?</string>
+  <string name="welcomeToLidraughts">ยินดีต้อนรับสู่ Limakhos!</string>
+  <string name="forum">เว็บบอร์ด</string>
+  <string name="rulesAndVariants">กติกาและประเภทเกม</string>
+  <string name="webmasters">สำหรับผู้พัฒนาเว็บ</string>
 </resources>

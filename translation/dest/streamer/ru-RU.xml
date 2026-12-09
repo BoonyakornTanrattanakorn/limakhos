@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lidraughtsStreamers">Стримеры Lidraughts</string>
-  <string name="lidraughtsStreamer">Стример Lidraughts</string>
+  <string name="lidraughtsStreamers">Стримеры Limakhos</string>
+  <string name="lidraughtsStreamer">Стример Limakhos</string>
   <string name="live">В ЭФИРЕ!</string>
   <string name="offline">ОФЛАЙН</string>
   <string name="currentlyStreaming">Сейчас транслируют: %s</string>
   <string name="lastStream">Последний стрим %s</string>
-  <string name="becomeStreamer">Стать стримером Lidraughts</string>
+  <string name="becomeStreamer">Стать стримером Limakhos</string>
   <string name="doYouHaveStream">У вас есть Twitch или YouTube каналы?</string>
   <string name="hereWeGo">Поехали!</string>
   <string name="allStreamers">Все стримеры</string>
@@ -15,27 +15,27 @@
   <string name="downloadKit">Скачать набор инструментов стримера</string>
   <string name="xIsStreaming">%s стримит</string>
   <string name="rules">Правила стримов</string>
-  <string name="rule1">Добавьте «lidraughts.org» в заголовок вашего стрима при трансляции на Lidraughts.</string>
-  <string name="rule2">Удалите «lidraughts.org», если вы стримите не Lidraughts контент.</string>
-  <string name="rule3">Lidraughts определит ваш стрим автоматически и сделает для вас следующее:</string>
-  <string name="perks">Преимущества стриминга с ключевым словом «lidraughts.org»</string>
-  <string name="perk1">Добавит огненную иконку стримера в вашем профиле Lidraughts.</string>
+  <string name="rule1">Добавьте «Limakhos» в заголовок вашего стрима при трансляции на Limakhos.</string>
+  <string name="rule2">Удалите «Limakhos», если вы стримите не Limakhos контент.</string>
+  <string name="rule3">Limakhos определит ваш стрим автоматически и сделает для вас следующее:</string>
+  <string name="perks">Преимущества стриминга с ключевым словом «Limakhos»</string>
+  <string name="perk1">Добавит огненную иконку стримера в вашем профиле Limakhos.</string>
   <string name="perk2">Переместит наверх в списке стримеров.</string>
-  <string name="perk3">Уведомит ваших подписчиков Lidraughts.</string>
+  <string name="perk3">Уведомит ваших подписчиков Limakhos.</string>
   <string name="perk4">Покажет, что вы стримите, в ваших играх, турнирах и студиях.</string>
   <string name="approved">Ваш стрим подтверждён.</string>
   <string name="pendingReview">Ваш стрим на проверке у модераторов.</string>
   <string name="pleaseFillIn">Пожалуйста, заполните информацию о стриме и загрузите изображение.</string>
-  <string name="whenReady">Когда вы будете готовы оказаться в списке стримеров Lidraughts, %s</string>
+  <string name="whenReady">Когда вы будете готовы оказаться в списке стримеров Limakhos, %s</string>
   <string name="requestReview">запросить отзыв модератора</string>
   <string name="anotherLanguage">Если ваш стрим на языке, отличном от английского, укажите тег вашего языка (%s) в начале заголовка стрима, заключив его в квадратные скобки.
 В качестве примера: «[RU]» для русского языка, «[TR]» для турецкого, «[FR]» для французского и т. д.
-Добавляйте его в заголовок стрима на страницах Twitch или YouTube, а не в настройках стрима Lidraughts.
+Добавляйте его в заголовок стрима на страницах Twitch или YouTube, а не в настройках стрима Limakhos.
 Если ваш стрим на английском языке, то не обязательно включать тег языка.</string>
   <string name="twitchUsername">Ваше имя пользователя или URL на Twitch</string>
   <string name="optionalOrEmpty">Необязательно. Оставьте пустым, если нет</string>
   <string name="youtubeChannel">ID или URL вашего YouTube-канала</string>
-  <string name="streamerName">Ваше имя стримера на Lidraughts</string>
+  <string name="streamerName">Ваше имя стримера на Limakhos</string>
   <plurals name="keepItShort">
     <item quantity="one">Сократите: максимум %s символ</item>
     <item quantity="few">Сократите: максимум %s символа</item>
@@ -55,6 +55,6 @@
   <string name="installBlocker">Установите блокировщик вредоносных программ!</string>
   <string name="beSafe">Боритесь с рекламным спамом и трекерами,
 наводняющими Twitch и YouTube.
-Lidraughts рекомендует uBlock Origin,
+Limakhos рекомендует uBlock Origin,
 бесплатный с открытым исходным кодом.</string>
 </resources>

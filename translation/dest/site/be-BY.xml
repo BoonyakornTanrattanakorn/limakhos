@@ -472,8 +472,8 @@
   <string name="country">Краіна</string>
   <string name="socialMediaLinks">Спасылкі на сацсеткі</string>
   <string name="inlineNotation">Убудаваная натацыя</string>
-  <string name="watchLidraughtsTV">Глядзець Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Раней на Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Глядзець Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Раней на Limakhos TV</string>
   <string name="onlinePlayers">Гульцы анлайн</string>
   <string name="activeToday">Гулялі сёння</string>
   <string name="activePlayers">Актыўныя гульцы</string>
@@ -483,7 +483,7 @@
   <string name="findTheBestMoveForWhite">Знайдзіце лепшы ход за белых.</string>
   <string name="findTheBestMoveForBlack">Знайдзіце лепшы ход за чорных.</string>
   <string name="toTrackYourProgress">Зарэгіструйцеся, каб адсочваць свой прагрэс:</string>
-  <string name="trainingSignupExplanation">Lidraughts падбірае галаваломкі для вашага ўзроўню, каб вы маглі трэніравацца больш эфектыўна.</string>
+  <string name="trainingSignupExplanation">Limakhos падбірае галаваломкі для вашага ўзроўню, каб вы маглі трэніравацца больш эфектыўна.</string>
   <string name="puzzleId">Галаваломка %s</string>
   <string name="puzzleOfTheDay">Галаваломка дня</string>
   <string name="clickToSolve">Пстрыкніце, каб вырашыць</string>
@@ -495,7 +495,7 @@
   <string name="butYouCanKeepTrying">Паспрабуйце яшчэ раз.</string>
   <string name="success">Поспех</string>
   <string name="wasThisPuzzleAnyGood">Ці спадабалася вам гэтая галаваломка?</string>
-  <string name="pleaseVotePuzzle">Пакіньце свой голас, каб дапамагчы Lidraughts прапаноўваць гульцам найлепшыя галаваломкі:</string>
+  <string name="pleaseVotePuzzle">Пакіньце свой голас, каб дапамагчы Limakhos прапаноўваць гульцам найлепшыя галаваломкі:</string>
   <string name="thankYou">Дзякуй!</string>
   <string name="ratingX">Рэйтынг: %s</string>
   <string name="hidden">схаваны</string>
@@ -621,7 +621,7 @@
   <string name="itsYourTurn">Зараз ваш ход!</string>
   <string name="unauthorizedError">Няма доступу.</string>
   <string name="noInternetConnection">Няма злучэньня зь сецівам. Ты ўсё яшчэ можаш згуляць у афлайн мэню.</string>
-  <string name="connectedToLidraughts">Ты цяпер падлучаны да lidraughts.org</string>
+  <string name="connectedToLidraughts">Ты цяпер падлучаны да Limakhos</string>
   <string name="signedOut">Ты выйшаў з свайго акаўту</string>
   <string name="loginSuccessful">Ты ўвайшоў у свой акаўнт</string>
   <string name="opponent">Апанэнт</string>
@@ -685,7 +685,7 @@
   <string name="simulAddExtraTime">Вы можаце ўзяць сабе дадатковы час на роздумы.</string>
   <string name="simulHostExtraTime">Дадатковы час для арганізатара</string>
   <string name="everyone">Кожны</string>
-  <string name="lidraughtsTournaments">Турніры Lidraughts</string>
+  <string name="lidraughtsTournaments">Турніры Limakhos</string>
   <string name="tournamentFAQ">FAQ турніру</string>
   <string name="tournamentOfficial">Афіцыйны</string>
   <string name="timeBeforeTournamentStarts">Турнір пачнецца праз</string>
@@ -728,7 +728,7 @@
   <string name="accountClosed">Уліковы запіс %s зачынены.</string>
   <string name="accountRegisteredWithoutEmail">Уліковы запіс %s быў зарэгістраваны без электроннай пошты.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Звярніце ўвагу: рэгіструючыся, вы прымаеце нашыя %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Затрымка сеткі паміж вамі і Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Затрымка сеткі паміж вамі і Limakhos</string>
   <string name="timeToProcessAMoveOnLidraughtsServer">Час апрацоўкі ходу на серверы</string>
   <string name="downloadAnnotated">Спампаваць з анатацыямі</string>
   <string name="downloadRaw">Спампаваць без анатацый</string>
@@ -745,14 +745,14 @@
   <string name="youHaveAlreadyRegisteredTheEmail">Вы ўжо рэгістравалі гэты адрас: %s</string>
   <string name="kidMode">Дзіцячы рэжым</string>
   <string name="kidModeExplanation">Гэта для бяспекі. У дзіцячым рэжыме адключаны ўсе камунікацыі на сайце. Уключыце гэта для вашых дзяцей і школьнікаў, каб абараніць іх ад іншых карыстачоў Інтэрнэту.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">У дзіцячым рэжыме лагатып Lidraughts атрымвае значок у выглядзе %s, так што вы ведаеце, што вашы дзеці знаходзяцца ў бяспецы.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">У дзіцячым рэжыме лагатып Limakhos атрымвае значок у выглядзе %s, так што вы ведаеце, што вашы дзеці знаходзяцца ў бяспецы.</string>
   <string name="enableKidMode">Уключыць дзіцячы рэжым</string>
   <string name="disableKidMode">Адключыць дзіцячы рэжым</string>
   <string name="security">Бяспека</string>
   <string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Гэта спіс прылад, з якіх уваходзілі ў ваш акаўнт. Скасуеце кожныя падазроныя сеансы.</string>
   <string name="alternativelyYouCanX">У якасці альтэрнатывы вы можаце %s.</string>
   <string name="revokeAllSessions">скасаваць усе сесіі</string>
-  <string name="asFreeAsLidraughts">Бясплатна, як і Lidraughts</string>
+  <string name="asFreeAsLidraughts">Бясплатна, як і Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Кожны бясплатна атрымлівае ўсе магчымасці</string>
   <string name="zeroAdvertisement">Без рэкламы</string>
   <string name="fullFeatured">Паўнавартасны</string>
@@ -792,7 +792,7 @@
   <string name="usernameSuffixInvalid">Імя карыстальніка павінна сканчацца на лічбу або літару.</string>
   <string name="usernameCharsInvalid">Імя карыстальніка можа ўтрымліваць толькі літары, лічбы, ніжнія падкрэсліванні і злучок.</string>
   <string name="usernameUnacceptable">Недапушчальнае імя карыстальніка.</string>
-  <string name="directlySupportLidraughts">Падтрымайце Lidraughts</string>
+  <string name="directlySupportLidraughts">Падтрымайце Limakhos</string>
   <string name="playDraughtsInStyle">Гуляйце стылёва!</string>
   <string name="coaches">Трэнеры</string>
   <string name="invalidPdn">Некарэктны PDN</string>
@@ -886,7 +886,7 @@
   <string name="tryToWin">Паспрабуйце перамагчы (або звесці на нічыю) кожную вашу гульню.</string>
   <string name="resignLostGames">Здавайцеся ў ясна прайграных гульнях (а не чакайце, пакуль час скончыцца).</string>
   <string name="temporaryInconvenience">Мы просім прабачэння за часовыя нязручнасці,</string>
-  <string name="wishYouGreatGames">і жадаем вам вельмі добрых гульняў на lidraughts.org.</string>
+  <string name="wishYouGreatGames">і жадаем вам вельмі добрых гульняў на Limakhos.</string>
   <string name="thankYouForReading">Дзякуй за ўвагу!</string>
   <string name="lifetimeScore">Лік за ўвесь час</string>
   <string name="currentMatchScore">Лік бягучага матчу</string>

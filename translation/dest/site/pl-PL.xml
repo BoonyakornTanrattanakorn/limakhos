@@ -176,7 +176,7 @@
   <string name="logOut">Wyloguj</string>
   <string name="signIn">Zaloguj się</string>
   <string name="youMustSignInToJoinIt">Musisz %s aby dołączyć</string>
-  <string name="newToLidraughts">Nowy na Lidraughts?</string>
+  <string name="newToLidraughts">Nowy na Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Musisz mieć konto, aby to zrobić</string>
   <string name="signUp">Zarejestruj się</string>
   <string name="signupEmailHint">Użyjemy go tylko do resetowania hasła.</string>
@@ -562,8 +562,8 @@ poproszenia o analizę komputerową, omówienia jej z innymi oraz udostępnienia
   <string name="linkSuggestions">Takie jak Twitter, Facebook, GitHub, Lichess, …
 jeden adres URL na linię</string>
   <string name="inlineNotation">Notacja inline</string>
-  <string name="watchLidraughtsTV">Oglądaj Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Poprzednio w Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Oglądaj Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Poprzednio w Limakhos TV</string>
   <string name="collection">Kolekcja</string>
   <string name="customGamesCollection">Kolekcja gier dowolnych</string>
   <string name="editCollection">Edytuj kolekcję</string>
@@ -578,15 +578,15 @@ jeden adres URL na linię</string>
   <string name="activeToday">Aktywni dzisiaj</string>
   <string name="activePlayers">Aktywni gracze</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Uwaga - ta gra jest rankingowa ale nie ma limitu czasu!</string>
-  <string name="standardFmjdRegulationsWithDrawingRules">Podstawową odmianą warcabów, w które można zagrać na lidraughts.org to warcaby międzynarodowe (polskie), które są oparte na zasadach ustalonych przez Światowy Związek Warcabowy (FMJD - franc. Fédération Mondiale du Jeu de Dames). Organizacja ta nadzoruje rozgrywki o mistrzostwo świata oraz nadaje międzynarodowe tytuły warcabowe. Zasady uwzględniają rozstrzyganie sytuacji remisowych w końcowej fazie gry, kiedy na warcabnicy zostaje zaledwie kilka bierek.</string>
-  <string name="exploreDraughtsVariants">Oprócz warcabów międzynarodowych dostępnych jest tu kilka popularnych odmian gier warcabowych, które mimo iż nieznacznie różnią się swoimi zasadami, potrafią całkowicie odmienić charakter rozgrywki. Wytęż swoje szare komórki i odkryj możliwości, które lidraughts ma do zaoferowania!</string>
+  <string name="standardFmjdRegulationsWithDrawingRules">Podstawową odmianą warcabów, w które można zagrać na Limakhos to warcaby międzynarodowe (polskie), które są oparte na zasadach ustalonych przez Światowy Związek Warcabowy (FMJD - franc. Fédération Mondiale du Jeu de Dames). Organizacja ta nadzoruje rozgrywki o mistrzostwo świata oraz nadaje międzynarodowe tytuły warcabowe. Zasady uwzględniają rozstrzyganie sytuacji remisowych w końcowej fazie gry, kiedy na warcabnicy zostaje zaledwie kilka bierek.</string>
+  <string name="exploreDraughtsVariants">Oprócz warcabów międzynarodowych dostępnych jest tu kilka popularnych odmian gier warcabowych, które mimo iż nieznacznie różnią się swoimi zasadami, potrafią całkowicie odmienić charakter rozgrywki. Wytęż swoje szare komórki i odkryj możliwości, które Limakhos ma do zaoferowania!</string>
   <string name="rulesAndVariants">Zasady i Odmiany Gry</string>
   <string name="training">Zadania warcabowe</string>
   <string name="yourPuzzleRatingX">Twój ranking treningowy: %s</string>
   <string name="findTheBestMoveForWhite">Znajdź najlepszy ruch dla białych.</string>
   <string name="findTheBestMoveForBlack">Znajdź najlepszy ruch dla czarnych.</string>
   <string name="toTrackYourProgress">Śledź swoje postępy:</string>
-  <string name="trainingSignupExplanation">Lidraughts będzie proponował zadania dostosowane do Twoich umiejętności, by sesje treningowe były jak najowocniejsze.</string>
+  <string name="trainingSignupExplanation">Limakhos będzie proponował zadania dostosowane do Twoich umiejętności, by sesje treningowe były jak najowocniejsze.</string>
   <string name="puzzleId">Zadanie %s</string>
   <string name="puzzleOfTheDay">Zadanie dnia</string>
   <string name="clickToSolve">Kliknij, aby rozwiązać</string>
@@ -729,7 +729,7 @@ jeden adres URL na linię</string>
   <string name="itsYourTurn">Twój ruch!</string>
   <string name="unauthorizedError">Brak dostępu.</string>
   <string name="noInternetConnection">Brak połączenia. Możesz jednak wybrać z menu opcję gry offline.</string>
-  <string name="connectedToLidraughts">Zostałeś połączony z lidraughts.org</string>
+  <string name="connectedToLidraughts">Zostałeś połączony z Limakhos</string>
   <string name="signedOut">Wylogowałeś się</string>
   <string name="loginSuccessful">Jesteś zalogowany</string>
   <string name="opponent">Przeciwnik</string>
@@ -829,7 +829,7 @@ jeden adres URL na linię</string>
   <string name="participantsOnly">Tylko uczestnicy</string>
   <string name="atLeastOneVariant">Wybierz przynajmniej jeden wariant!</string>
   <string name="invalidTargetPercentage">Wprowadź wartość między 50 a 100, lub pozostaw puste pole</string>
-  <string name="lidraughtsTournaments">Turnieje Lidraughts</string>
+  <string name="lidraughtsTournaments">Turnieje Limakhos</string>
   <string name="tournamentFAQ">Turnieje typu Arena FAQ</string>
   <string name="tournamentOfficial">Oficjalny</string>
   <string name="timeBeforeTournamentStarts">Czas do rozpoczęcia turnieju</string>
@@ -881,8 +881,8 @@ jeden adres URL na linię</string>
   <string name="accountClosed">Konto %s jest zamknięte.</string>
   <string name="accountRegisteredWithoutEmail">Konto %s zostało zarejestrowane bez adresu e-mail.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Rejestrując się wyrażasz zgodę na przestrzeganie %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Opóźnienie w połączeniu internetowym pomiędzy Tobą i Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Czas przetwarzania ruchu na serwerze Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Opóźnienie w połączeniu internetowym pomiędzy Tobą i Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Czas przetwarzania ruchu na serwerze Limakhos</string>
   <string name="downloadAnnotated">Pobierz z komentarzem</string>
   <string name="downloadRaw">Pobierz bez komentarza</string>
   <string name="downloadImported">Pobierz zaimportowane partie</string>
@@ -898,7 +898,7 @@ jeden adres URL na linię</string>
   <string name="youHaveAlreadyRegisteredTheEmail">Już zarejestrowałeś/aś adres %s</string>
   <string name="kidMode">Tryb dla dzieci</string>
   <string name="kidModeExplanation">W trybie dla dzieci możliwość komunikacji z innymi jest wyłączona. Włącz ten tryb dla swoich dzieci aby chronić je przed możliwymi zagrożeniami ze strony innych użytkowników.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">W trybie dla dzieci logo Lidraughts ma dodatkową ikonę %s, wiesz wtedy, że Twoje dziecko jest chronione.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">W trybie dla dzieci logo Limakhos ma dodatkową ikonę %s, wiesz wtedy, że Twoje dziecko jest chronione.</string>
   <string name="enableKidMode">Włącz tryb dla dzieci</string>
   <string name="disableKidMode">Wyłącz tryb dla dzieci</string>
   <string name="security">Bezpieczeństwo</string>
@@ -909,7 +909,7 @@ jeden adres URL na linię</string>
   <string name="speedUpYourAnalysis">Przyspiesz twoją analizę!</string>
   <string name="enableFullCaptureAtXPreferences">Zagraj bicie wielokrotne na raz na warcabnicy z analizą. Tryb bicia może być skonfigurowany na %s preferencjach</string>
   <string name="playDraughtsEverywhere">Zagraj gdziekolwiek w warcaby</string>
-  <string name="asFreeAsLidraughts">Darmowa jak całe lidraughts</string>
+  <string name="asFreeAsLidraughts">Darmowa jak całe Limakhos</string>
   <string name="builtForTheLoveOfDraughtsNotMoney">Stworzona z miłości do warcabów, nie dla pieniędzy</string>
   <string name="everybodyGetsAllFeaturesForFree">Pełna funkcjonalność za darmo dla wszystkich</string>
   <string name="zeroAdvertisement">Brak reklam</string>
@@ -950,7 +950,7 @@ jeden adres URL na linię</string>
   <string name="usernameSuffixInvalid">Nazwa użytkownika musi kończyć się literą lub liczbą.</string>
   <string name="usernameCharsInvalid">Nazwa użytkownika może zawierać tylko litery, cyfry, znaki podkreślenia i myślniki.</string>
   <string name="usernameUnacceptable">Ta nazwa użytkownika jest niedozwolona.</string>
-  <string name="directlySupportLidraughts">Wspomóż Lidraughts</string>
+  <string name="directlySupportLidraughts">Wspomóż Limakhos</string>
   <string name="playDraughtsInStyle">Zagraj w warcaby w stylu</string>
   <string name="draughtsBasics">Podstawy warcabów</string>
   <string name="coaches">Trenerzy</string>
@@ -965,7 +965,7 @@ jeden adres URL na linię</string>
   <string name="error.unknown">Nieprawidłowa wartość</string>
   <string name="error.pattern">Zawiera niedozwolone znaki</string>
   <string name="error.eventName">Zawiera nieprawidłowe znaki. Akceptowane są tylko litery, cyfry i wspólne znaki interpunkcyjne.</string>
-  <string name="mustNotContainLidraughts">Nie może zawierać \"lidraughts\"</string>
+  <string name="mustNotContainLidraughts">Nie może zawierać \"Limakhos\"</string>
   <string name="mustNotContainATitleThatIsNotVerified">Nie może zawierać tytułu który nie jest zweryfikowany z Twoim kontem</string>
   <string name="custom">Niestandardowa</string>
   <string name="notifications">Powiadomienia</string>
@@ -1074,7 +1074,7 @@ jeden adres URL na linię</string>
   <string name="tryToWin">Staraj się wygrać (lub przynajmniej zremisować) każdą grę, którą grasz.</string>
   <string name="resignLostGames">Poddaj przegraną grę (nie pozwólm aby wyczerpał się czas).</string>
   <string name="temporaryInconvenience">Przepraszamy za tymczasowe niedogodności,</string>
-  <string name="wishYouGreatGames">i życzymy Ci wspaniałych gier na lidraughts.org.</string>
+  <string name="wishYouGreatGames">i życzymy Ci wspaniałych gier na Limakhos.</string>
   <string name="thankYouForReading">Dziękujemy za przeczytanie!</string>
   <string name="lifetimeScore">Punktacja od początku istnienia</string>
   <string name="currentMatchScore">Punktacja bieżącego meczu</string>

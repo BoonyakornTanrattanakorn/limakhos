@@ -330,7 +330,7 @@
   <string name="biography">Cofiant</string>
   <string name="socialMediaLinks">Dolenni cyfryngau cymdeithasol</string>
   <string name="inlineNotation">Nodiant mewnlin</string>
-  <string name="previouslyOnLidraughtsTV">Ar Lidraughts TV yn barod</string>
+  <string name="previouslyOnLidraughtsTV">Ar Limakhos TV yn barod</string>
   <string name="onlinePlayers">Chwarewyr ar-lein</string>
   <string name="activePlayers">Chwaraewyr gweithredol</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Mae\'r gêm yn swyddogol ond nid oes cloc ganddi!</string>
@@ -459,7 +459,7 @@
   <string name="simulClockHint">Cloc Fischer. Os dach chi\'n chwarae yn fwy o chwaraewyr, bydd angen mwy o amser gennoch.</string>
   <string name="simulAddExtraTime">Gellwch ychwanegu amser at dy gloc i\'ch helpu ymdopi â\'r cystadleuaeth simul.</string>
   <string name="simulHostExtraTime">Amser ychwanegol i gloc y gweinydd</string>
-  <string name="lidraughtsTournaments">Cystadleuaethau Lidraughts</string>
+  <string name="lidraughtsTournaments">Cystadleuaethau Limakhos</string>
   <string name="tournamentFAQ">C&amp;A am gystadleuaethau</string>
   <string name="timeBeforeTournamentStarts">Amser cyn i\'r cystadleuaeth gychwyn</string>
   <string name="keyboardShortcuts">Llwybrau byrion bysellfwrdd</string>
@@ -483,8 +483,8 @@
   <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Os nad ydych yn gweld y neges, gwiriwch llefydd arall fel y sbwriel, spam ac ati.</string>
   <string name="weHaveSentYouAnEmailTo">Anfonwyd neges e-bost at %s. Cliciwch ar y dolen yn y neges i ailosod eich cyfrinair.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Gan gofrestru, ydych yn cytuno ar ein %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Oediad rhwng Lidraughts a chi</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Amser sydd angen i brosesu symudiad ar weinydd Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Oediad rhwng Limakhos a chi</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Amser sydd angen i brosesu symudiad ar weinydd Limakhos</string>
   <string name="downloadAnnotated">Llwytho i lawr gan sylwadau</string>
   <string name="downloadRaw">Llwytho i lawr heb sylwadau</string>
   <string name="downloadImported">Lwytho i lawr gêm wedi\'i mewnforio</string>
@@ -498,12 +498,12 @@
   <string name="withEverybody">Gyda pawb</string>
   <string name="kidMode">Dull plentyn</string>
   <string name="kidModeExplanation">Mewn modd plant, fydd cyfathrebu wedi ei analluogi. Defnyddiwch y modd yma ar gyfer plant a disgyblion ysgol i\'w hamddiffyn rhag defnyddwyr eraill o\'r rhyngrwyd.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Pan mewn modd plant, fydd eicon %s ar logo Lidraughts, fel y byddwch yn gwybod fod eich plant yn saff.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Pan mewn modd plant, fydd eicon %s ar logo Limakhos, fel y byddwch yn gwybod fod eich plant yn saff.</string>
   <string name="enableKidMode">Galluogi modd plant</string>
   <string name="disableKidMode">Analluogi modd plant</string>
   <string name="security">Diogelwch</string>
   <string name="revokeAllSessions">dirymu pob sesiwn</string>
-  <string name="asFreeAsLidraughts">Yn ddi-dâl fel lidraughts</string>
+  <string name="asFreeAsLidraughts">Yn ddi-dâl fel Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Caiff pawb popeth am ddim</string>
   <string name="zeroAdvertisement">Dim hysbyseb</string>
   <string name="fullFeatured">Pob nodwedd</string>

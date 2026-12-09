@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Apstipriniet savu lidraughts.org kontu, %s</string>
-  <string name="emailConfirm_click">Noklikšķiniet uz saites lai aktivizētu savu Lidraughts kontu:</string>
-  <string name="emailConfirm_ignore">Ja tas nebijāt jūs, kas reģistrējās Lidraughts, tad varat droši neņemt vērā šo vēstuli.</string>
-  <string name="passwordReset_subject">Atjaunojiet savu lidraughts.org paroli, %s</string>
+  <string name="emailConfirm_subject">Apstipriniet savu Limakhos kontu, %s</string>
+  <string name="emailConfirm_click">Noklikšķiniet uz saites lai aktivizētu savu Limakhos kontu:</string>
+  <string name="emailConfirm_ignore">Ja tas nebijāt jūs, kas reģistrējās Limakhos, tad varat droši neņemt vērā šo vēstuli.</string>
+  <string name="passwordReset_subject">Atjaunojiet savu Limakhos paroli, %s</string>
   <string name="passwordReset_intro">Mēs saņēmām pieprasījumu atjaunot jūsu konta paroli.</string>
   <string name="passwordReset_clickOrIgnore">Ja veicāt šo pieprasījumu, noklikšķiniet uz zemāk esošās saites. Pretējā gadījumā jūs varat neņemt vērā šo e-pastu.</string>
   <string name="emailChange_subject">Apstipriniet jauno e-pasta adresi, %s</string>
   <string name="emailChange_intro">Jūs pieprasījāt nomainīt savu e-pasta adresi.</string>
   <string name="emailChange_click">Lai pārliecinātos, ka jums ir pieeja šim e-pastam, lūdzu, noklikšķiniet uz šīs saites:</string>
-  <string name="welcome_subject">Laipni lūdzam iekš lidraughts.org, %s</string>
-  <string name="welcome_text">Tu esi veiksmīgi izveidojis savu kontu iekš https://lidraughts.org.
+  <string name="welcome_subject">Laipni lūdzam iekš Limakhos, %s</string>
+  <string name="welcome_text">Tu esi veiksmīgi izveidojis savu kontu iekš https://limakhos.tanrattanakorn.com.
 
 Tava profila lapa ir atrodama šeit: %1$s. Vari to pielāgot šeit: %2$s.
 

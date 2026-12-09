@@ -20,7 +20,7 @@
   <string name="otherMethods">האם יש אמצעים אחרים לתרום?</string>
   <string name="patronFeatures">האם יש יתרונות ששמורים רק עבור תומכים?</string>
   <string name="featuresComparison">צפו בהבדלים בין החשבונות</string>
-  <string name="youSupportWith">את/ה תומכ/ת ב־lidraughts.org עם תרומה של %s בחודש.</string>
+  <string name="youSupportWith">את/ה תומכ/ת ב־Limakhos עם תרומה של %s בחודש.</string>
   <string name="tyvm">תודה רבה מאוד על העזרה שלך. את/ה תותח/ית!</string>
   <string name="currentStatus">סטטוס נוכחי</string>
   <string name="nextPayment">התשלום הבא</string>
@@ -35,5 +35,5 @@
   <string name="transactionCompleted">העסקה שלך הושלמה, וקבלה על התרומה שלך נשלחה אליך בדוא\"ל.</string>
   <string name="permanentPatron">עכשיו יש לך חשבון תומך/ת קבוע.</string>
   <string name="checkOutProfile">הסתכלו על עמוד הפרופיל שלכם!</string>
-  <string name="downgradeNextMonth">בעוד חודש, לא נחייב אותך שוב, וחשבון Lidraughts שלך יחזור להיות חשבון רגיל.</string>
+  <string name="downgradeNextMonth">בעוד חודש, לא נחייב אותך שוב, וחשבון Limakhos שלך יחזור להיות חשבון רגיל.</string>
 </resources>

@@ -293,7 +293,7 @@
   <string name="lastName">姓</string>
   <string name="biography">個人簡介</string>
   <string name="socialMediaLinks">官方社群連結</string>
-  <string name="previouslyOnLidraughtsTV">過去的Lidraughts TV直播</string>
+  <string name="previouslyOnLidraughtsTV">過去的Limakhos TV直播</string>
   <string name="findTheBestMoveForWhite">為白方找出最佳移動</string>
   <string name="findTheBestMoveForBlack">為黑方找出最佳移動</string>
   <string name="puzzleId">謎題 %s</string>
@@ -410,7 +410,7 @@
     <item quantity="other">%s個論壇貼文</item>
   </plurals>
   <string name="watchGames">觀看對局直播</string>
-  <string name="tpTimeSpentOnTV">花在Lidraughts TV觀看直播的時間：%s</string>
+  <string name="tpTimeSpentOnTV">花在Limakhos TV觀看直播的時間：%s</string>
   <string name="watch">觀看</string>
   <string name="videoLibrary">影片庫</string>
   <string name="streamersMenu" comment="This appears in the top menu, so try to keep it as short as possible.">實況主</string>
@@ -438,7 +438,7 @@
   <string name="simulAddExtraTime">您可以給您的時鍾多加點時間以幫助您應對車輪戰。</string>
   <string name="simulHostExtraTime">主持人的额外时间</string>
   <string name="everyone">所有人</string>
-  <string name="lidraughtsTournaments">Lidraughts比赛</string>
+  <string name="lidraughtsTournaments">Limakhos比赛</string>
   <string name="tournamentFAQ">比赛常见问题</string>
   <string name="timeBeforeTournamentStarts">比赛准备时间</string>
   <string name="keyboardShortcuts">快捷键</string>
@@ -478,7 +478,7 @@
   <string name="accountClosed">帳戶 %s 被關閉。</string>
   <string name="accountRegisteredWithoutEmail">帳戶 %s 未使用電子郵箱註冊。</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">您一登记，我们就假设您同意尊重我们的使用规则（%s）。</string>
-  <string name="networkLagBetweenYouAndLidraughts">您和 Lidraughts 之間的網絡時滯</string>
+  <string name="networkLagBetweenYouAndLidraughts">您和 Limakhos 之間的網絡時滯</string>
   <string name="downloadAnnotated">下载带笔记的记录</string>
   <string name="downloadRaw">下载无笔记的记录</string>
   <string name="crosstable">历史表</string>
@@ -488,7 +488,7 @@
   <string name="withEverybody">與所有人分享</string>
   <string name="kidMode">兒童模式</string>
   <string name="kidModeExplanation">考量安全，在兒童模式中，網站上全部的文字交流將會被關閉。開啟此模式來保護你的孩子及學生不被網路上的人傷害。</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">在兒童模式下，Lidraughts的標誌會有一個%s圖示，讓你知道你的孩子是安全的。</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">在兒童模式下，Limakhos的標誌會有一個%s圖示，讓你知道你的孩子是安全的。</string>
   <string name="enableKidMode">啟用兒童模式</string>
   <string name="disableKidMode">停用兒童模式</string>
   <string name="security">資訊安全相關設定</string>
@@ -593,7 +593,7 @@
   <string name="howToAvoidThis">如何避免這件事發生?</string>
   <string name="resignLostGames">棄權(不要讓時間耗盡)</string>
   <string name="temporaryInconvenience">對於給您帶來的不便，我們深表歉意</string>
-  <string name="wishYouGreatGames">並祝您在lidraughts.org上玩得開心。</string>
+  <string name="wishYouGreatGames">並祝您在Limakhos上玩得開心。</string>
   <string name="thankYouForReading">感謝您的閱讀!</string>
   <string name="lifetimeScore">帳戶總分</string>
   <string name="currentMatchScore">現時的對局分數</string>

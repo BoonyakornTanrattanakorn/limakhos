@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lidraughtsStreamers">Streamerzy Lidraughts</string>
-  <string name="lidraughtsStreamer">Streamer Lidraughts</string>
+  <string name="lidraughtsStreamers">Streamerzy Limakhos</string>
+  <string name="lidraughtsStreamer">Streamer Limakhos</string>
   <string name="live">NA ŻYWO!</string>
   <string name="offline">NIEAKTYWNY</string>
   <string name="currentlyStreaming">Aktualny stream: %s</string>
   <string name="lastStream">Ostatni stream %s</string>
-  <string name="becomeStreamer">Zostań streamerem Lidraughts</string>
+  <string name="becomeStreamer">Zostań streamerem Limakhos</string>
   <string name="doYouHaveStream">Czy masz stream na Twitch lub YouTube?</string>
   <string name="hereWeGo">No to zaczynamy!</string>
   <string name="allStreamers">Wszyscy streamerzy</string>
@@ -15,26 +15,26 @@
   <string name="downloadKit">Pobierz zestaw streamera</string>
   <string name="xIsStreaming">%s strumieniuje</string>
   <string name="rules">Zasady strumieniowania</string>
-  <string name="rule1">Dołącz słowo kluczowe \"lidraughts.org\" w tytule streamu podczas streamowania na Lidraughts.</string>
-  <string name="rule2">Usuń słowo kluczowe, gdy strumieniujesz coś spoza Lidraughts.</string>
-  <string name="rule3">Lidraughts automatycznie wykryje Twoją emisję i aktywuje poniższe korzyści:</string>
+  <string name="rule1">Dołącz słowo kluczowe \"Limakhos\" w tytule streamu podczas streamowania na Limakhos.</string>
+  <string name="rule2">Usuń słowo kluczowe, gdy strumieniujesz coś spoza Limakhos.</string>
+  <string name="rule3">Limakhos automatycznie wykryje Twoją emisję i aktywuje poniższe korzyści:</string>
   <string name="perks">Korzyści przy emisji ze słowem kluczowym</string>
-  <string name="perk1">Ikona płomienia na profilu Lidraughts.</string>
+  <string name="perk1">Ikona płomienia na profilu Limakhos.</string>
   <string name="perk2">Awans na górę listy streamerów.</string>
-  <string name="perk3">Powiadomienie obserwujących Cię na Lidraughts.</string>
+  <string name="perk3">Powiadomienie obserwujących Cię na Limakhos.</string>
   <string name="perk4">Informacja o emisji w Twoich partiach, turniejach i opracowaniach.</string>
   <string name="approved">Twój stream został zatwierdzony.</string>
   <string name="pendingReview">Twój stream jest sprawdzany przez moderatorów.</string>
   <string name="pleaseFillIn">Wypełnij informacje o sobie i prześlij swoje zdjęcie.</string>
-  <string name="whenReady">Gdy jesteś gotowy do pojawienia się na liście streamerów Lidraughts, %s</string>
+  <string name="whenReady">Gdy jesteś gotowy do pojawienia się na liście streamerów Limakhos, %s</string>
   <string name="requestReview">poproś o recenzję moderatora</string>
   <string name="anotherLanguage">Jeśli Twoja emisja będzie odbywać się w języku innym niż angielski, dodaj na początku jego tytułu poprawny znacznik języka w nawiasach kwadratowych (%s).
 Przykładowo: dodaj „[PL]” w przypadku języka polskiego, „[DE]” – niemieckiego, „[FR]” – francuskiego itd.
-Umieść go w tytule emisji na stronie Twitcha lub YouTube, a nie w ustawieniach emisji Lidraughts. Nie ma potrzeby dodawania znacznika języka, jeśli emisja będzie w języku angielskim.</string>
+Umieść go w tytule emisji na stronie Twitcha lub YouTube, a nie w ustawieniach emisji Limakhos. Nie ma potrzeby dodawania znacznika języka, jeśli emisja będzie w języku angielskim.</string>
   <string name="twitchUsername">Twoja nazwa użytkownika lub adres URL na Twitch</string>
   <string name="optionalOrEmpty">Opcjonalne. Jeśli brak, pozostaw puste</string>
   <string name="youtubeChannel">ID lub adres URL Twojego kanału YouTube</string>
-  <string name="streamerName">Twoja nazwa streamera na Lidraughts</string>
+  <string name="streamerName">Twoja nazwa streamera na Limakhos</string>
   <plurals name="keepItShort">
     <item quantity="one">Zachowaj zwięzłość: maksymalnie %s znak</item>
     <item quantity="few">Zachowaj zwięzłość: maksymalnie %s znaki</item>
@@ -53,5 +53,5 @@ Umieść go w tytule emisji na stronie Twitcha lub YouTube, a nie w ustawieniach
   <string name="maxSize">Maksymalny rozmiar: %s</string>
   <string name="installBlocker">Zainstaluj blokadę złośliwego oprogramowania!</string>
   <string name="beSafe">Uwolnij się od reklam i śledzenia przez Twitch i YouTube.
-Lidraughts zaleca zainstalowanie uBlock Origin, który jest darmowy i ma otwarte źródła.</string>
+Limakhos zaleca zainstalowanie uBlock Origin, który jest darmowy i ma otwarte źródła.</string>
 </resources>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lidraughtsStreamers">Lidraughts streamers</string>
-  <string name="lidraughtsStreamer">Lidraughts streamer</string>
+  <string name="lidraughtsStreamers">Limakhos streamers</string>
+  <string name="lidraughtsStreamer">Limakhos streamer</string>
   <string name="live">LIVE!</string>
   <string name="offline">OFFLINE</string>
   <string name="currentlyStreaming">Nu aan het streamen: %s</string>
   <string name="lastStream">Laatste stream: %s</string>
-  <string name="becomeStreamer">Word een Lidraughts streamer</string>
+  <string name="becomeStreamer">Word een Limakhos streamer</string>
   <string name="doYouHaveStream">Heb je een Twitch- of YouTube-kanaal?</string>
   <string name="hereWeGo">Daar gaan we!</string>
   <string name="allStreamers">Alle streamers</string>
@@ -15,27 +15,27 @@
   <string name="downloadKit">Download streamer kit</string>
   <string name="xIsStreaming">%s is aan het streamen</string>
   <string name="rules">Streaming regels</string>
-  <string name="rule1">Voeg het trefwoord \"lidraughts.org\" toe aan je stream titel wanneer je streamt op Lidraughts.</string>
-  <string name="rule2">Verwijder het trefwoord wanneer je niet-Lidraughts dingen streamt.</string>
-  <string name="rule3">Lidraughts zal je stream automatisch detecteren en je de volgende voordelen geven:</string>
+  <string name="rule1">Voeg het trefwoord \"Limakhos\" toe aan je stream titel wanneer je streamt op Limakhos.</string>
+  <string name="rule2">Verwijder het trefwoord wanneer je niet-Limakhos dingen streamt.</string>
+  <string name="rule3">Limakhos zal je stream automatisch detecteren en je de volgende voordelen geven:</string>
   <string name="perks">Voordelen van het streamen met een trefwoord</string>
-  <string name="perk1">Krijg een brandende streamer icoon op je Lidraughts profiel.</string>
+  <string name="perk1">Krijg een brandende streamer icoon op je Limakhos profiel.</string>
   <string name="perk2">Word naar de bovenkant van de streamers lijst verplaatst.</string>
-  <string name="perk3">Je Lidraughts volgers krijgen een melding.</string>
+  <string name="perk3">Je Limakhos volgers krijgen een melding.</string>
   <string name="perk4">Je stream wordt getoond in je partijen, toernooien en studies.</string>
   <string name="approved">Je stream is goedgekeurd.</string>
   <string name="pendingReview">Je stream wordt beoordeeld door de toezichthouders.</string>
   <string name="pleaseFillIn">Vul je streamer informatie in en upload een foto.</string>
-  <string name="whenReady">Wanneer je klaar bent om als Lidraughts stream vermeld te worden, %s</string>
+  <string name="whenReady">Wanneer je klaar bent om als Limakhos stream vermeld te worden, %s</string>
   <string name="requestReview">verzoek een beoordeling van de toezichthouders</string>
   <string name="anotherLanguage">Als je stream in een andere taal is dan het Engels, voeg dan de juiste taaltag toe (%s), ingesloten in vierkante haken, aan het begin van uw stream titel.
 Bijvoorbeeld \"[NL]\" voor Nederlands, \"[DE]\" voor Duits, \"[FR]\" voor Frans, enz.
-Voeg deze toe aan de stream titel op Twitch of YouTube, niet in je Lidraughts stream-instellingen.
+Voeg deze toe aan de stream titel op Twitch of YouTube, niet in je Limakhos stream-instellingen.
 Het is niet nodig een taaltag toe te voegen als je stream in het Engels is.</string>
   <string name="twitchUsername">Je Twitch gebruikersnaam of URL</string>
   <string name="optionalOrEmpty">Optioneel. Laat leeg indien geen</string>
   <string name="youtubeChannel">Je YouTube kanaal ID of URL</string>
-  <string name="streamerName">Je streamer naam op Lidraughts</string>
+  <string name="streamerName">Je streamer naam op Limakhos</string>
   <plurals name="keepItShort">
     <item quantity="one">Houd het kort: maximaal %s teken</item>
     <item quantity="other">Houd het kort: maximaal %s tekens</item>
@@ -53,6 +53,6 @@ Het is niet nodig een taaltag toe te voegen als je stream in het Engels is.</str
   <string name="installBlocker">Installeer een malware blocker!</string>
   <string name="beSafe">Bescherm jezelf tegen de advertenties en trackers
 waardoor Twitch en YouTube geplaagd worden.
-Lidraughts beveelt uBlock Origin aan
+Limakhos beveelt uBlock Origin aan
 wat gratis en open-source is.</string>
 </resources>

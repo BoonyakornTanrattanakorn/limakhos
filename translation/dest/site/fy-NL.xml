@@ -106,7 +106,7 @@
   <string name="viewInFullSize">Besjoch yn folsleine grutte</string>
   <string name="logOut">Út logge</string>
   <string name="signIn">Oanmelde</string>
-  <string name="newToLidraughts">Nij by Lidraughts?</string>
+  <string name="newToLidraughts">Nij by Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Jo moatte in akkount hawwe om dat te dwaan</string>
   <string name="signUp">Registrearje</string>
   <string name="games">Spullen</string>
@@ -330,8 +330,8 @@ kompjûteranalyze, partijpetear en dielbere URL te krijen.</string>
   <string name="country">Lân</string>
   <string name="socialMediaLinks">Keppelingen nei sosjale media</string>
   <string name="inlineNotation">Ynboude notaasje</string>
-  <string name="watchLidraughtsTV">Sjoch Lidraughts TV</string>
-  <string name="previouslyOnLidraughtsTV">Earder op Lidraughts TV</string>
+  <string name="watchLidraughtsTV">Sjoch Limakhos TV</string>
+  <string name="previouslyOnLidraughtsTV">Earder op Limakhos TV</string>
   <string name="onlinePlayers">Online spilers</string>
   <string name="activeToday">Hjoed aktyf</string>
   <string name="activePlayers">Aktive spilers</string>
@@ -351,7 +351,7 @@ kompjûteranalyze, partijpetear en dielbere URL te krijen.</string>
   <string name="butYouCanKeepTrying">Mar bliuw it besykjen.</string>
   <string name="success">Súkses</string>
   <string name="wasThisPuzzleAnyGood">Wie dizze puzel goed?</string>
-  <string name="pleaseVotePuzzle">Help Lidraughts te ferbetterjen troch te stimmen, brûk it omheech of omleech pylkje:</string>
+  <string name="pleaseVotePuzzle">Help Limakhos te ferbetterjen troch te stimmen, brûk it omheech of omleech pylkje:</string>
   <string name="thankYou">Tankewol!</string>
   <string name="ratingX">Rating: %s</string>
   <string name="hidden">ferstoppe</string>
@@ -446,7 +446,7 @@ kompjûteranalyze, partijpetear en dielbere URL te krijen.</string>
   <string name="itsYourTurn">Do bist oan \'e beurt!</string>
   <string name="unauthorizedError">Tagong wegere.</string>
   <string name="noInternetConnection">Gjin ynternetferbining. Do kinst noch wol \'offline\' spylje fanút it menu.</string>
-  <string name="connectedToLidraughts">Do bist no ferbûn mei lidraughts.org</string>
+  <string name="connectedToLidraughts">Do bist no ferbûn mei Limakhos</string>
   <string name="signedOut">Do bist ôfmeld</string>
   <string name="loginSuccessful">Do bist oanmeld</string>
   <string name="opponent">Tsjinstanner</string>
@@ -462,7 +462,7 @@ kompjûteranalyze, partijpetear en dielbere URL te krijen.</string>
   <string name="tournamentDoesNotExist">Dizze toernoai bestiet net.</string>
   <string name="kidMode">Bern mode</string>
   <string name="playDraughtsEverywhere">Oeral damjen spyljen</string>
-  <string name="asFreeAsLidraughts">As fergees as lidraughts</string>
+  <string name="asFreeAsLidraughts">As fergees as Limakhos</string>
   <string name="builtForTheLoveOfDraughtsNotMoney">Boud út de leafde foar damjen, net jild</string>
   <string name="zeroAdvertisement">Gjin advertinsjes</string>
   <string name="phoneAndTablet">Telefoan en tablet</string>
@@ -487,7 +487,7 @@ kompjûteranalyze, partijpetear en dielbere URL te krijen.</string>
   <string name="usernameSuffixInvalid">Oan de ein fan de brûkersnamme moat in letter of in sifer komme.</string>
   <string name="usernameCharsInvalid">De brûkersnamme kin allinne mar bestean út letter, sifers, ûnderstrekingsteken en keppelteken.</string>
   <string name="usernameUnacceptable">Dizze brûkersnamme kin der net op troch.</string>
-  <string name="directlySupportLidraughts">Lidraughts daliks stypje</string>
+  <string name="directlySupportLidraughts">Limakhos daliks stypje</string>
   <string name="invalidPdn">Unjildige PDN</string>
   <string name="invalidFen">Unjildige FEN</string>
   <string name="error.minLength">De minimum langte is %s</string>

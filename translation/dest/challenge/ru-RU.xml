@@ -27,5 +27,5 @@
   <string name="declineVariant">Я сейчас не готов играть в этот вид шашек.</string>
   <string name="declineNoBot">Я не принимаю вызовы от ботов.</string>
   <string name="declineOnlyBot">Я принимаю вызовы только от ботов.</string>
-  <string name="inviteLidraughtsUser">Или пригласите пользователя Lidraughts:</string>
+  <string name="inviteLidraughtsUser">Или пригласите пользователя Limakhos:</string>
 </resources>

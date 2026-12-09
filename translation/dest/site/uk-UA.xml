@@ -176,7 +176,7 @@
   <string name="logOut">Вийти</string>
   <string name="signIn">Увійти</string>
   <string name="youMustSignInToJoinIt">Ви повинні %s, аби приєднатися</string>
-  <string name="newToLidraughts">Уперше на Lidraughts?</string>
+  <string name="newToLidraughts">Уперше на Limakhos?</string>
   <string name="youNeedAnAccountToDoThat">Для цього вам потрібен обліковий запис</string>
   <string name="signUp">Зареєструватися</string>
   <string name="signupEmailHint">Ми використаємо її лише для скидання пароля.</string>
@@ -516,8 +516,8 @@
   <string name="country">Країна</string>
   <string name="socialMediaLinks">Посилання на соціальні мережі</string>
   <string name="inlineNotation">Вбудована нотація</string>
-  <string name="watchLidraughtsTV">Дивитися Lidraughts ТБ</string>
-  <string name="previouslyOnLidraughtsTV">Попередні трансляції на Lidraughts ТБ</string>
+  <string name="watchLidraughtsTV">Дивитися Limakhos ТБ</string>
+  <string name="previouslyOnLidraughtsTV">Попередні трансляції на Limakhos ТБ</string>
   <string name="onlinePlayers">Гравці онлайн</string>
   <string name="activeToday">Активність сьогодні</string>
   <string name="activePlayers">Активні гравці</string>
@@ -527,7 +527,7 @@
   <string name="findTheBestMoveForWhite">Знайдіть найкращий хід за білих.</string>
   <string name="findTheBestMoveForBlack">Знайдіть найкращий хід за чорних.</string>
   <string name="toTrackYourProgress">Стежити за своїм прогресом:</string>
-  <string name="trainingSignupExplanation">Lidraughts буде пропонувати вам задачі, відповідні до вашого рівня, для кращого тренування.</string>
+  <string name="trainingSignupExplanation">Limakhos буде пропонувати вам задачі, відповідні до вашого рівня, для кращого тренування.</string>
   <string name="puzzleId">Задача %s</string>
   <string name="puzzleOfTheDay">Задача дня</string>
   <string name="clickToSolve">Натисніть, щоби розпочати</string>
@@ -539,7 +539,7 @@
   <string name="butYouCanKeepTrying">Але ви можете продовжувати</string>
   <string name="success">Успіх</string>
   <string name="wasThisPuzzleAnyGood">Чи сподобалася вам ця задача?</string>
-  <string name="pleaseVotePuzzle">Допоможіть Lidraughts зробитися кращими, натиснувши на одну зі стрілок:</string>
+  <string name="pleaseVotePuzzle">Допоможіть Limakhos зробитися кращими, натиснувши на одну зі стрілок:</string>
   <string name="thankYou">Дякуємо!</string>
   <string name="ratingX">Рівень: %s</string>
   <string name="hidden">прихований</string>
@@ -667,7 +667,7 @@
   <string name="itsYourTurn">Ваш хід!</string>
   <string name="unauthorizedError">Доступ не надано.</string>
   <string name="noInternetConnection">Немає зв\'язку з Інтернетом. Ви можете грати оффлайн через меню.</string>
-  <string name="connectedToLidraughts">Ви з\'єднані з lidraughts.org</string>
+  <string name="connectedToLidraughts">Ви з\'єднані з Limakhos</string>
   <string name="signedOut">Ви вийшли.</string>
   <string name="loginSuccessful">Вхід у систему успішно здійснений</string>
   <string name="opponent">Суперник</string>
@@ -731,7 +731,7 @@
   <string name="simulAddExtraTime">Ви можете додати собі час, щоб упоратися з сеансом.</string>
   <string name="simulHostExtraTime">Додатковий час організатора</string>
   <string name="everyone">Кожний</string>
-  <string name="lidraughtsTournaments">Турніри Lidraughts</string>
+  <string name="lidraughtsTournaments">Турніри Limakhos</string>
   <string name="tournamentFAQ">FAQ сторінки турнірів</string>
   <string name="tournamentOfficial">Офіційний</string>
   <string name="timeBeforeTournamentStarts">Час до початку турніру</string>
@@ -774,8 +774,8 @@
   <string name="accountClosed">Обліковий запис %s закрито.</string>
   <string name="accountRegisteredWithoutEmail">Обліковий запис %s зареєстровано без електронної пошти.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Реєструючись, Ви даєте згоду дотримуватись наших %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Мережева затримка між вами та Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Час обробки ходу на сервері Lidraughts</string>
+  <string name="networkLagBetweenYouAndLidraughts">Мережева затримка між вами та Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Час обробки ходу на сервері Limakhos</string>
   <string name="downloadAnnotated">Завантажити з коментарями</string>
   <string name="downloadRaw">Завантажити без коментарів</string>
   <string name="downloadImported">Завантажити імпортоване</string>
@@ -789,14 +789,14 @@
   <string name="youHaveAlreadyRegisteredTheEmail">Ви вже маєте зареєстровану поштову адресу: %s</string>
   <string name="kidMode">Режим для дітей</string>
   <string name="kidModeExplanation">Мова йде про безпеку. У дитячому режимі всі комунікації на сайті вимкнено. Увімкніть цю функцію для ваших дітей і школярів, щоб захистити їх від інших користувачів Інтернету.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">В дитячому режимі логотип Lidraughts отримує значок у вигляді %s, щоб Ви знали, що діти у безпеці.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">В дитячому режимі логотип Limakhos отримує значок у вигляді %s, щоб Ви знали, що діти у безпеці.</string>
   <string name="enableKidMode">Увімкнути дитячий режим</string>
   <string name="disableKidMode">Вимкнути дитячий режим</string>
   <string name="security">Безпека</string>
   <string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Це список пристроїв, з котрих заходили в Ваш аккаунт. Завершіть будь-які підозрілі сеанси.</string>
   <string name="alternativelyYouCanX">Крім того, Ви можете %s.</string>
   <string name="revokeAllSessions">завершити усі сеанси</string>
-  <string name="asFreeAsLidraughts">Вільний як Lidraughts</string>
+  <string name="asFreeAsLidraughts">Вільний як Limakhos</string>
   <string name="everybodyGetsAllFeaturesForFree">Повна функціональність безкоштовно</string>
   <string name="zeroAdvertisement">Без реклами</string>
   <string name="fullFeatured">Повнофункціональний</string>
@@ -835,7 +835,7 @@
   <string name="usernameSuffixInvalid">Ім\'я користувача має закінчуватися буквою або цифрою.</string>
   <string name="usernameCharsInvalid">Ім\'я користувача має містити лише літери, цифри, символи підкреслення і тире.</string>
   <string name="usernameUnacceptable">Неприйнятне ім\'я користувача.</string>
-  <string name="directlySupportLidraughts">Підтримує Lidraughts</string>
+  <string name="directlySupportLidraughts">Підтримує Limakhos</string>
   <string name="coaches">Тренери</string>
   <string name="invalidPdn">Неприпустимий PDN</string>
   <string name="invalidFen">Неприпустимий FEN</string>
@@ -927,7 +927,7 @@
   <string name="tryToWin">Грайте завжди на перемогу (чи принаймні на нічию).</string>
   <string name="resignLostGames">Здавайтеся в програних іграх (не чекайте кінця таймера).</string>
   <string name="temporaryInconvenience">Ми вибачаємося за тимчасові незручності,</string>
-  <string name="wishYouGreatGames">і бажаємо чудових ігор на lidraughts.org.</string>
+  <string name="wishYouGreatGames">і бажаємо чудових ігор на Limakhos.</string>
   <string name="thankYouForReading">Дякуємо, що прочитали!</string>
   <string name="lifetimeScore">Рахунок за весь час</string>
   <string name="currentMatchScore">Поточний рахунок матчу</string>

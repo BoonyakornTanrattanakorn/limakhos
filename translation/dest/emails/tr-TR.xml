@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="emailConfirm_subject">Lidraughts.org hesabınızı doğrulayın, %s</string>
-  <string name="emailConfirm_click">Lidraughts hesabınızı etkinleştirmek için bu bağlantıya tıklayın:</string>
-  <string name="emailConfirm_ignore">Eğer Lidraughts\'e üye olmadıysanız bu mesajı görmezden gelebilirsiniz.</string>
-  <string name="passwordReset_subject">Lidraughts.org şifrenizi sıfırlayın, %s</string>
+  <string name="emailConfirm_subject">Limakhos hesabınızı doğrulayın, %s</string>
+  <string name="emailConfirm_click">Limakhos hesabınızı etkinleştirmek için bu bağlantıya tıklayın:</string>
+  <string name="emailConfirm_ignore">Eğer Limakhos\'e üye olmadıysanız bu mesajı görmezden gelebilirsiniz.</string>
+  <string name="passwordReset_subject">Limakhos şifrenizi sıfırlayın, %s</string>
   <string name="passwordReset_intro">Hesabınızın şifresini sıfırlamak üzere bir talep aldık.</string>
   <string name="passwordReset_clickOrIgnore">Eğer bu talepte siz bulunduysanız aşağıdaki linke tıklayın. Aksi takdirde bu mesajı görmezden gelebilirsiniz.</string>
   <string name="emailChange_subject">Yeni e-posta adresini doğrulayın, %s</string>
   <string name="emailChange_intro">E-posta adresini değiştirme talebinde bulundunuz.</string>
   <string name="emailChange_click">Bu e-postayı aldığınızı doğrulamak için aşağıdaki bağlantıya tıklayın:</string>
-  <string name="welcome_subject">Lidraughts.org\'a hoş geldiniz, %s</string>
-  <string name="welcome_text">https://lidraughts.org üzerindeki hesabınızı başarılı bir şekilde oluşturdunuz.
+  <string name="welcome_subject">Limakhos\'a hoş geldiniz, %s</string>
+  <string name="welcome_text">https://limakhos.tanrattanakorn.com üzerindeki hesabınızı başarılı bir şekilde oluşturdunuz.
 
 Profil sayfanız burada: %1$s. Buradan kişiselleştirebilirsiniz: %2$s.
 

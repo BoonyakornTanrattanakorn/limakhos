@@ -86,7 +86,7 @@
     <item quantity="many">סיים/ה במקום #%1$s (אחוזון %%%2$s) עם %3$s משחקים ב%4$s</item>
     <item quantity="other">סיים/ה במקום #%1$s (אחוזון %%%2$s) עם %3$s משחקים ב%4$s</item>
   </plurals>
-  <string name="signedUp">נרשם/ה לlidraughts.org</string>
+  <string name="signedUp">נרשם/ה לLimakhos</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">הצטרף/ה לקבוצה %s</item>
     <item quantity="two">הצטרף/ה ל־%s קבוצות</item>

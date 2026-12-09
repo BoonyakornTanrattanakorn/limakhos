@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lidraughtsStreamers">Ser Lidraughts</string>
-  <string name="lidraughtsStreamer">Seren Lidraughts</string>
+  <string name="lidraughtsStreamers">Ser Limakhos</string>
+  <string name="lidraughtsStreamer">Seren Limakhos</string>
   <string name="live">Yn fyw!</string>
   <string name="offline">Ddim arlein</string>
   <string name="currentlyStreaming">Yn ffrydio %s</string>
   <string name="lastStream">Ffrwd diwethaf %s</string>
-  <string name="becomeStreamer">Dewch yn seren ffrydio Lidraughts</string>
+  <string name="becomeStreamer">Dewch yn seren ffrydio Limakhos</string>
   <string name="doYouHaveStream">Oes ganddoch chi ffrwd Twitch neu YouTube?</string>
   <string name="hereWeGo">Ffwrdd a ni!</string>
   <string name="allStreamers">Pob ffrydiwr</string>

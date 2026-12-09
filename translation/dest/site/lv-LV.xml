@@ -159,7 +159,7 @@
   <string name="viewInFullSize">Skatīt pilnā izmērā</string>
   <string name="logOut">Izrakstīties</string>
   <string name="signIn">Ierakstīties</string>
-  <string name="newToLidraughts">Vai tu esi iekš  «Lidraughts» pirmoreiz?</string>
+  <string name="newToLidraughts">Vai tu esi iekš  «Limakhos» pirmoreiz?</string>
   <string name="youNeedAnAccountToDoThat">Lai veiktu šo darbību, nepieciešams konts</string>
   <string name="signUp">Reģistrēties</string>
   <string name="signupEmailHint">Mēs to izmantosim tikai paroles atiestatīšanai.</string>
@@ -502,21 +502,21 @@ spēles tērzētavu un URL saiti, kas dos pieeju citiem.</string>
   <string name="linkSuggestions">Ievieto norādi uz savu profilu citās vietnēs, piem., Twitter, Facebook, GitHub, Lichess, …
 Vienā līnijā  - tikai vienu norādi.</string>
   <string name="inlineNotation">Inline notācija</string>
-  <string name="watchLidraughtsTV">Skaties «Lidraughts TV»</string>
-  <string name="previouslyOnLidraughtsTV">Iepriekš no «Lidraughts TV»</string>
+  <string name="watchLidraughtsTV">Skaties «Limakhos TV»</string>
+  <string name="previouslyOnLidraughtsTV">Iepriekš no «Limakhos TV»</string>
   <string name="onlinePlayers">Spēlētāji tiešsaistē</string>
   <string name="activeToday">Aktīvākie šodien</string>
   <string name="activePlayers">Aktīvākie spēlētāji</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Uzmanību! Spēle ir ar reitinga aprēķinu, bet bez laika limita!</string>
-  <string name="standardFmjdRegulationsWithDrawingRules">Iekš «lidraughts» dambrete tiek spēlēta pēc Starptautiskās dambretes federācijas (FMJD) noteikumiem. To skaitā ir arī automātiskā neizšķirta noteikumi, kuri tiek piemēroti, kad uz dēlīša palikuši vien daži kauliņi.</string>
-  <string name="exploreDraughtsVariants">Dambretes variantos šie noteikumi dažviet ir grozīti vai papildināti ar jaunu spēles mehāniku. Uzlūko spēli no citāda skatu punkta un iemēģini variantus, ko piedāvā «lidraughts»!</string>
+  <string name="standardFmjdRegulationsWithDrawingRules">Iekš «Limakhos» dambrete tiek spēlēta pēc Starptautiskās dambretes federācijas (FMJD) noteikumiem. To skaitā ir arī automātiskā neizšķirta noteikumi, kuri tiek piemēroti, kad uz dēlīša palikuši vien daži kauliņi.</string>
+  <string name="exploreDraughtsVariants">Dambretes variantos šie noteikumi dažviet ir grozīti vai papildināti ar jaunu spēles mehāniku. Uzlūko spēli no citāda skatu punkta un iemēģini variantus, ko piedāvā «Limakhos»!</string>
   <string name="rulesAndVariants">Noteikumi &amp; Varianti</string>
   <string name="training">Vingrinājumi</string>
   <string name="yourPuzzleRatingX">Tavs uzdevumu reitings: %s</string>
   <string name="findTheBestMoveForWhite">Atrodi vislabāko gājienu baltajiem</string>
   <string name="findTheBestMoveForBlack">Atrodi vislabāko gājienu melnajiem</string>
   <string name="toTrackYourProgress">Sekot līdzi tavam progresam:</string>
-  <string name="trainingSignupExplanation">Lai sagādātu tev vērtīgu treniņu, «lidraughts» piemeklēs vingrinājumus pēc tavām spējām.</string>
+  <string name="trainingSignupExplanation">Lai sagādātu tev vērtīgu treniņu, «Limakhos» piemeklēs vingrinājumus pēc tavām spējām.</string>
   <string name="puzzleId">Uzdevums %s</string>
   <string name="puzzleOfTheDay">Dienas vingrinājums</string>
   <string name="clickToSolve">Uzklikšķini lai atrisinātu</string>
@@ -528,7 +528,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="butYouCanKeepTrying">Taču tu var mēģināt kamēr izdosies.</string>
   <string name="success">Veiksmīgi</string>
   <string name="wasThisPuzzleAnyGood">Vai šis vingrinājums bija labs?</string>
-  <string name="pleaseVotePuzzle">Palīdzi uzlabot «Lidraughts», balsojot ar bultiņām uz augšu vai uz leju:</string>
+  <string name="pleaseVotePuzzle">Palīdzi uzlabot «Limakhos», balsojot ar bultiņām uz augšu vai uz leju:</string>
   <string name="thankYou">Paldies!</string>
   <string name="ratingX">Reitings: %s</string>
   <string name="hidden">slēpts</string>
@@ -654,7 +654,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="itsYourTurn">Jūsu gājiens!</string>
   <string name="unauthorizedError">Neautorizēta piekļuve.</string>
   <string name="noInternetConnection">Nav interneta pieslēguma. Tu joprojām vari spēlēt bezsaistē.</string>
-  <string name="connectedToLidraughts">Tu esi pieslēdzies lidraughts.org</string>
+  <string name="connectedToLidraughts">Tu esi pieslēdzies Limakhos</string>
   <string name="signedOut">Tu esi atslēdzies</string>
   <string name="loginSuccessful">Pieslēgšanās veiksmīga</string>
   <string name="opponent">Pretinieks</string>
@@ -750,7 +750,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="participantsOnly">Tikai dalībniekiem</string>
   <string name="atLeastOneVariant">Izvēlieties kaut vienu variantu!</string>
   <string name="invalidTargetPercentage">Ievadi vērtību no 50 līdz 100, vai atstāj tukšu</string>
-  <string name="lidraughtsTournaments">«Lidraughts» turnīri</string>
+  <string name="lidraughtsTournaments">«Limakhos» turnīri</string>
   <string name="tournamentFAQ">BUJ par Arēnas turnīriem</string>
   <string name="tournamentOfficial">Oficiāli</string>
   <string name="timeBeforeTournamentStarts">Laiks līdz turnīra sākumam</string>
@@ -801,8 +801,8 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="accountClosed">Lietotāja %s konts ir slēgts.</string>
   <string name="accountRegisteredWithoutEmail">Konts %s tika reģistrēts bez epasta.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Reģistrējoties, jums jāpiekrīt saistībām atbilstoši mūsu %s.</string>
-  <string name="networkLagBetweenYouAndLidraughts">Tīkla aizture starp tevi un Lidraughts</string>
-  <string name="timeToProcessAMoveOnLidraughtsServer">Gājiena apstrādei nepieciešamais laiks Lidraughts serverī</string>
+  <string name="networkLagBetweenYouAndLidraughts">Tīkla aizture starp tevi un Limakhos</string>
+  <string name="timeToProcessAMoveOnLidraughtsServer">Gājiena apstrādei nepieciešamais laiks Limakhos serverī</string>
   <string name="downloadAnnotated">Lejupielādēt anotētu</string>
   <string name="downloadRaw">Lejupielādēt neapstrādātu</string>
   <string name="downloadImported">Lejupielādēt importēto</string>
@@ -818,7 +818,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="youHaveAlreadyRegisteredTheEmail">Tu jau esi reģistrējis e-pastu: %s</string>
   <string name="kidMode">Bērnu režīms</string>
   <string name="kidModeExplanation">Runa ir par drošību. Bērnu režīmā jebkāda saziņa ir atspējota. Iespējojiet šo režīmu lai pasargātu savus bērnus un skolēnus no citiem interneta lietotājiem.</string>
-  <string name="inKidModeTheLidraughtsLogoGetsIconX">Bērnu režīmā pie «Lidraughts» logotipa tiek pievienota %s ikona, lai jūs zinātu, ka jūsu bērni ir drošībā.</string>
+  <string name="inKidModeTheLidraughtsLogoGetsIconX">Bērnu režīmā pie «Limakhos» logotipa tiek pievienota %s ikona, lai jūs zinātu, ka jūsu bērni ir drošībā.</string>
   <string name="enableKidMode">Iespējot Bērnu režīmu</string>
   <string name="disableKidMode">Atspējot Bērnu režīmu</string>
   <string name="security">Drošība</string>
@@ -826,7 +826,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="alternativelyYouCanX">Vai arī jūs varat %s.</string>
   <string name="revokeAllSessions">dzēst visas sesijas</string>
   <string name="playDraughtsEverywhere">Spēlē dambreti, kur vien vēlies</string>
-  <string name="asFreeAsLidraughts">Tikpat par velti kā lidraughts</string>
+  <string name="asFreeAsLidraughts">Tikpat par velti kā Limakhos</string>
   <string name="builtForTheLoveOfDraughtsNotMoney">Taisīts, mīlot dambreti, ne naudas dēļ</string>
   <string name="everybodyGetsAllFeaturesForFree">Katrs gūst visas iespējas bez maksas</string>
   <string name="zeroAdvertisement">Nekādu reklāmu</string>
@@ -866,7 +866,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="usernameSuffixInvalid">Lietotājvārdam jābeidzas ar burtu vai ciparu.</string>
   <string name="usernameCharsInvalid">Lietotājvārds drīkst saturēt tikai burtus, ciparus, pasvītras un defises.</string>
   <string name="usernameUnacceptable">Šāds lietotājvārds nav pieņemams.</string>
-  <string name="directlySupportLidraughts">Tiešais «Lidraughts» atbalsts</string>
+  <string name="directlySupportLidraughts">Tiešais «Limakhos» atbalsts</string>
   <string name="playDraughtsInStyle">Spēlē dambreti izmanīgi</string>
   <string name="draughtsBasics">Dambretes pamati</string>
   <string name="coaches">Treneri</string>
@@ -978,7 +978,7 @@ Vienā līnijā  - tikai vienu norādi.</string>
   <string name="tryToWin">Mēģiniet uzvarēt (vai vismaz panākt neizšķirtu) katrā spēlē, ko spēlējat.</string>
   <string name="resignLostGames">Padodieties zaudētajās spēlēs (neļaujiet laikam beigties).</string>
   <string name="temporaryInconvenience">Mēs atvainojamies par īslaicīgajām neērtībām,</string>
-  <string name="wishYouGreatGames">un novēlam jums lieliskas spēles mājaslapā lidraughts.org.</string>
+  <string name="wishYouGreatGames">un novēlam jums lieliskas spēles mājaslapā Limakhos.</string>
   <string name="thankYouForReading">Paldies, ka izlasījāt!</string>
   <string name="lifetimeScore">Visu laiku rezultāts</string>
   <string name="currentMatchScore">Pašreizējais spēļu reitings</string>

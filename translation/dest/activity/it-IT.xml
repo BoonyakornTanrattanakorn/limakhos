@@ -3,8 +3,8 @@
   <string name="activity">Attività</string>
   <string name="hostedALiveStream">Ha ospitato una diretta</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">Supporta lidraughts.org da %1$s mese in qualità di %2$s</item>
-    <item quantity="other">Supporta lidraughts.org da %1$s mesi in qualità di %2$s</item>
+    <item quantity="one">Supporta Limakhos da %1$s mese in qualità di %2$s</item>
+    <item quantity="other">Supporta Limakhos da %1$s mesi in qualità di %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">%1$s posizione giocata in %2$s</item>
@@ -66,7 +66,7 @@
     <item quantity="one">Classificato #%1$s (top %2$s%%) con %3$s partita in %4$s</item>
     <item quantity="other">Classificato #%1$s (top %2$s%%) con %3$s partite in %4$s</item>
   </plurals>
-  <string name="signedUp">Registrato su lidraughts.org</string>
+  <string name="signedUp">Registrato su Limakhos</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Partecipante in %s squadra</item>
     <item quantity="other">Partecipante in %s squadre</item>

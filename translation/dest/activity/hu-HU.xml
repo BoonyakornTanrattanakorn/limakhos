@@ -3,8 +3,8 @@
   <string name="activity">Aktivitás</string>
   <string name="hostedALiveStream">Élőben közvetített</string>
   <plurals name="supportedNbMonths">
-    <item quantity="one">A lidraughts.org támogatója %1$s hónapja %2$s-ként</item>
-    <item quantity="other">A lidraughts.org támogatója %1$s hónapja %2$s-ként</item>
+    <item quantity="one">A Limakhos támogatója %1$s hónapja %2$s-ként</item>
+    <item quantity="other">A Limakhos támogatója %1$s hónapja %2$s-ként</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">%1$s %2$s állást gyakorolt</item>
@@ -58,7 +58,7 @@
     <item quantity="one">%4$s #%1$s. helyezés (felső %2$s%%) %3$s játszmából</item>
     <item quantity="other">%4$s #%1$s. helyezés (felső %2$s%%) %3$s játszmából</item>
   </plurals>
-  <string name="signedUp">Regisztrált a lidraughts.org-ra</string>
+  <string name="signedUp">Regisztrált a Limakhos-ra</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">%s csapathoz csatlakozott</item>
     <item quantity="other">%s csapathoz csatlakozott</item>

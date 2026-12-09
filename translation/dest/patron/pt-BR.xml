@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="donate">Doação</string>
-  <string name="lidraughtsPatron">Patrono Lidraughts</string>
+  <string name="lidraughtsPatron">Patrono Limakhos</string>
   <string name="freeAccount">Conta gratuita</string>
-  <string name="becomePatron">Seja um Patrono Lidraughts</string>
-  <string name="xBecamePatron">%s se tornou um Patrono Lidraughts</string>
+  <string name="becomePatron">Seja um Patrono Limakhos</string>
+  <string name="xBecamePatron">%s se tornou um Patrono Limakhos</string>
   <string name="newPatrons">Novos Patronos</string>
   <string name="freeDraughts">Damas de graça para todos, para sempre!</string>
   <string name="noAdsNoSubs">Sem anúncios, sem assinaturas; mas com código aberto e paixão.</string>
@@ -13,10 +13,10 @@
   <string name="patronUntil">Você tem uma conta de Patrono até %s.</string>
   <string name="ifNotRenewed">Se não for renovado, você será rebaixado para uma versão gratuita.</string>
   <string name="weAreVolunteers">Somos uma pequena equipe de voluntários que acreditam que todos devem ter acesso a uma plataforma de damas gratuita e de alto nível.</string>
-  <string name="weRelyOnSupport">Contamos com o apoio de pessoas como você para tornar isso possível. Se você gosta de usar o Lidraughts, considere apoiar-nos doando e se tornando um Patrono!</string>
+  <string name="weRelyOnSupport">Contamos com o apoio de pessoas como você para tornar isso possível. Se você gosta de usar o Limakhos, considere apoiar-nos doando e se tornando um Patrono!</string>
   <string name="lifetime">Vitalício</string>
-  <string name="payLifetimeOnce">Pague %s uma vez. Seja um Patrono Lidraughts para sempre!</string>
-  <string name="lifetimePatron">Patrono vitalício do Lidraughts</string>
+  <string name="payLifetimeOnce">Pague %s uma vez. Seja um Patrono Limakhos para sempre!</string>
+  <string name="lifetimePatron">Patrono vitalício do Limakhos</string>
   <string name="makeExtraDonation">Fazer uma doação extra?</string>
   <string name="monthly">Mensalmente</string>
   <string name="recurringBilling">Faturamento recorrente, renovando suas asas de Patrono todo mês.</string>
@@ -28,26 +28,26 @@
   <string name="withPaypal">Doe com o PayPal</string>
   <string name="donatingPubliclyAs">Doando publicamente como %s</string>
   <string name="weAreSmallTeam">Somos uma equipe pequena, então o seu apoio faz uma grande diferença!</string>
-  <string name="celebratedPatrons">Os famosos Patronos que tornam o Lidraughts possível</string>
+  <string name="celebratedPatrons">Os famosos Patronos que tornam o Limakhos possível</string>
   <string name="whereMoneyGoes">Para onde vai o dinheiro?</string>
-  <string name="serversAndExpenses">Os servidores que rodam o lidraughts e o engine de análise Scan.
+  <string name="serversAndExpenses">Os servidores que rodam o Limakhos e o engine de análise Scan.
 Outras despesas operacionais como mailgun e hospedagem.</string>
   <string name="changeMonthlySupport">Posso mudar/cancelar meu suporte mensal?</string>
   <string name="changeOrContact">Sim, a qualquer momento. Faça login na sua conta do PayPal e vá para pagamentos automáticos.
 Ou você pode %s.</string>
-  <string name="contactSupport">entrar em contato com o suporte do Lidraughts</string>
+  <string name="contactSupport">entrar em contato com o suporte do Limakhos</string>
   <string name="otherMethods">Outros métodos de doação?</string>
   <string name="bankTransfers">Também aceitamos transferências bancárias. Por favor, envie um e-mail para %s para detalhes.</string>
   <string name="bitcoin">E aqui está nosso endereço bitcoin: %s</string>
   <string name="patronFeatures">Alguns recursos são exclusivos para Patronos?</string>
-  <string name="noPatronFeatures">Não, porque o Lidraughts é totalmente gratuito, para sempre e para todos. É uma promessa.
+  <string name="noPatronFeatures">Não, porque o Limakhos é totalmente gratuito, para sempre e para todos. É uma promessa.
 No entanto, Patronos têm direito de se gabar com um novo ícone legal de perfil.</string>
   <string name="featuresComparison">Veja a comparação detalhada de recursos</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Patrono Lidraughts por um mês</item>
-    <item quantity="other">Patrono Lidraughts por %s meses</item>
+    <item quantity="one">Patrono Limakhos por um mês</item>
+    <item quantity="other">Patrono Limakhos por %s meses</item>
   </plurals>
-  <string name="youSupportWith">Você apoia o lidraughts.org com %s por mês.</string>
+  <string name="youSupportWith">Você apoia o Limakhos com %s por mês.</string>
   <string name="tyvm">Muito obrigado pelo seu apoio. Você é demais!</string>
   <string name="currentStatus">Situação atual</string>
   <string name="nextPayment">Próximo pagamento</string>
@@ -57,12 +57,12 @@ No entanto, Patronos têm direito de se gabar com um novo ícone legal de perfil
   <string name="changeMonthlyAmount">Alterar o valor mensal (%s)</string>
   <string name="cancelSupport">Cancelar seu apoio</string>
   <string name="xOrY">%1$s ou %2$s</string>
-  <string name="decideHowMuch">Decida quanto Lidraughts vale para você:</string>
+  <string name="decideHowMuch">Decida quanto Limakhos vale para você:</string>
   <string name="stopPayments">Retire seu cartão de crédito e interrompa os pagamentos:</string>
-  <string name="noLongerSupport">Deixar de apoiar o Lidraughts</string>
+  <string name="noLongerSupport">Deixar de apoiar o Limakhos</string>
   <string name="paymentHistory">Histórico de pagamentos</string>
   <string name="paid">Pago</string>
-  <string name="viewOthers">Ver outros Patronos do Lidraughts</string>
+  <string name="viewOthers">Ver outros Patronos do Limakhos</string>
   <string name="date">Data</string>
   <string name="amount">Quantia</string>
   <string name="transactionCompleted">Sua transação foi concluída e um recibo de sua doação foi enviado por e-mail para você.</string>
@@ -70,8 +70,8 @@ No entanto, Patronos têm direito de se gabar com um novo ícone legal de perfil
   <string name="paypalRenew">Dentro de um mês, o PayPal renovará automaticamente o seu pagamento.
 Para cancelar o seu apoio mensal, acesse a sua conta do PayPal e vá para pagamentos automáticos.</string>
   <string name="checkOutProfile">Confira sua página de perfil!</string>
-  <string name="nowLifetime">Você agora é um Patrono Lidraughts vitalício!</string>
-  <string name="nowOneMonth">Você agora é Patrono do Lidraughts por um mês!</string>
-  <string name="downgradeNextMonth">Em um mês, você NÃO será cobrado novamente, e sua conta Lidraughts será rebaixada para a versão gratuita.</string>
+  <string name="nowLifetime">Você agora é um Patrono Limakhos vitalício!</string>
+  <string name="nowOneMonth">Você agora é Patrono do Limakhos por um mês!</string>
+  <string name="downgradeNextMonth">Em um mês, você NÃO será cobrado novamente, e sua conta Limakhos será rebaixada para a versão gratuita.</string>
   <string name="unlimited" comment="To describe features without limitation (an unlimited amount, unlimited amount of times, etc)">Ilimitado</string>
 </resources>
