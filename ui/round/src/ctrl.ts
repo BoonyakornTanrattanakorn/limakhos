@@ -10,7 +10,7 @@ import * as speech from './speech';
 import * as cg from 'draughtsground/types';
 import { Config as CgConfig } from 'draughtsground/config';
 import { Api as DgApi } from 'draughtsground/api';
-import { coordSystemFor } from 'draughts';
+import { coordSystemFor, isThai } from 'draughts';
 import { countGhosts } from 'draughtsground/fen';
 import { ClockController } from './clock/clockCtrl';
 import { CorresClockController, ctrl as makeCorresClock } from './corresClock/corresClockCtrl';
@@ -223,7 +223,7 @@ export default class RoundController {
   };
 
   isAlgebraic = (d: RoundData): boolean => {
-    return d.pref.coordSystem === 1 && d.game.variant.board.key === '64';
+    return !isThai(d.game.variant.key) && d.pref.coordSystem === 1 && d.game.variant.board.key === '64';
   };
   
   coordSystemOf = (d: RoundData): number => {

@@ -45,11 +45,12 @@ export function san2coord(san: string | undefined, coordSystem?: number): string
 
 /**
  * Which coordSystem to use for a game/puzzle/editor. `prefCoordSystem` is the user preference (0 = numbers, 1 = algebraic).
- * Thai shows TCA numbers instead of field numbers; algebraic is still available on 8x8 boards.
+ * Thai always uses TCA numbers (2); other 8x8 variants respect algebraic if selected.
  */
 export function coordSystemFor(variantKey: string, boardKey: string, prefCoordSystem?: number): number {
+  if (isThai(variantKey)) return coordSystemTca;
   if (prefCoordSystem === 1 && boardKey === '64') return 1;
-  return isThai(variantKey) ? coordSystemTca : 0;
+  return 0;
 }
 
 export { san2tca, isThai };

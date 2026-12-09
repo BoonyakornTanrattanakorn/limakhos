@@ -4,6 +4,7 @@ var keyboard = require('./keyboard');
 var fenRead = require('draughtsground/fen').read;
 var fenCompare = require('draughts').fenCompare;
 var coordSystemFor = require('draughts').coordSystemFor;
+var isThai = require('draughts').isThai;
 var fenFromCoord = require('draughtsground/fen').fenFromCoord;
 
 module.exports = function(cfg) {
@@ -100,7 +101,7 @@ module.exports = function(cfg) {
   }.bind(this);
 
   this.isAlgebraic = function() {
-    return this.cfg.coordSystem === 1 && this.data.variant.board.key === '64';
+    return !isThai(this.data.variant.key) && this.cfg.coordSystem === 1 && this.data.variant.board.key === '64';
   }.bind(this);
 
   this.coordSystem = function() {
