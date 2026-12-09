@@ -1034,6 +1034,12 @@ export default class AnalyseCtrl {
 
   mergeAnalysisData(data: ServerEvalData): void {
     if (this.study && this.study.data.chapter.id !== data.ch) return;
+    const coordSystem = this.coordSystem();
+    if (coordSystem) {
+      treeOps.updateAll(data.tree, (n: Tree.Node) => {
+        if (n.san && !n.alg) n.alg = draughtsUtil.san2coord(n.san, coordSystem);
+      });
+    }
     this.tree.merge(data.tree);
     if (!this.showComputer()) this.tree.removeComputerVariations();
     this.data.analysis = data.analysis;

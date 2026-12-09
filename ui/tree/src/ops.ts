@@ -260,6 +260,7 @@ export function reconstruct(parts: any, coordSystem?: number): Tree.Node {
     }
   }
   node.children = node.children || [];
+  if (coordSystem) updateChildren(node, coordSystem);
   return root;
 }
 
