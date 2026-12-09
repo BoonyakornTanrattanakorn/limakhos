@@ -6,7 +6,7 @@ import play.api.mvc.{ Result, Results }
 import scala.concurrent.duration._
 
 import draughts.format.FEN
-import draughts.variant.{ Variant, Standard }
+import draughts.variant.{ Variant, Standard, Thai }
 import lidraughts.api.{ Context, BodyContext }
 import lidraughts.app._
 import lidraughts.common.{ HTTPRequest, LidraughtsCookie, IpAddress }
@@ -44,7 +44,7 @@ object Setup extends LidraughtsController with TheftPrevention {
         html.setup.forms.ai(
           form,
           Env.draughtsnet.aiPerfApi.intRatings,
-          form("fen").value flatMap ValidFen(draughts.variant.Standard, getBool("strict"))
+          form("fen").value flatMap ValidFen(draughts.variant.Thai, getBool("strict"))
         )
       }
     } else fuccess {
@@ -59,7 +59,7 @@ object Setup extends LidraughtsController with TheftPrevention {
   def friendForm(userId: Option[String]) = Open { implicit ctx =>
     if (HTTPRequest isXhr ctx.req)
       env.forms.friendFilled(get("fen").map(FEN), get("variant").flatMap(Variant.apply)) flatMap { form =>
-        val fenVariant = form("fenVariant").value.flatMap(parseIntOption).flatMap(Variant.apply) | Standard
+        val fenVariant = form("fenVariant").value.flatMap(parseIntOption).flatMap(Variant.apply) | Thai
         val validFen = form("fen").value flatMap ValidFen(fenVariant, false)
         userId ?? UserRepo.named flatMap {
           case None => Ok(html.setup.forms.friend(form, none, none, validFen)).fuccess
@@ -207,7 +207,7 @@ object Setup extends LidraughtsController with TheftPrevention {
   }
 
   def validateFen = Open { implicit ctx =>
-    val v = get("variant").flatMap(Variant.apply) | Standard
+    val v = get("variant").flatMap(Variant.apply) | Thai
     get("fen") flatMap ValidFen(v, getBool("strict")) match {
       case None => BadRequest.fuccess
       case Some(v) if getBool("kings") && v.tooManyKings => BadRequest.fuccess
@@ -217,7 +217,7 @@ object Setup extends LidraughtsController with TheftPrevention {
 
   def validateFenOk = Open { implicit ctx =>
     import lidraughts.i18n.{ I18nKeys => trans }
-    val v = get("variant").flatMap(Variant.apply) | Standard
+    val v = get("variant").flatMap(Variant.apply) | Thai
     val strict = getBool("strict")
     val fen = get("fen")
     fen flatMap ValidFen(v, strict) match {

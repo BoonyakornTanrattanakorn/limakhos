@@ -1,7 +1,7 @@
 package lidraughts.setup
 
 import draughts.{ DraughtsGame, Situation, Clock, Speed }
-import draughts.variant.{ FromPosition, Standard, Variant }
+import draughts.variant.{ FromPosition, Thai, Variant }
 import draughts.format.FEN
 
 import lidraughts.game.Game
@@ -57,10 +57,10 @@ trait Positional { self: Config =>
 
   def strictFen: Boolean
 
-  private def useFen = variant.fromPosition && Config.fromPositionVariants.contains((fenVariant | Standard).id)
+  private def useFen = variant.fromPosition && Config.fromPositionVariants.contains((fenVariant | Thai).id)
 
   lazy val validFen = !useFen || {
-    fen ?? { f => ~Forsyth.<<<@(fenVariant | Standard, f.value).map(_.situation playable strictFen) }
+    fen ?? { f => ~Forsyth.<<<@(fenVariant | Thai, f.value).map(_.situation playable strictFen) }
   }
 
   lazy val validKingCount = !useFen || {
@@ -68,8 +68,9 @@ trait Positional { self: Config =>
   }
 
   def fenGame(builder: DraughtsGame => Game): Game = {
+    val posVariant = fenVariant | Thai
     val baseState = fen ifTrue (variant.fromPosition) flatMap { f =>
-      Forsyth.<<<@(FromPosition, f.value)
+      Forsyth.<<<@(posVariant, f.value)
     }
     val (draughtsGame, state) = baseState.fold(makeGame -> none[SituationPlus]) {
       case sit @ SituationPlus(s, _) =>
@@ -79,7 +80,7 @@ trait Positional { self: Config =>
           startedAtTurn = sit.turns,
           clock = makeClock.map(_.toClock)
         )
-        if (Forsyth.>>(game) == Forsyth.initial) makeGame(draughts.variant.Standard) -> none
+        if (Forsyth.>>(game) == Forsyth.>>(DraughtsGame(posVariant))) makeGame(posVariant) -> none
         else game -> baseState
     }
     val game = builder(draughtsGame)
@@ -89,7 +90,7 @@ trait Positional { self: Config =>
           situation = game.situation.copy(
             board = game.board.copy(
               history = board.history,
-              variant = FromPosition
+              variant = posVariant
             )
           ),
           turns = sit.turns
@@ -102,27 +103,15 @@ trait Positional { self: Config =>
 object Config extends BaseConfig
 
 trait BaseConfig {
-  val variants = List(draughts.variant.Standard.id)
-  val variantDefault = draughts.variant.Standard
+  // Limakhos plays Thai draughts only: the other variants stay in the code base but cannot be picked in any
+  // setup form (hook, friend, AI), so they are not in these lists.
+  val variants = List(draughts.variant.Thai.id)
+  val variantDefault = draughts.variant.Thai
 
   val variantsWithFen = variants :+ FromPosition.id
-  val aiVariants = variants :+
-    draughts.variant.Frisian.id :+
-    draughts.variant.Frysk.id :+
-    draughts.variant.Antidraughts.id :+
-    draughts.variant.Breakthrough.id :+
-    draughts.variant.FromPosition.id
-  val fromPositionVariants = variants :+
-    draughts.variant.Russian.id :+
-    draughts.variant.Brazilian.id
-  val variantsWithVariants =
-    variants :+
-      draughts.variant.Frisian.id :+
-      draughts.variant.Frysk.id :+
-      draughts.variant.Antidraughts.id :+
-      draughts.variant.Breakthrough.id :+
-      draughts.variant.Russian.id :+
-      draughts.variant.Brazilian.id
+  val aiVariants = variants :+ FromPosition.id
+  val fromPositionVariants = variants
+  val variantsWithVariants = variants
   val variantsWithFenAndVariants =
     variantsWithVariants :+ FromPosition.id
 

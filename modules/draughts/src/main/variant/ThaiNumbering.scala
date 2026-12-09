@@ -58,6 +58,28 @@ object ThaiNumbering {
     s"${situation.color.letter}:W${side(White)}:B${side(Black)}" + (if (clock > 0) s":H$clock" else "")
   }
 
+  private val numberR = """\d+""".r
+
+  // Out of range numbers are left alone, so that the move or FEN parsers reject them like any other garbage.
+  private def mapNumbers(text: String, f: Int => Int): String =
+    numberR.replaceAllIn(text, m => {
+      val n = scala.util.Try(m.matched.toInt).getOrElse(0)
+      if (n >= 1 && n <= fields) f(n).toString else m.matched
+    })
+
+  /** TCA move text (`8-11`, `5x30`, `5x14x23x30`) to server field numbers. */
+  def tcaMoveToServer(move: String): String = mapNumbers(move, tcaToField)
+
+  /** Server move text (as in a game's PDN moves) to TCA numbers. The mapping is its own inverse. */
+  def serverMoveToTca(move: String): String = mapNumbers(move, fieldToTca)
+
+  private val fenSectionR = """^[WB](:[WB][\w,]*){2}(:H\d+)?$""".r
+
+  /** A FEN comment in the movetext (`{W:W1,2:B31,32}`) to server numbers; any other comment is returned unchanged. */
+  def tcaCommentToServer(comment: String): String =
+    if (fenSectionR.findFirstIn(comment.trim).isDefined) scala.util.Try(tcaFenToServer(comment)).getOrElse(comment)
+    else comment
+
   /** TCA long notation of a move: `8-11`, or `5x14x23x30` listing every landing square. */
   def longNotation(move: Move): String = {
     val from = posToTca(move.orig)

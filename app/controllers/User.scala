@@ -250,7 +250,8 @@ object User extends LidraughtsController {
           "antidraughts" -> leaderboards.antidraughts,
           "breakthrough" -> leaderboards.breakthrough,
           "russian" -> leaderboards.russian,
-          "brazilian" -> leaderboards.brazilian
+          "brazilian" -> leaderboards.brazilian,
+          "thai" -> leaderboards.thai
         ))
       }
     )

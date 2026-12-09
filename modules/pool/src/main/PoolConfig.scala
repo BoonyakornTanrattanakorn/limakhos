@@ -9,7 +9,8 @@ case class PoolConfig(
     wave: PoolConfig.Wave
 ) {
 
-  val perfType = PerfType(draughts.Speed(clock).key) | PerfType.Classical
+  // every pool plays rated Thai games, so every pool uses the Thai rating
+  val perfType = PerfType.Thai
 
   val id = PoolConfig clockToId clock
 }

@@ -386,8 +386,16 @@ case class Game(
     blackPlayer = f(blackPlayer)
   )
 
+  // Thai (TCA 2025, article 15): there are no draw offers. Threefold repetition and the 16 move rule are
+  // automatic draws (see Thai.specialDraw / Board.autoDraw), never claims.
+  def drawOffersAllowed = !variant.thai
+
+  // the client may claim a draw by repetition (never in Thai, where the draw is automatic)
+  def threefoldClaimable = !variant.thai && history.threefoldRepetition
+
   def playerCanOfferDraw(color: Color) =
-    started && playable &&
+    drawOffersAllowed &&
+      started && playable &&
       turns >= 2 &&
       !player(color).isOfferingDraw &&
       !(opponent(color).isAi) &&
@@ -436,7 +444,11 @@ case class Game(
     }
 
   def resignable = playable && !abortable
-  def drawable = playable && !abortable
+  def drawable = playable && !abortable && drawOffersAllowed
+
+  // Running out of time always loses (Thai: TCA 2025 article 21), whatever material is left on the board:
+  // there is no "insufficient material" draw on a flag. Used by Finisher.outOfTime.
+  def winnerOnFlag: Color = !turnColor
 
   def finish(status: Status, winner: Option[Color]) = {
     val newClock = clock map { _.stop }

@@ -24,7 +24,8 @@ final class BoostingApi(
     variant.Antidraughts,
     variant.Breakthrough,
     variant.Russian,
-    variant.Brazilian
+    variant.Brazilian,
+    variant.Thai
   )
 
   def getBoostingRecord(id: String): Fu[Option[BoostingRecord]] =

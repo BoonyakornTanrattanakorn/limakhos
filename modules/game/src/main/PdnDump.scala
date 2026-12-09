@@ -2,6 +2,7 @@ package lidraughts.game
 
 import draughts.format.pdn.{ Pdn, Tag, Tags, TagType, Parser, ParsedPdn }
 import draughts.format.{ FEN, Forsyth, pdn => draughtsPdn }
+import draughts.variant.ThaiNumbering
 import draughts.{ Board, Centis, Color }
 
 import lidraughts.common.LightUser
@@ -18,19 +19,34 @@ final class PdnDump(
       Parser.full(pdni.pdn).toOption
     }
     val boardPos = game.variant.boardSize.pos
-    val algebraic = flags.algebraic && boardPos.hasAlgebraic
+    // Thai (TCA 2025): squares are TCA numbers (1-32 from Light's bottom right corner), results 1-0 / 0-1 / 1/2-1/2
+    // (the format of makhos-core), never algebraic.
+    val thai = game.variant.thai
+    val algebraic = flags.algebraic && boardPos.hasAlgebraic && !thai
+    val draughtsResult = flags.draughtsResult && !thai
     val tagsFuture =
-      if (flags.tags) tags(game, initialFen, imported, flags.draughtsResult, algebraic, flags.opening, flags.profileName, !hideRatings)
+      if (flags.tags) tags(game, initialFen, imported, draughtsResult, algebraic, flags.opening, flags.profileName, !hideRatings)
       else fuccess(Tags(Nil))
     tagsFuture map { ts =>
       val turns = flags.moves ?? {
-        val fenSituation = ts.fen.map(_.value) flatMap { f => Forsyth.<<<@(game.variant, f) }
+        // the FEN tag of a Thai game is in TCA numbers, the one stored with the game is in server numbers
+        val fenSituation =
+          if (thai) initialFen.flatMap { f => Forsyth.<<<@(game.variant, f.value) }
+          else ts.fen.map(_.value) flatMap { f => Forsyth.<<<@(game.variant, f) }
         val pdnMovesFull = game.pdnMovesConcat(true, true)
-        val pdnMoves = draughts.Replay.unambiguousPdnMoves(
-          pdnMoves = pdnMovesFull,
-          initialFen = ts.fen.map(_.value),
-          variant = game.variant
-        ).fold(
+        val pdnMoves =
+          if (thai) draughts.Replay.thaiPdnMoves(pdnMovesFull, initialFen.map(_.value)).fold(
+            err => {
+              logger.warn(s"Could not write TCA notation of ${game.id}: $err")
+              shortenMoves(pdnMovesFull).map(ThaiNumbering.serverMoveToTca).toList
+            },
+            moves => moves
+          )
+          else draughts.Replay.unambiguousPdnMoves(
+            pdnMoves = pdnMovesFull,
+            initialFen = ts.fen.map(_.value),
+            variant = game.variant
+          ).fold(
             err => {
               logger.warn(s"Could not unambiguate moves of ${game.id}: $err")
               shortenMoves(pdnMovesFull)
@@ -123,9 +139,14 @@ final class PdnDump(
     case (wu, bu) => Tags {
       val importedDate = imported.flatMap(_.tags(_.Date))
       def convertedFen = initialFen.flatMap { fen =>
-        if (algebraic) Forsyth.toAlgebraic(game.variant, fen.value) map FEN
+        if (game.variant.thai) Forsyth.<<@(game.variant, fen.value).map(sit => FEN(ThaiNumbering toTcaFen sit))
+        else if (algebraic) Forsyth.toAlgebraic(game.variant, fen.value) map FEN
         else fen.some
       }
+      // a Thai game only needs a FEN when it did not start from the normal start position
+      val thaiSetUp = game.variant.thai ?? initialFen.flatMap { fen =>
+        Forsyth.<<@(game.variant, fen.value)
+      }.exists { sit => sit.board.pieces != draughts.variant.Thai.pieces || sit.color != draughts.White }
       List[Option[Tag]](
         Tag(_.Event, imported.flatMap(_.tags(_.Event)) | { if (game.imported) "Import" else eventOf(game) }).some,
         Tag(_.Site, gameUrl(game.id)).some,
@@ -156,10 +177,16 @@ final class PdnDump(
             case Cheat => "Rules infraction"
             case UnknownFinish => "Unknown"
           }
-        }).some
-      ).flatten ::: customStartPosition(game.variant).??(List(
-          Tag(_.FEN, convertedFen.fold("?")(f => Forsyth.shorten(f.value)))
-        ))
+        }).some,
+        game.variant.thai option Tag("Rules", "Makhos 8 (TCA 2025)")
+      ).flatten ::: {
+          if (game.variant.thai) {
+            if (thaiSetUp) List(Tag("SetUp", "1"), Tag(_.FEN, convertedFen.fold("?")(_.value)))
+            else Nil
+          } else customStartPosition(game.variant).??(List(
+            Tag(_.FEN, convertedFen.fold("?")(f => Forsyth.shorten(f.value)))
+          ))
+        }
     }
   }
 

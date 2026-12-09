@@ -23,7 +23,7 @@ final class SwissForm(isProd: Boolean) {
         )(ClockConfig.apply)(ClockConfig.unapply)
           .verifying("Invalid clock", _.estimateTotalSeconds > 0),
         "startsAt" -> optional(inTheFuture(ISODateTimeOrTimestamp.isoDateTimeOrTimestamp)),
-        "variant" -> optional(nonEmptyText.verifying(v => Variant(v).isDefined)),
+        "variant" -> optional(nonEmptyText.verifying(v => Variant(v).exists(Variant.allVariants.contains))),
         "rated" -> optional(boolean),
         "nbRounds" -> number(min = minRounds, max = 100),
         "description" -> optional(cleanNonEmptyText),
@@ -49,7 +49,7 @@ final class SwissForm(isProd: Boolean) {
       startsAt = Some(DateTime.now plusSeconds {
         if (isProd) 60 * 10 else 20
       }),
-      variant = Variant.default.key.some,
+      variant = Variant.defaultPlayable.key.some,
       rated = true.some,
       nbRounds = 8,
       description = none,
@@ -152,7 +152,7 @@ object SwissForm {
       homepageHours: Option[Int],
       drawLimit: Option[Int]
   ) {
-    def realVariant = variant flatMap Variant.apply getOrElse Variant.default
+    def realVariant = variant flatMap Variant.apply getOrElse Variant.defaultPlayable
     def realStartsAt = startsAt | DateTime.now.plusMinutes(10)
     def realRoundInterval = {
       (roundInterval | Swiss.RoundInterval.auto) match {

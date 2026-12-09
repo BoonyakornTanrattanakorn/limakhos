@@ -2,7 +2,7 @@ package controllers
 
 import draughts.format.Forsyth
 import draughts.{ StartingPosition, Situation }
-import draughts.variant.{ Standard, Variant, Russian }
+import draughts.variant.{ Standard, Thai, Variant, Russian }
 import play.api.libs.json._
 
 import lidraughts.app._
@@ -31,16 +31,16 @@ object Editor extends LidraughtsController {
   def parse(arg: String) = arg.split("/", 2) match {
     case Array(key) => Variant(key) match {
       case Some(variant) => load("", variant)
-      case _ => load(arg, Standard)
+      case _ => load(arg, Thai)
     }
     case Array(key, fen) => Variant.byKey get key match {
       case Some(variant) => load(fen, variant)
-      case _ => load(arg, Standard)
+      case _ => load(arg, Thai)
     }
-    case _ => load(arg, Standard)
+    case _ => load(arg, Thai)
   }
 
-  def index = load("", Standard)
+  def index = load("", Thai)
 
   def load(urlFen: String, variant: Variant) = Open { implicit ctx =>
     val fenStr = lidraughts.common.String.decodeUriPath(urlFen)
@@ -69,7 +69,7 @@ object Editor extends LidraughtsController {
   }
 
   private def readFen(fen: Option[String], variant: Option[Variant]): Situation =
-    fen.map(_.trim).filter(_.nonEmpty).flatMap(Forsyth.<<<@(variant.getOrElse(Standard), _)).map(_.situation) | Situation(variant.getOrElse(Standard))
+    fen.map(_.trim).filter(_.nonEmpty).flatMap(Forsyth.<<<@(variant.getOrElse(Thai), _)).map(_.situation) | Situation(variant.getOrElse(Thai))
 
   def game(id: String) = Open { implicit ctx =>
     OptionResult(GameRepo game id) { game =>

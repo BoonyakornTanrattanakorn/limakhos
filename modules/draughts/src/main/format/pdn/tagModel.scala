@@ -31,13 +31,17 @@ case class Tags(value: List[Tag]) extends AnyVal {
     } flatMap Clock.readPdnConfig
 
   def variant: Option[draughts.variant.Variant] =
-    apply(_.GameType).fold(apply(_.Variant) flatMap draughts.variant.Variant.byName) {
+    apply(_.GameType).fold(apply(_.Variant).flatMap(draughts.variant.Variant.byName) orElse thaiRules) {
       case Tags.GameTypeRegex(t, _*) => parseIntOption(t) match {
         case Some(gameType) => draughts.variant.Variant byGameType gameType
         case _ => None
       }
       case _ => None
     }
+
+  // makhos-core and other Thai tools write `[Rules "Makhos 8 (TCA 2025)"]`, and may leave out the game type
+  private def thaiRules: Option[draughts.variant.Variant] =
+    apply("Rules").filter(_.toLowerCase.contains("makhos")).map(_ => draughts.variant.Thai)
 
   def anyDate: Option[String] = apply(_.UTCDate) orElse apply(_.Date)
 

@@ -55,7 +55,7 @@ private final class GameStarter(
     blackUser: (User.ID, Perf)
   ) = Game.make(
     draughts = draughts.DraughtsGame(
-      situation = draughts.Situation(draughts.variant.Standard),
+      situation = draughts.Situation(draughts.variant.Thai),
       clock = pool.clock.toClock.some
     ),
     whitePlayer = Player.make(draughts.White, whiteUser),

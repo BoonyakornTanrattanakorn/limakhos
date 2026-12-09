@@ -25,7 +25,7 @@ final class DataForm {
     minutes = minuteDefault,
     waitMinutes = waitMinuteDefault.some,
     startDate = none,
-    variant = draughts.variant.Standard.id.toString.some,
+    variant = draughts.variant.Thai.id.toString.some,
     positionStandard = Standard.initialFen.some,
     positionRussian = Russian.initialFen.some,
     positionBrazilian = Brazilian.initialFen.some,
@@ -131,7 +131,8 @@ object DataForm {
   val waitMinuteChoices = options(waitMinutes, "%d minute{s}")
   val waitMinuteDefault = 5
 
-  val validVariants = List(Standard, Frisian, Frysk, Antidraughts, Breakthrough, Russian, Brazilian)
+  // Limakhos: Thai only (the other variants are kept in the code, but cannot be picked for a tournament)
+  val validVariants: List[Variant] = List(draughts.variant.Thai)
 
   def guessVariant(from: String): Option[Variant] = validVariants.find { v =>
     v.key == from || parseIntOption(from).exists(v.id ==)
@@ -165,7 +166,7 @@ private[tournament] case class TournamentSetup(
 
   def realMode = Mode(rated.orElse(mode.map(Mode.Rated.id ==)) | true)
 
-  def realVariant = variant.flatMap(DataForm.guessVariant) | draughts.variant.Standard
+  def realVariant = variant.flatMap(DataForm.guessVariant) | draughts.variant.Thai
 
   def clockConfig = draughts.Clock.Config((clockTime * 60).toInt, clockIncrement)
 

@@ -23,7 +23,7 @@ final class JsonView(rematchOf: Game.ID => Option[Game.ID]) {
     "source" -> game.source,
     "status" -> game.status,
     "createdAt" -> game.createdAt
-  ).add("threefold" -> game.history.threefoldRepetition)
+  ).add("threefold" -> game.threefoldClaimable)
     .add("boosted" -> game.boosted)
     .add("tournamentId" -> game.tournamentId)
     .add("swissId" -> game.swissId)
@@ -94,7 +94,8 @@ object JsonView {
       "short" -> v.shortName,
       "gameType" -> v.gameType,
       "board" -> v.boardSize
-    )
+    ).add("tca" -> v.thai.option(true)) // squares are displayed with TCA numbers: tca = 33 - server field
+      .add("drawOffers" -> v.thai.option(false)) // no draw offers, threefold and 16 move draws are automatic
   }
 
   implicit val clockWriter: OWrites[Clock] = OWrites { c =>

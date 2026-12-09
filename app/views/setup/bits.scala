@@ -16,7 +16,7 @@ private object bits {
 
   def fenInput(form: Form[_], strict: Boolean, limitKings: Boolean, validFen: Option[lidraughts.setup.ValidFen], fenVariants: Option[List[SelectChoice]])(implicit ctx: Context) = {
     val field = form("fen")
-    val fenVariant = validFen.map(_.variant) | draughts.variant.Standard
+    val fenVariant = validFen.map(_.variant) | draughts.variant.Thai
     val url = field.value.fold(routes.Editor.parse(fenVariant.key))(v => routes.Editor.parse(s"${fenVariant.key}/$v")).url
     div(cls := "fen_position optional_config")(
       frag(

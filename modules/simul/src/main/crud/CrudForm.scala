@@ -30,7 +30,7 @@ object CrudForm {
     "clockIncrement" -> numberIn(clockIncrementChoices),
     "clockExtra" -> numberIn(clockExtraChoices),
     "variants" -> list {
-      number.verifying(Set(draughts.variant.Standard.id, draughts.variant.Frisian.id, draughts.variant.Frysk.id, draughts.variant.Antidraughts.id, draughts.variant.Breakthrough.id, draughts.variant.Russian.id, draughts.variant.Brazilian.id) contains _)
+      number.verifying(Set(draughts.variant.Thai.id) contains _)
     }.verifying("atLeastOneVariant", _.nonEmpty),
     "color" -> stringIn(colorChoices),
     "chat" -> stringIn(chatChoices),
@@ -106,7 +106,7 @@ object CrudForm {
     clockTime = clockTimeDefault,
     clockIncrement = clockIncrementDefault,
     clockExtra = clockExtraDefault,
-    variants = List(draughts.variant.Standard.id),
+    variants = List(draughts.variant.Thai.id),
     color = colorDefault,
     chat = chatDefault,
     ceval = cevalDefault,

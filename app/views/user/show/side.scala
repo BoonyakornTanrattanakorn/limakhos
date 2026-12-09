@@ -55,20 +55,8 @@ object side {
 
     div(cls := "side sub-ratings")(
       (!u.lame || ctx.is(u) || isGranted(_.UserSpy)) option frag(
-        showNonEmptyPerf(u.perfs.ultraBullet, PerfType.UltraBullet),
-        showPerf(u.perfs.bullet, PerfType.Bullet),
-        showPerf(u.perfs.blitz, PerfType.Blitz),
-        showPerf(u.perfs.rapid, PerfType.Rapid),
-        showPerf(u.perfs.classical, PerfType.Classical),
-        showPerf(u.perfs.correspondence, PerfType.Correspondence),
-        br,
-        showNonEmptyPerf(u.perfs.frisian, PerfType.Frisian),
-        showNonEmptyPerf(u.perfs.frysk, PerfType.Frysk),
-        showNonEmptyPerf(u.perfs.antidraughts, PerfType.Antidraughts),
-        showNonEmptyPerf(u.perfs.breakthrough, PerfType.Breakthrough),
-        br,
-        showPerf(u.perfs.russian, PerfType.Russian),
-        showPerf(u.perfs.brazilian, PerfType.Brazilian),
+        // Limakhos: only the Thai rating is shown (other perfs are kept in the model but hidden)
+        showPerf(u.perfs.thai, PerfType.Thai),
         br,
         u.noBot option showPerf(u.perfs.puzzle(draughts.variant.Standard), PerfType.Puzzle),
         u.noBot option showNonEmptyPerf(u.perfs.puzzle(draughts.variant.Frisian), PerfType.PuzzleFrisian),

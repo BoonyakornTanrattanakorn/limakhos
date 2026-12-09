@@ -54,10 +54,27 @@ case object Thai extends Variant(
   def moveDirsColor = Standard.moveDirsColor
   def moveDirsAll = Standard.moveDirsAll
 
+  /**
+   * Step by step play (what the websocket round flow uses): while a capture is in progress (ghost pieces on the
+   * board) only the piece that just jumped may move on. The step's Move lists the whole route (newest landing first),
+   * so the first landing, `capture.last`, is where the piece stands. The same holds for a last move read back from
+   * storage (the stored string lists all landings, which `Uci.Move.apply` reverses into the same list).
+   */
+  private def capturingPiece(situation: Situation): Option[Pos] =
+    if (situation.ghosts == 0) None
+    else situation.board.history.lastMove collect {
+      case m: format.Uci.Move => m.capture.flatMap(_.lastOption) getOrElse m.dest
+    }
+
+  override def validMovesFrom(situation: Situation, pos: Pos, finalSquare: Boolean = false): List[Move] =
+    if (capturingPiece(situation).exists(_ != pos)) Nil
+    else super.validMovesFrom(situation, pos, finalSquare)
+
   /** Capture is mandatory, any complete capture route may be chosen (no majority rule). */
   override def validMoves(situation: Situation, finalSquare: Boolean = false): Map[Pos, List[Move]] = {
+    val capturing = capturingPiece(situation)
     val captures: Map[Pos, List[Move]] = situation.actors.collect {
-      case actor if actor.getCaptures(finalSquare).nonEmpty =>
+      case actor if capturing.forall(_ == actor.pos) && actor.getCaptures(finalSquare).nonEmpty =>
         actor.pos -> actor.getCaptures(finalSquare)
     }(breakOut)
 
@@ -153,6 +170,16 @@ case object Thai extends Variant(
       }
     }
   }
+
+  /**
+   * In step by step mode each Move is a whole capture route whose destination is the first landing square, and only
+   * that first jump is made on the board (the captured piece stays behind as a ghost). The capture goes on while the
+   * jumping piece can still capture from where it stands, except that a man crowned by a capture ends its move.
+   */
+  override def finalizeBoard(board: Board, uci: format.Uci.Move, captured: Option[List[Piece]], situationBefore: Situation, finalSquare: Boolean): Board =
+    if (finalSquare || uci.promotion.isDefined || !uci.capture.exists(_.nonEmpty)) board.withoutGhosts
+    else if (board.actorAt(uci.dest).exists(_.captures.nonEmpty)) board
+    else board.withoutGhosts
 
   def maxDrawingMoves(board: Board): Option[Int] = Some(maxPliesWithoutProgress)
 

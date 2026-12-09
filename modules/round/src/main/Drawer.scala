@@ -13,7 +13,11 @@ private[round] final class Drawer(
     bus: lidraughts.common.Bus
 ) {
 
-  def autoThreefold(game: Game)(implicit proxy: GameProxy): Fu[Option[Pov]] = Pov(game).map { pov =>
+  // Thai (TCA 2025 art. 13-16): no offers, no claims. Threefold repetition and the 16 move rule end the game
+  // automatically (Situation.status), and a draw is never agreed. The server refuses anything else.
+  private def noDrawsByHand(game: Game) = !game.drawOffersAllowed
+
+  def autoThreefold(game: Game)(implicit proxy: GameProxy): Fu[Option[Pov]] = if (noDrawsByHand(game)) fuccess(none) else Pov(game).map { pov =>
     import Pref.PrefZero
     if (game.playerHasOfferedDraw(pov.color)) fuccess(pov.some)
     else pov.player.userId ?? prefApi.getPref map { pref =>
@@ -25,6 +29,7 @@ private[round] final class Drawer(
   }.sequenceFu map (_.flatten.headOption)
 
   def yes(pov: Pov)(implicit proxy: GameProxy): Fu[Events] = pov match {
+    case pov if noDrawsByHand(pov.game) => fuccess(Nil)
     case pov if pov.game.history.threefoldRepetition =>
       finisher.other(pov.game, _.Draw, None)
     case pov if pov.opponent.isOfferingDraw =>
@@ -37,6 +42,7 @@ private[round] final class Drawer(
   }
 
   def no(pov: Pov)(implicit proxy: GameProxy): Fu[Events] = pov match {
+    case pov if noDrawsByHand(pov.game) => fuccess(Nil)
     case Pov(g, color) if pov.player.isOfferingDraw => proxy.save {
       messenger.system(g, _.drawOfferCanceled)
       Progress(g) map { g => g.updatePlayer(color, _.removeDrawOffer) }
@@ -49,7 +55,7 @@ private[round] final class Drawer(
   }
 
   def claim(pov: Pov)(implicit proxy: GameProxy): Fu[Events] =
-    (pov.game.playable && pov.game.history.threefoldRepetition) ?? finisher.other(pov.game, _.Draw, None)
+    (pov.game.playable && !noDrawsByHand(pov.game) && pov.game.history.threefoldRepetition) ?? finisher.other(pov.game, _.Draw, None)
 
   def force(game: Game)(implicit proxy: GameProxy): Fu[Events] = finisher.other(game, _.Draw, None, None)
 
