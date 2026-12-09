@@ -138,6 +138,26 @@ object Replay {
       }
   }
 
+  /**
+   * The moves of a Thai game in TCA notation (TCA 2025 article 44: `8-11`, `5x30`, and the full path `5x14x23x30`
+   * only where another capture has the same origin and destination), for a PDN export.
+   * `pdnMoves` are the game's moves in the server format with all landing squares of a capture (`25x18x11`),
+   * `initialFen` is a server FEN, not a TCA one.
+   */
+  def thaiPdnMoves(pdnMoves: Seq[String], initialFen: Option[String]): Valid[List[String]] = {
+    def mk(sit: Situation, sans: List[San], acc: List[String]): Valid[List[String]] = sans match {
+      case Nil => success(acc.reverse)
+      case san :: rest =>
+        san(sit, true, None) flatMap { move =>
+          val legal = sit.validMovesFinal.values.flatten.toList
+          mk(move.situationAfter(true), rest, variant.ThaiNumbering.notation(move, legal) :: acc)
+        }
+    }
+    Parser.moves(pdnMoves, variant.Thai) flatMap { sans =>
+      mk(initialFenToSituation(initialFen.map(FEN), variant.Thai), sans.value, Nil)
+    }
+  }
+
   def exportScanMoves(
     uciMoves: Seq[String],
     initialFen: String,

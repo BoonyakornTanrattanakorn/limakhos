@@ -37,9 +37,7 @@ private[round] final class Finisher(
       logger.info(s"Aborting game last played before JVM boot: ${game.id}")
       other(game, _.Aborted, none)
     } else {
-      val winner = Some(!game.player.color) /*filterNot { color =>
-        game.variant.insufficientWinningMaterial(game.board, color)
-      }*/
+      val winner = Some(game.winnerOnFlag) // always a loss for the flagged player, never a draw (Thai, TCA art. 21)
       apply(game, _.Outoftime, winner) >>-
         winner.?? { w => playban.flag(game, !w) }
     }

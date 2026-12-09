@@ -47,7 +47,11 @@ case class ImportData(pdn: String, analyse: Option[String]) {
       ) |> evenIncomplete
 
       val initialFen = Forsyth.>>(replay.setup)
-      val fromPosition = initialFen != Forsyth.initial && initialFen != Forsyth.initialMoveAndPieces
+      // Thai (TCA 2025) PDNs carry TCA numbers, Parser.full has converted them to server numbers already.
+      // A Thai game only counts as "from position" when it does not start from the Thai start position.
+      val fromPosition =
+        if (parsed.tags.variant.contains(draughts.variant.Thai)) initialFen != Forsyth.>>(draughts.DraughtsGame(draughts.variant.Thai))
+        else initialFen != Forsyth.initial && initialFen != Forsyth.initialMoveAndPieces
       val variant = {
         parsed.tags.variant | {
           if (fromPosition) draughts.variant.FromPosition

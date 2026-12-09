@@ -79,7 +79,7 @@ object Event {
       dest = move.dest,
       san = draughts.format.pdn.Dumper(move),
       fen = if (situation.board.variant.frisianVariant) exportBoard(situation.board) + ":" + exportKingMoves(situation.board) else exportBoard(situation.board),
-      threefold = situation.threefoldRepetition,
+      threefold = situation.threefoldRepetition && !situation.board.variant.thai, // Thai: automatic draw, no claim
       promotion = move.promotion.map { Promotion(_, move.dest) },
       state = state,
       clock = clock,

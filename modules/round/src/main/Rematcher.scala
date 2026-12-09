@@ -83,7 +83,7 @@ private[round] final class Rematcher(
     initialFen <- GameRepo initialFen g
     situation = initialFen flatMap { fen => Forsyth <<< fen.value }
     pieces = g.variant match {
-      case FromPosition | Russian | Brazilian => situation.fold(g.variant.pieces)(_.situation.board.pieces)
+      case FromPosition | Russian | Brazilian | Thai => situation.fold(g.variant.pieces)(_.situation.board.pieces)
       case variant => variant.pieces
     }
     users <- UserRepo byIds g.userIds

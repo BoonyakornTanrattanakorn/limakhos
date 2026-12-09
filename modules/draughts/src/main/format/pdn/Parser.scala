@@ -40,14 +40,29 @@ object Parser extends scalaz.syntax.ToTraverseOps {
       init = parsedMoves._1
       strMoves = parsedMoves._2
       resultOption = parsedMoves._3
-      tags = resultOption.filterNot(_ => preTags.exists(_.Result)).fold(preTags)(t => preTags + t)
-      sans ← objMoves(strMoves, tags.variant | Variant.default)
-    } yield ParsedPdn(init, tags, sans)
+      tags0 = resultOption.filterNot(_ => preTags.exists(_.Result)).fold(preTags)(t => preTags + t)
+      variant = tags0.variant | Variant.default
+      // Thai PDN uses TCA square numbers (1 = Light's bottom right corner); everything inside uses server field numbers
+      thai = variant == draughts.variant.Thai
+      tags = if (thai) thaiTagsFromTca(tags0) else tags0
+      sans ← objMoves(if (thai) strMoves.map(thaiMoveFromTca) else strMoves, variant)
+    } yield ParsedPdn(if (thai) init.copy(comments = init.comments.map(draughts.variant.ThaiNumbering.tcaCommentToServer)) else init, tags, sans)
   } catch {
     case _: StackOverflowError =>
       println(pdn)
       sys error "### StackOverflowError ### in PDN parser"
   }
+
+  private def thaiTagsFromTca(tags: Tags): Tags =
+    tags.apply(_.FEN).fold(tags) { fen =>
+      tags + Tag(_.FEN, scala.util.Try(draughts.variant.ThaiNumbering.tcaFenToServer(fen)).getOrElse(fen))
+    }
+
+  private def thaiMoveFromTca(m: StrMove): StrMove = m.copy(
+    san = draughts.variant.ThaiNumbering.tcaMoveToServer(m.san),
+    comments = m.comments.map(draughts.variant.ThaiNumbering.tcaCommentToServer),
+    variations = m.variations.map(_.map(thaiMoveFromTca))
+  )
 
   def moves(str: String, variant: Variant): Valid[Sans] = moves(
     str.split(' ').toList,
