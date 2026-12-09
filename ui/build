@@ -11,7 +11,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 mkdir -p public/compiled
 
-ts_apps1="draughts draughtsground common"
+ts_apps1="draughtsground draughts common"
 ts_apps2="ceval game chat tree nvui"
 apps="site swiss chat cli challenge notify editor puzzle round analyse lobby tournament tournamentSchedule tournamentCalendar simul dasher speech palantir"
 

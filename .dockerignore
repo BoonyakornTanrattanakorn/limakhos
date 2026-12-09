@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/target
+project/project
+public/compiled
+public/css
+logs
+data
+docs

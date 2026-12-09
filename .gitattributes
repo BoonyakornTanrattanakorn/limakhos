@@ -1,0 +1,7 @@
+# Docker builds run on Linux: shell scripts and Docker files must keep LF even when checked out on Windows.
+ui/build text eol=lf
+bin/* text eol=lf
+docker/** text eol=lf
+*.sh text eol=lf
+.dockerignore text eol=lf
+.gitattributes text eol=lf

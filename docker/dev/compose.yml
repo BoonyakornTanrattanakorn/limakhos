@@ -1,0 +1,39 @@
+# Limakhos / lidraughts dev stack.
+#   docker compose -f docker/dev/compose.yml up --build
+# App on http://localhost:9663 (assets and websocket are served by the same process).
+name: limakhos-dev
+services:
+  mongo:
+    image: mongo:4.0
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: ../..
+      dockerfile: docker/dev/Dockerfile
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "9663:9663"
+    environment:
+      JAVA_OPTS: "-Xms512m -Xmx1536m -XX:+ExitOnOutOfMemoryError"
+    restart: unless-stopped
+
+  # docker compose -f docker/dev/compose.yml --profile smoke run --rm smoke
+  smoke:
+    profiles: [smoke]
+    image: node:22
+    depends_on: [app]
+    volumes:
+      - ./:/smoke:ro
+    command: sh -c "mkdir /t && cp /smoke/smoke.mjs /smoke/package.json /t && cd /t && npm install --silent && node smoke.mjs http://app:9663 http://localhost:9663"
+
+volumes:
+  mongo-data:
