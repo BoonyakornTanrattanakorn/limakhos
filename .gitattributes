@@ -13,3 +13,4 @@ modules/draughts/src/test/resources/thai/*.md -text
 # Phase 4 content: generated data and import scripts keep LF (the data is read inside Linux containers).
 content/limakhos/** text eol=lf
 modules/draughts/src/main/opening/ThaiOpeningDB.scala text eol=lf
+deploy/** text eol=lf

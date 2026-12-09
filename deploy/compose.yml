@@ -1,0 +1,150 @@
+# Limakhos production stack, meant for Dockhand (or plain `docker compose --env-file .env up -d`).
+# See deploy/README.md for the Cloudflare tunnel hostnames, first-run steps, backups and upgrades.
+# Every variable is documented in deploy/.env.example; `${VAR:?}` ones are required and compose stops with a message if unset.
+#
+# No service publishes a host port: the only way in is the Cloudflare tunnel (`cloudflared`), which reaches
+#   app:9663        -> https://${LIMAKHOS_DOMAIN}
+#   tablebase:8081  -> https://${LIMAKHOS_TB_DOMAIN}   (the browser calls the tablebase directly, CORS-restricted)
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  mongo:
+    <<: *restart
+    image: mongo:4.0 # the newest series ReactiveMongo 0.12 is known to work with
+    command: ["mongod", "--wiredTigerCacheSizeGB", "${MONGO_CACHE_GB:-1}"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  app:
+    <<: *restart
+    image: ghcr.io/boonyakorntanrattanakorn/limakhos:${LIMAKHOS_TAG:-latest}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      JAVA_OPTS: "${LIMAKHOS_JAVA_OPTS:--Xms512m -Xmx1536m -XX:+ExitOnOutOfMemoryError}"
+      LIMAKHOS_PROTOCOL: "${LIMAKHOS_PROTOCOL:-https://}"
+      LIMAKHOS_DOMAIN: "${LIMAKHOS_DOMAIN:?set LIMAKHOS_DOMAIN, e.g. limakhos.tanrattanakorn.com}"
+      LIMAKHOS_SOCKET_DOMAIN: "${LIMAKHOS_SOCKET_DOMAIN:-${LIMAKHOS_DOMAIN}}"
+      LIMAKHOS_ASSET_DOMAIN: "${LIMAKHOS_ASSET_DOMAIN:-${LIMAKHOS_DOMAIN}}"
+      LIMAKHOS_EMAIL: "${LIMAKHOS_EMAIL:-contact@${LIMAKHOS_DOMAIN}}"
+      LIMAKHOS_CRAWLABLE: "${LIMAKHOS_CRAWLABLE:-false}"
+      LIMAKHOS_TB_ENDPOINT: "${LIMAKHOS_TB_ENDPOINT:-https://${LIMAKHOS_TB_DOMAIN:?set LIMAKHOS_TB_DOMAIN, e.g. tablebase.limakhos.tanrattanakorn.com}}"
+      LIMAKHOS_MONGO_URI: "mongodb://mongo:27017/lidraughts"
+      LIMAKHOS_MONGO_INSIGHT_URI: "mongodb://mongo:27017/lidraughts-insight"
+      LIMAKHOS_PLAY_SECRET: "${LIMAKHOS_PLAY_SECRET:?see .env.example}"
+      LIMAKHOS_API_TOKEN: "${LIMAKHOS_API_TOKEN:?see .env.example}"
+      LIMAKHOS_BPASS_SECRET: "${LIMAKHOS_BPASS_SECRET:?see .env.example}"
+      LIMAKHOS_PASSWORD_RESET_SECRET: "${LIMAKHOS_PASSWORD_RESET_SECRET:?see .env.example}"
+      LIMAKHOS_EMAIL_CHANGE_SECRET: "${LIMAKHOS_EMAIL_CHANGE_SECRET:?see .env.example}"
+      LIMAKHOS_EMAIL_CONFIRM_SECRET: "${LIMAKHOS_EMAIL_CONFIRM_SECRET:?see .env.example}"
+      LIMAKHOS_LOGIN_TOKEN_SECRET: "${LIMAKHOS_LOGIN_TOKEN_SECRET:?see .env.example}"
+      LIMAKHOS_BLIND_COOKIE_SALT: "${LIMAKHOS_BLIND_COOKIE_SALT:?see .env.example}"
+      LIMAKHOS_MAILGUN_API_URL: "${LIMAKHOS_MAILGUN_API_URL:-}"
+      LIMAKHOS_MAILGUN_API_KEY: "${LIMAKHOS_MAILGUN_API_KEY:-}"
+      LIMAKHOS_MAILGUN_SENDER: "${LIMAKHOS_MAILGUN_SENDER:-Limakhos <noreply@${LIMAKHOS_DOMAIN}>}"
+      LIMAKHOS_MAILGUN_REPLY_TO: "${LIMAKHOS_MAILGUN_REPLY_TO:-Limakhos <noreply@${LIMAKHOS_DOMAIN}>}"
+      LIMAKHOS_GEOIP_FILE: "${LIMAKHOS_GEOIP_FILE:-data/GeoLite2-City.mmdb}"
+    # To use a real GeoLite2 database, mount it and set LIMAKHOS_GEOIP_FILE=/geoip/GeoLite2-City.mmdb:
+    # volumes:
+    #   - ./GeoLite2-City.mmdb:/geoip/GeoLite2-City.mmdb:ro
+
+  # One-shot: stores the worker's client key in Mongo (`draughtsnet_client`). The app runs with draughtsnet.offline_mode=false,
+  # so it only accepts keys it finds there. Idempotent, safe to run on every `up`.
+  draughtsnet-register:
+    image: mongo:4.0
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      DRAUGHTSNET_KEY: "${DRAUGHTSNET_KEY:?set DRAUGHTSNET_KEY: exactly 8 letters/digits}"
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        # the app's route only matches /draughtsnet/key/<8 word characters>, any other key can never authenticate
+        printf %s "$$DRAUGHTSNET_KEY" | grep -Eq '^[A-Za-z0-9]{8}$$' || { echo "DRAUGHTSNET_KEY must be exactly 8 letters/digits" >&2; exit 1; }
+        mongo --quiet --host mongo lidraughts --eval '
+          var key = "'"$$DRAUGHTSNET_KEY"'";
+          db.draughtsnet_client.updateOne(
+            { _id: key },
+            { $$set: { userId: "limakhos", skill: "all", enabled: true }, $$setOnInsert: { createdAt: new Date() } },
+            { upsert: true });
+          print("draughtsnet client registered: " + key.substring(0, 4) + "...");'
+
+  draughtsnet:
+    <<: *restart
+    image: ghcr.io/boonyakorntanrattanakorn/makhos-draughtsnet:${DRAUGHTSNET_TAG:-latest}
+    depends_on:
+      app:
+        condition: service_healthy
+      draughtsnet-register:
+        condition: service_completed_successfully
+    environment:
+      DRAUGHTSNET_ENDPOINT: "http://app:9663/draughtsnet" # internal: draughtsnet traffic never leaves the compose network
+      DRAUGHTSNET_KEY: "${DRAUGHTSNET_KEY:?set DRAUGHTSNET_KEY}"
+      DRAUGHTSNET_CONCURRENCY: "${DRAUGHTSNET_CONCURRENCY:-1}"
+      DRAUGHTSNET_POLL_SECS: "${DRAUGHTSNET_POLL_SECS:-1}"
+      # Per-position node cap, keeps analysis well under the server's cleaner timeout (plies * 6 s + 3 s).
+      DRAUGHTSNET_ANALYSIS_NODES: "${DRAUGHTSNET_ANALYSIS_NODES:-1000000}"
+
+  # Thai endgame tablebase. Browsers call it directly (its own hostname via the tunnel); CORS limits it to the site origin.
+  # Slices are generated lazily in memory (2-3 pieces, 4-king endings). To serve pre-generated slices mount them at
+  # /data/tablebases (read-only) and keep LIMAKHOS_TB_LAZY=1.
+  tablebase:
+    <<: *restart
+    image: ghcr.io/boonyakorntanrattanakorn/makhos-tb-server:${TB_TAG:-latest}
+    environment:
+      LIMAKHOS_TB_CORS_ORIGINS: "${LIMAKHOS_TB_CORS_ORIGINS:-https://${LIMAKHOS_DOMAIN}}"
+
+  cloudflared:
+    <<: *restart
+    image: cloudflare/cloudflared:${CLOUDFLARED_TAG:-latest}
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:?create a tunnel in Cloudflare Zero Trust and paste its token}"
+    depends_on:
+      app:
+        condition: service_healthy
+      tablebase:
+        condition: service_started
+
+  # Scheduled logical backup: mongodump of every database into a gzip archive on a volume, oldest pruned.
+  # First dump right after start, then every MONGO_BACKUP_INTERVAL_HOURS. Set LIMAKHOS_BACKUP_PATH to an absolute host path
+  # to keep backups outside Docker's volume storage.
+  mongo-backup:
+    <<: *restart
+    image: mongo:4.0
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      RETENTION_DAYS: "${MONGO_BACKUP_RETENTION_DAYS:-14}"
+      INTERVAL_SECONDS: "${MONGO_BACKUP_INTERVAL_SECONDS:-86400}"
+    volumes:
+      - ${LIMAKHOS_BACKUP_PATH:-mongo-backups}:/backups
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          f=/backups/limakhos-$$(date -u +%Y%m%dT%H%M%SZ).archive.gz
+          if mongodump --quiet --host mongo --gzip --archive="$$f.part" && mv "$$f.part" "$$f"; then
+            echo "backup written: $$f ($$(du -h "$$f" | cut -f1))"
+          else
+            echo "BACKUP FAILED" >&2; rm -f "$$f.part"
+          fi
+          find /backups -name 'limakhos-*.archive.gz' -mtime +"$$RETENTION_DAYS" -print -delete
+          sleep "$$INTERVAL_SECONDS"
+        done
+
+volumes:
+  mongo-data:
+  mongo-backups:

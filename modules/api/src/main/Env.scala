@@ -51,9 +51,15 @@ final class Env(
     val Port = config getInt "http.port"
     val AssetDomain = config getString "net.asset.domain"
     val SocketDomain = config getString "net.socket.domain"
+    val AssetVersion = config getString "net.asset.version"
     val Email = config getString "net.email"
     val Crawlable = config getBoolean "net.crawlable"
     val RateLimit = config getBoolean "net.ratelimit"
+  }
+  // Limakhos: pin the asset version (net.asset.version) so /assets/_<version>/... stays stable across restarts
+  if (Net.AssetVersion.nonEmpty) {
+    require(Net.AssetVersion matches """\w{6}""", s"net.asset.version must be exactly 6 word characters, got '${Net.AssetVersion}'")
+    lidraughts.common.AssetVersion.current = lidraughts.common.AssetVersion(Net.AssetVersion)
   }
   val PrismicApiUrl = config getString "prismic.api_url"
   val EditorAnimationDuration = config duration "editor.animation.duration"
