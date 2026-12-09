@@ -54,7 +54,7 @@ case class Std(
         // TODO: technically we should check situation.hasCaptures instead of actor
         val validMoves = if (a.captures.nonEmpty) a.captures else a.noncaptures
         validMoves.find { m =>
-          m.dest == dest && (!iteratedCapts || m.situationAfter.ghosts == 0)
+          m.dest == dest && (!iteratedCapts || (m.situationAfter.ghosts == 0 && captures.fold(true)(m.capture.contains)))
         } match {
           case None if capture && iteratedCapts =>
             a.capturesFinal.find { m =>

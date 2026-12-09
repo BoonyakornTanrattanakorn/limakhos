@@ -61,7 +61,7 @@ private[round] final class RoundDuct(
               Uci(captures.last.key + captures.head.key) match {
                 case Some(nextUci) =>
                   val newTaken = takenSet - fullCapture.taken.get.last
-                  player.draughtsnet(game, Uci.Move(fullCapture.orig, captures.last), currentFen, this, (nextUci, newTaken.mkString).some)
+                  player.draughtsnet(game, Uci.Move(fullCapture.orig, captures.last, fullCapture.promotion, fullCapture.capture), currentFen, this, (nextUci, newTaken.mkString).some)
                 case _ =>
                   fufail(DraughtsnetError(s"Received invalid move $uci"))
               }

@@ -161,7 +161,7 @@ object JsonApi {
     val moves = if (g.moves.nonEmpty) draughts.Replay.exportScanMoves(g.moves, initialFen, g.variant, if (g.studyId.isDefined) s"Study ${g.studyId} ${g.id}" else s"Game ${g.id}", g.finalSquare) mkString " " else zero[String]
     Game(
       game_id = if (g.studyId.isDefined) "" else g.id,
-      position = FEN(Forsyth.exportScanPosition(Forsyth << initialFen)),
+      position = FEN(Forsyth.exportScanPosition(Forsyth.<<@(g.variant, initialFen))),
       variant = g.variant,
       moves = moves
     )

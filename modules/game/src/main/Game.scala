@@ -706,6 +706,7 @@ object Game {
     draughts.variant.Frysk,
     draughts.variant.Antidraughts,
     draughts.variant.Breakthrough,
+    draughts.variant.Thai,
     draughts.variant.FromPosition
   )
 

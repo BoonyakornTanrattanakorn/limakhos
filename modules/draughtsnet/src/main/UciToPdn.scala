@@ -18,10 +18,15 @@ private object UciToPdn {
     var newAmb = none[(Uci, String)]
     val res = ucis match {
       case uci :: rest =>
+        val captures = uci match {
+          case m: Uci.Move => m.capture
+          case _ => None
+        }
         sit.move(
           uci.origDest._1, uci.origDest._2, none,
           finalSquare = true,
-          if (ambs.isEmpty) None else ambs.collect({ case (ambFrom, ambUci) if ambFrom == uci => ambUci }).some
+          if (ambs.isEmpty) None else ambs.collect({ case (ambFrom, ambUci) if ambFrom == uci => ambUci }).some,
+          captures = captures
         ) match {
             case scalaz.Success(move) =>
               if (move.capture.fold(false)(_.length > 1) && move.situationBefore.ambiguitiesMove(move) > ambs.length + 1)
