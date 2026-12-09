@@ -15,6 +15,7 @@ case class Perfs(
     breakthrough: Perf,
     russian: Perf,
     brazilian: Perf,
+    thai: Perf,
     ultraBullet: Perf,
     bullet: Perf,
     blitz: Perf,
@@ -32,6 +33,7 @@ case class Perfs(
     "breakthrough" -> breakthrough,
     "russian" -> russian,
     "brazilian" -> brazilian,
+    "thai" -> thai,
     "ultraBullet" -> ultraBullet,
     "bullet" -> bullet,
     "blitz" -> blitz,
@@ -100,6 +102,7 @@ case class Perfs(
     "breakthrough" -> breakthrough,
     "russian" -> russian,
     "brazilian" -> brazilian,
+    "thai" -> thai,
     "ultraBullet" -> ultraBullet,
     "bullet" -> bullet,
     "blitz" -> blitz,
@@ -131,6 +134,7 @@ case class Perfs(
     case PerfType.Breakthrough => breakthrough
     case PerfType.Russian => russian
     case PerfType.Brazilian => brazilian
+    case PerfType.Thai => thai
     case PerfType.Puzzle => puzzle(Standard)
     case PerfType.PuzzleFrisian => puzzle(Frisian)
     case PerfType.PuzzleRussian => puzzle(Russian)
@@ -172,7 +176,7 @@ case object Perfs {
 
   val default = {
     val p = Perf.default
-    Perfs(p, p, p, p, p, p, p, p, p, p, p, p, p, Map(Standard -> p, Frisian -> p))
+    Perfs(p, p, p, p, p, p, p, p, p, p, p, p, p, p, Map(Standard -> p, Frisian -> p))
   }
 
   def variantLens(variant: draughts.variant.Variant): Option[Perfs => Perf] = variant match {
@@ -183,6 +187,7 @@ case object Perfs {
     case draughts.variant.Breakthrough => Some(_.breakthrough)
     case draughts.variant.Russian => Some(_.russian)
     case draughts.variant.Brazilian => Some(_.brazilian)
+    case draughts.variant.Thai => Some(_.thai)
     case _ => none
   }
 
@@ -209,6 +214,7 @@ case object Perfs {
         breakthrough = perf("breakthrough"),
         russian = perf("russian"),
         brazilian = perf("brazilian"),
+        thai = perf("thai"),
         ultraBullet = perf("ultraBullet"),
         bullet = perf("bullet"),
         blitz = perf("blitz"),
@@ -233,6 +239,7 @@ case object Perfs {
       "breakthrough" -> notNew(o.breakthrough),
       "russian" -> notNew(o.russian),
       "brazilian" -> notNew(o.brazilian),
+      "thai" -> notNew(o.thai),
       "ultraBullet" -> notNew(o.ultraBullet),
       "bullet" -> notNew(o.bullet),
       "blitz" -> notNew(o.blitz),
@@ -256,8 +263,9 @@ case object Perfs {
       antidraughts: List[User.LightPerf],
       breakthrough: List[User.LightPerf],
       russian: List[User.LightPerf],
-      brazilian: List[User.LightPerf]
+      brazilian: List[User.LightPerf],
+      thai: List[User.LightPerf]
   )
 
-  val emptyLeaderboards = Leaderboards(Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil)
+  val emptyLeaderboards = Leaderboards(Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil)
 }

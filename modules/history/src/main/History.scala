@@ -11,6 +11,7 @@ case class History(
     breakthrough: RatingsMap,
     russian: RatingsMap,
     brazilian: RatingsMap,
+    thai: RatingsMap,
     ultraBullet: RatingsMap,
     bullet: RatingsMap,
     blitz: RatingsMap,
@@ -33,6 +34,7 @@ case class History(
     case PerfType.Breakthrough => breakthrough
     case PerfType.Russian => russian
     case PerfType.Brazilian => brazilian
+    case PerfType.Thai => thai
     case PerfType.Puzzle => puzzle(Standard)
     case PerfType.PuzzleFrisian => puzzle(Frisian)
     case PerfType.PuzzleRussian => puzzle(Russian)
@@ -64,6 +66,7 @@ object History {
         breakthrough = ratingsMap("breakthrough"),
         russian = ratingsMap("russian"),
         brazilian = ratingsMap("brazilian"),
+        thai = ratingsMap("thai"),
         ultraBullet = ratingsMap("ultraBullet"),
         bullet = ratingsMap("bullet"),
         blitz = ratingsMap("blitz"),

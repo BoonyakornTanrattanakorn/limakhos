@@ -42,22 +42,10 @@ object list {
           div(cls := "community__leaders")(
             h2(trans.leaderboard()),
             div(cls := "leaderboards")(
-              userTopPerf(leaderboards.bullet, PerfType.Bullet),
-              userTopPerf(leaderboards.blitz, PerfType.Blitz),
-              userTopPerf(leaderboards.rapid, PerfType.Rapid),
-              userTopPerf(leaderboards.classical, PerfType.Classical),
-              userTopPerf(leaderboards.ultraBullet, PerfType.UltraBullet),
+              userTopPerf(leaderboards.thai, PerfType.Thai),
 
               userTopActive(nbAllTime, trans.activePlayers(), icon = 'U'.some),
-              tournamentWinners(tourneyWinners),
-
-              userTopPerf(leaderboards.frisian, PerfType.Frisian),
-              userTopPerf(leaderboards.antidraughts, PerfType.Antidraughts),
-              userTopPerf(leaderboards.breakthrough, PerfType.Breakthrough),
-              userTopPerf(leaderboards.frysk, PerfType.Frysk),
-
-              userTopPerf(leaderboards.russian, PerfType.Russian),
-              userTopPerf(leaderboards.brazilian, PerfType.Brazilian)
+              tournamentWinners(tourneyWinners)
             )
           )
         )

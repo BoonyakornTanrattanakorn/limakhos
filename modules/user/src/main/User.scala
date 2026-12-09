@@ -332,8 +332,8 @@ object User {
 
   implicit val speakerHandler = reactivemongo.bson.Macros.handler[Speaker]
 
-  private val firstRow: List[PerfType] =
-    List(PerfType.Bullet, PerfType.Blitz, PerfType.Rapid, PerfType.Classical, PerfType.Correspondence)
+  // Limakhos: Thai is the only rated category shown; the old rows stay for stored data but are not displayed
+  private val firstRow: List[PerfType] = List(PerfType.Thai)
   private val secondRow: List[PerfType] = List(
     PerfType.UltraBullet,
     PerfType.Frisian,
