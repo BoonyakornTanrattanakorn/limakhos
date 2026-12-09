@@ -115,7 +115,7 @@ trait AssetHelper { self: I18nHelper with SecurityHelper =>
       frameSrc = List("'self'", assets, "https://www.youtube.com", "https://player.twitch.tv"),
       workerSrc = List("'self'", assets),
       imgSrc = List("data:", "*"),
-      scriptSrc = List("'self'", assets),
+      scriptSrc = List("'self'", "'wasm-unsafe-eval'", assets),
       baseUri = List("'none'")
     )
   }

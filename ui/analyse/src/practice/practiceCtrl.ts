@@ -1,5 +1,6 @@
 import { winningChances, scan2uci, scan2san } from 'ceval';
 import { Eval } from 'ceval';
+import { san2tca } from 'draughts';
 import { path as treePath } from 'tree';
 import { detectThreefold } from '../nodeFinder';
 import { tablebaseGuaranteed } from '../explorer/explorerCtrl';
@@ -95,7 +96,10 @@ export function make(root: AnalyseCtrl, playableDepth: () => number): PracticeCt
   }
 
   function nodeBestSan(node: Tree.Node): San | undefined {
-    return (node.tbhit && node.tbhit.best) || (node.ceval && scan2san(node.ceval.pvs[0].moves[0]));
+    if (node.tbhit && node.tbhit.best) return node.tbhit.best;
+    if (!node.ceval) return undefined;
+    const san = scan2san(node.ceval.pvs[0].moves[0]);
+    return variant === 'thai' ? san2tca(san) : san;
   }
 
   function makeComment(prev: Tree.Node, node: Tree.Node, path: Tree.Path): Comment {

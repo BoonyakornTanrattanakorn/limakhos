@@ -223,7 +223,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
     ctrlBoolSetting({
       name: 'enable',
       title: (
-        mandatoryCeval ? "Required by practice mode" : window.lidraughts.engineName
+        mandatoryCeval ? "Required by practice mode" : (ceval.variant.key === 'thai' ? 'Makhos' : window.lidraughts.engineName)
       ) + ' (Hotkey: z)',
       id: 'all',
       checked: ctrl.showComputer(),
@@ -252,7 +252,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
         checked: ceval.infinite(),
         change: ctrl.cevalSetInfinite
       }, ctrl),
-      /*(id => {
+      ceval.variant.key === 'thai' ? (id => {
         const max = 5;
         return h('div.setting', [
           h('label', { attrs: { 'for': id } }, noarg('multipleLines')),
@@ -269,7 +269,7 @@ export function view(ctrl: AnalyseCtrl): VNode {
           }),
           h('div.range_value', ceval.multiPv() + ' / ' + max)
         ]);
-      })('analyse-multipv'),*/
+      })('analyse-multipv') : null,
       ceval.pnaclSupported ? (id => {
         let max = navigator.hardwareConcurrency;
         if (!max) return;
