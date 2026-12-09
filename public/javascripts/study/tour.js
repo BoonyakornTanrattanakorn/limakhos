@@ -26,7 +26,7 @@ lidraughts.studyTour = function(study) {
     });
     [
       {
-        title: "Welcome to lidraughts study!",
+        title: "Welcome to Limakhos study!",
         text: "This is a shared analysis board.<br><br>" +
           "Use it to analyse and annotate games,<br>" +
           "discuss positions with friends,<br>" +

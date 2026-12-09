@@ -1,0 +1,102 @@
+LANG Accept-Language=ko-KR -> html lang=th-TH status=200
+LANG Accept-Language=* -> html lang=th-TH status=200
+LANG Accept-Language=en-US -> html lang=en-US status=200
+LANG Accept-Language=en-GB -> html lang=en-GB status=200
+LANG Accept-Language=th-TH,th;q=0.9,en;q=0.5 -> html lang=th-TH status=200
+LANG Accept-Language=de-DE -> html lang=de-DE status=200
+LANG Accept-Language=fr -> html lang=fr-FR status=200
+PAGE en / -> 200 len=10710 lidraughts=14
+PAGE en /analysis/thai -> 200 len=13541 lidraughts=13
+PAGE en /analysis -> 200 len=13531 lidraughts=13
+PAGE en /training -> 200 len=10691 lidraughts=11
+PAGE en /training/thai -> 200 len=10798 lidraughts=11
+PAGE en /study -> 200 len=14586 lidraughts=7
+PAGE en /practice -> 200 len=8761 lidraughts=7
+PAGE en /about -> 200 len=7849 lidraughts=12
+PAGE en /contact -> 200 len=7035 lidraughts=9
+PAGE en /faq -> 200 len=18220 lidraughts=12
+PAGE en /terms-of-service -> 200 len=7302 lidraughts=9
+PAGE en /privacy -> 200 len=7239 lidraughts=9
+PAGE en /login -> 200 len=7541 lidraughts=7
+PAGE en /signup -> 200 len=7799 lidraughts=7
+PAGE en /variant -> 200 len=6967 lidraughts=7
+PAGE en /tournament -> 200 len=9529 lidraughts=10
+PAGE en /player -> 200 len=7561 lidraughts=7
+PAGE en /forum -> 200 len=6863 lidraughts=7
+PAGE en /team -> 200 len=6610 lidraughts=7
+PAGE en /patron -> 200 len=13119 lidraughts=8
+PAGE en /mobile -> 200 len=10710 lidraughts=14
+PAGE en /manifest.json -> 200 len=1013 lidraughts=0
+PAGE en /lag -> 200 len=8683 lidraughts=9
+PAGE en /help/webmasters -> 404 len=6241 lidraughts=7
+PAGE en /api -> 200 len=801 lidraughts=2
+PAGE en /editor -> 200 len=110246 lidraughts=9
+PAGE en /coordinate -> 404 len=6231 lidraughts=7
+PAGE en /simul -> 200 len=7847 lidraughts=10
+PAGE en /swiss -> 200 len=12313 lidraughts=7
+PAGE en /blog -> 500 len=5980 lidraughts=8
+PAGE en /tv -> 200 len=7931 lidraughts=10
+PAGE en /account/preferences/game-display -> 200 len=7799 lidraughts=7
+PAGE en /oops404xx -> 404 len=6229 lidraughts=7
+PAGE th / -> 200 len=11292 lidraughts=14
+PAGE th /analysis/thai -> 200 len=17158 lidraughts=13
+PAGE th /analysis -> 200 len=17148 lidraughts=13
+PAGE th /training -> 200 len=11718 lidraughts=11
+PAGE th /training/thai -> 200 len=11856 lidraughts=11
+PAGE th /study -> 200 len=14575 lidraughts=7
+PAGE th /practice -> 200 len=8818 lidraughts=7
+PAGE th /about -> 200 len=7828 lidraughts=12
+PAGE th /contact -> 200 len=7062 lidraughts=9
+PAGE th /faq -> 200 len=18240 lidraughts=12
+PAGE th /terms-of-service -> 200 len=7269 lidraughts=9
+PAGE th /privacy -> 200 len=7226 lidraughts=9
+PAGE th /login -> 200 len=7549 lidraughts=7
+PAGE th /signup -> 200 len=7799 lidraughts=7
+PAGE th /variant -> 200 len=6950 lidraughts=7
+PAGE th /tournament -> 200 len=9960 lidraughts=10
+PAGE th /player -> 200 len=7625 lidraughts=7
+PAGE th /forum -> 200 len=6925 lidraughts=7
+PAGE th /team -> 200 len=6599 lidraughts=7
+PAGE th /patron -> 200 len=13176 lidraughts=8
+PAGE th /mobile -> 200 len=11292 lidraughts=14
+PAGE th /manifest.json -> 200 len=1013 lidraughts=0
+PAGE th /lag -> 200 len=8704 lidraughts=9
+PAGE th /help/webmasters -> 404 len=6230 lidraughts=7
+PAGE th /api -> 200 len=801 lidraughts=2
+PAGE th /editor -> 200 len=111117 lidraughts=9
+PAGE th /coordinate -> 404 len=6220 lidraughts=7
+PAGE th /simul -> 200 len=7903 lidraughts=10
+PAGE th /swiss -> 200 len=12302 lidraughts=7
+PAGE th /blog -> 500 len=5980 lidraughts=8
+PAGE th /tv -> 200 len=7989 lidraughts=10
+PAGE th /account/preferences/game-display -> 200 len=7799 lidraughts=7
+PAGE th /oops404xx -> 404 len=6218 lidraughts=7
+HOME en {"title":"Limakhos • Free Online Thai Draughts (Makhos)","lang":"en-US","siteTitle":"Limakhos","siteLogo":"//localhost:9672/assets/favicon.svg","icons":["icon http://localhost:9672/assets/favicon.512.png","icon http://localhost:9672/assets/favicon.256.png","icon http://localhost:9672/assets/favicon.192.png","icon http://localhost:9672/assets/favicon.128.png","icon http://localhost:9672/assets/favicon.64.png","icon http://localhost:9672/assets/favicon.svg","apple-touch-icon http://localhost:9672/assets/apple-touch-icon.png","icon http://localhost:9672/assets/images/favicon-32-white.png","manifest http://localhost:9672/manifest.json"],"og":["description=Free online Thai draughts (Makhos 8) server. Play Thai draughts in a clean interface. No registration, no ads, no plugins required. Play draughts in tournaments, with friends, or with random opponents.","og:title=Limakhos • Thai draughts (Makhos 8)","og:description=Free online Thai draughts (Makhos 8) server. Play Thai draughts in a clean interface. No registration, no ads, no plugins required. Play draughts in tournaments, with friends, or with random opponents.","og:url=http://localhost:9672","og:type=website","og:site_name=Limakhos","og:image=//localhost:9672/assets/images/limakhos-og.png","twitter:card=summary","twitter:title=Limakhos • Thai draughts (Makhos 8)","twitter:description=Free online Thai draughts (Makhos 8) server. Play Thai draughts in a clean interface. No registration, no ads, no plugins required. Play draughts in tournaments, with friends, or with random opponents.","twitter:image=//localhost:9672/assets/images/limakhos-og.png"],"footer":["About Limakhos -> http://localhost:9672/about","FAQ -> http://localhost:9672/faq","Contact -> http://localhost:9672/contact","Terms of Service -> http://localhost:9672/terms-of-service","Privacy -> http://localhost:9672/privacy","Source code -> https://github.com/BoonyakornTanrattanakorn/limakhos","Based on lidraughts -> https://github.com/RoepStoep/lidraughts"],"topnav":"PLAY LEARN WATCH COMMUNITY TOOLS"}
+HOME en rendered-text lidraughts/Scan: ["Based on lidraughts"]
+HOME en errors [] bad responses []
+HOME th {"title":"Limakhos • หมากฮอสออนไลน์ฟรี","lang":"th-TH","siteTitle":"Limakhos","siteLogo":"//localhost:9672/assets/favicon.svg","icons":["icon http://localhost:9672/assets/favicon.512.png","icon http://localhost:9672/assets/favicon.256.png","icon http://localhost:9672/assets/favicon.192.png","icon http://localhost:9672/assets/favicon.128.png","icon http://localhost:9672/assets/favicon.64.png","icon http://localhost:9672/assets/favicon.svg","apple-touch-icon http://localhost:9672/assets/apple-touch-icon.png","icon http://localhost:9672/assets/images/favicon-32-white.png","manifest http://localhost:9672/manifest.json"],"og":["description=เล่นหมากฮอส 8 ตัว (หมากฮอสไทย) ออนไลน์ฟรี หน้าจอสะอาดตา ไม่ต้องสมัครสมาชิก ไม่มีโฆษณา เล่นกับเพื่อน กับคอมพิวเตอร์ หรือสุ่มคู่ต่อสู้","og:title=Limakhos • Thai draughts (Makhos 8)","og:description=เล่นหมากฮอส 8 ตัว (หมากฮอสไทย) ออนไลน์ฟรี หน้าจอสะอาดตา ไม่ต้องสมัครสมาชิก ไม่มีโฆษณา เล่นกับเพื่อน กับคอมพิวเตอร์ หรือสุ่มคู่ต่อสู้","og:url=http://localhost:9672","og:type=website","og:site_name=Limakhos","og:image=//localhost:9672/assets/images/limakhos-og.png","twitter:card=summary","twitter:title=Limakhos • Thai draughts (Makhos 8)","twitter:description=เล่นหมากฮอส 8 ตัว (หมากฮอสไทย) ออนไลน์ฟรี หน้าจอสะอาดตา ไม่ต้องสมัครสมาชิก ไม่มีโฆษณา เล่นกับเพื่อน กับคอมพิวเตอร์ หรือสุ่มคู่ต่อสู้","twitter:image=//localhost:9672/assets/images/limakhos-og.png"],"footer":["เกี่ยวกับ Limakhos -> http://localhost:9672/about","คำถามที่พบบ่อย -> http://localhost:9672/faq","ติดต่อเรา -> http://localhost:9672/contact","ข้อกำหนดการใช้งาน -> http://localhost:9672/terms-of-service","ความเป็นส่วนตัว -> http://localhost:9672/privacy","ซอร์สโค้ด -> https://github.com/BoonyakornTanrattanakorn/limakhos","สร้างบน lidraughts -> https://github.com/RoepStoep/lidraughts"],"topnav":"เล่น เรียนรู้ WATCH ชุมชน เครื่องมือ"}
+HOME th rendered-text lidraughts/Scan: ["สร้างบน lidraughts"]
+HOME th errors [] bad responses []
+ASSET /assets/favicon.svg 200 image/svg+xml 475B
+ASSET /assets/favicon.512.png 200 image/png 22824B
+ASSET /assets/favicon.32.png 200 image/png 2559B
+ASSET /assets/favicon.ico 200 image/x-icon 13426B
+ASSET /assets/apple-touch-icon.png 200 image/png 6770B
+ASSET /assets/images/limakhos-og.png 200 image/png 150652B
+ASSET /assets/images/logo.256.png 200 image/png 34200B
+ASSET /assets/images/favicon-32-white.png 200 image/png 2559B
+ASSET /assets/images/favicon-32-black.png 200 image/png 2346B
+ASSET /manifest.json 200 application/json; charset=utf-8 1035B
+{"name":"Limakhos — หมากฮอส 8 ตัว (Thai Draughts)","short_name":"Limakhos","start_url":"/","display":"standalone","background_color":"#161512","theme_color":"#161512","description":"Free online Thai draughts (Makhos 8): play, analysis, puzzles and openings. No ads, open source.","lang":"th","icons":[{"src":"//localhost:9672/assets/favicon.32.png","sizes":"32x32","type":"image/png","purpose":"any"},{"src":"//localhost:9672/assets/favicon.64.png","sizes":"64x64","type":"image/png","purpose":"any"},{"src":"//localhost:9672/assets/favicon.128.png","sizes":"128x128","type":"image/png","purpose":"any"},{"src":"//localhost:9672/assets/favicon.192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"//localhost:9672/assets/favicon.256.png","sizes":"256x256","type":"image/png","purpose":"any"},{"src":"//localhost:9672/assets/favicon.512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"//localhost:9672/assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+ANALYSIS en title=Analysis board • Limakhos lidraughts/Scan in text: [] errors []
+ANALYSIS th title=กระดานวิเคราะห์ • Limakhos lidraughts/Scan in text: [] errors []
+SETUP-AI en {"fields":["variant:select-one:13","fen:text:","timeMode:select-one:1","time:hidden:5.0","increment:hidden:8","days:hidden:2","level:radio:1","level:radio:2","level:radio:3","level:radio:4","level:radio:5","level:radio:6","level:radio:7","level:radio:8","color:submit:black","color:submit:random","color:submit:white"],"labels":["1","2","3","4","5","6","7","8"],"text":"Variant Thai From Position Time control Real time Minutes per side: 5 Increment in seconds: 8 Level 1 2 3 4 5 6 7 8 Makhos level 1"}
+GAME en http://localhost:9672/6yXYclwb title=Your turn - Play Makhos level 3 • Limakhos players= ["Anonymous","Makhos level 3 (1650)","Makhos level 3","Anonymous","05 : 00","05 : 00"]
+GAME en lidraughts/Scan/Makhos in text: ["Makhos level 3"]
+GAME en html hits raw=11 dom=11
+GAME en errors []
+SETUP-AI th {"fields":["variant:select-one:13","fen:text:","timeMode:select-one:1","time:hidden:5.0","increment:hidden:8","days:hidden:2","level:radio:1","level:radio:2","level:radio:3","level:radio:4","level:radio:5","level:radio:6","level:radio:7","level:radio:8","color:submit:black","color:submit:random","color:submit:white"],"labels":["1","2","3","4","5","6","7","8"],"text":"รูปแบบเกม Thai From Position เวลาการแข่งขัน เวลาจริง เวลาต่อฝ่าย (นาที): 5 เวลาที่เพิ่มต่อตา (วินาที): 8 ระดับ 1 2 3 4 5 6 7 8 Makhos ระดับ 1"}
+GAME th http://localhost:9672/GBhxZmOT title=ตาของคุณ - เล่น Makhos level 3 • Limakhos players= ["Anonymous","Makhos ระดับ 3 (1650)","Makhos ระดับ 3","Anonymous","05 : 00","05 : 00"]
+GAME th lidraughts/Scan/Makhos in text: ["Makhos ระดับ 3"]
+GAME th html hits raw=11 dom=11
+GAME th errors []

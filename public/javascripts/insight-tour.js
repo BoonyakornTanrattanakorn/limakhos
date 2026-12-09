@@ -70,7 +70,7 @@ lidraughts.startInsightTour = function() {
         placement: "bottom"
       }, {
         title: "Share your insights data",
-        content: "By default, your data is visible to your lidraughts friends only.<br>" +
+        content: "By default, your data is visible to your Limakhos friends only.<br>" +
           "You can make it public or private <a href='/account/preferences/privacy'>from your privacy settings</a>.<br><br>" +
           "Have fun :)",
         target: "#insight .info .share",
